@@ -285,6 +285,8 @@ The second command lists the CEC devices seen through the Pulse-Eight adapter. S
   machine can ask for one. The conversion to PCM can stay high resolution and multichannel.
   I also tested DoP (DSD wrapped in 176.4 kHz PCM), which the NUC can send over HDMI: it did
   not work with my amplifier, which showed plain PCM and played nothing.
+- **Snaps.** This machine uses no snap application. The ones Ubuntu Server may install, and
+  the base snaps they bring (`core18`, `core20` and so on), can be removed with `snap remove`.
 - **Roon updates need `bzip2`.** Roon Server downloads its updates as `.tar.bz2` archives and
   unpacks them with `tar`. The install script installs the package.
 - **Roon updates** are installed from the Roon remote. Ubuntu security updates are installed
