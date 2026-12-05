@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 500" width="960" height="500" font-family="Helvetica, Arial, sans-serif">
+<defs>
+<marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#339966"/></marker>
+<marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#990000"/></marker>
+<marker id="c" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#006699"/></marker>
+</defs>
+<rect width="960" height="500" rx="12" fill="#ffffff"/>
+<text x="40" y="38" font-size="17" font-weight="700" fill="#1a1a1a" text-anchor="start">How the devices are connected</text>
+<rect x="40" y="190" width="180" height="90" rx="10" fill="#f4f6fb" stroke="#9aa3b2" stroke-width="1.5"/>
+<text x="130.0" y="231.5" font-size="15" font-weight="700" fill="#1a1a1a" text-anchor="middle">NAS</text>
+<text x="130.0" y="250.5" font-size="12.5" font-weight="400" fill="#5f6672" text-anchor="middle">music files</text>
+<rect x="370" y="170" width="220" height="130" rx="10" fill="#e5f0f5" stroke="#006699" stroke-width="2.5"/>
+<text x="480.0" y="214.5" font-size="15" font-weight="700" fill="#006699" text-anchor="middle">NUC</text>
+<text x="480.0" y="233.5" font-size="12.5" font-weight="400" fill="#5f6672" text-anchor="middle">Roon Server</text>
+<text x="480.0" y="250.5" font-size="12.5" font-weight="400" fill="#5f6672" text-anchor="middle">plays through its HDMI output</text>
+<text x="480.0" y="267.5" font-size="12.5" font-weight="400" fill="#5f6672" text-anchor="middle">+ HDMI-CEC adapter</text>
+<rect x="760" y="190" width="170" height="90" rx="10" fill="#f4f6fb" stroke="#9aa3b2" stroke-width="1.5"/>
+<text x="845.0" y="231.5" font-size="15" font-weight="700" fill="#1a1a1a" text-anchor="middle">AV amplifier</text>
+<text x="845.0" y="250.5" font-size="12.5" font-weight="400" fill="#5f6672" text-anchor="middle">5.1, HDMI</text>
+<rect x="760" y="60" width="170" height="70" rx="10" fill="#f4f6fb" stroke="#9aa3b2" stroke-width="1.5"/>
+<text x="845.0" y="91.5" font-size="15" font-weight="700" fill="#1a1a1a" text-anchor="middle">TV</text>
+<text x="845.0" y="110.5" font-size="12.5" font-weight="400" fill="#5f6672" text-anchor="middle">“now playing” screen</text>
+<rect x="750" y="390" width="85" height="70" rx="10" fill="#f4f6fb" stroke="#9aa3b2" stroke-width="1.5"/>
+<text x="792.5" y="421.5" font-size="15" font-weight="700" fill="#1a1a1a" text-anchor="middle">Speakers</text>
+<text x="792.5" y="440.5" font-size="12.5" font-weight="400" fill="#5f6672" text-anchor="middle">5.1</text>
+<rect x="850" y="390" width="85" height="70" rx="10" fill="#f4f6fb" stroke="#9aa3b2" stroke-width="1.5"/>
+<text x="892.5" y="421.5" font-size="15" font-weight="700" fill="#1a1a1a" text-anchor="middle">Remote</text>
+<text x="892.5" y="440.5" font-size="12.5" font-weight="400" fill="#5f6672" text-anchor="middle">control</text>
+<rect x="370" y="390" width="220" height="70" rx="10" fill="#f4f6fb" stroke="#9aa3b2" stroke-width="1.5"/>
+<text x="480.0" y="421.5" font-size="15" font-weight="700" fill="#1a1a1a" text-anchor="middle">Phone, tablet, computer</text>
+<text x="480.0" y="440.5" font-size="12.5" font-weight="400" fill="#5f6672" text-anchor="middle">Roon Remote app</text>
+<rect x="40" y="60" width="180" height="70" rx="10" fill="#f4f6fb" stroke="#9aa3b2" stroke-width="1.5"/>
+<text x="130.0" y="91.5" font-size="15" font-weight="700" fill="#1a1a1a" text-anchor="middle">Streaming service</text>
+<text x="130.0" y="110.5" font-size="12.5" font-weight="400" fill="#5f6672" text-anchor="middle">optional</text>
+<line x1="220" y1="235" x2="366" y2="235" stroke="#339966" stroke-width="2" marker-end="url(#a)"/>
+<text x="295" y="225" font-size="12" font-weight="700" fill="#339966" text-anchor="middle">Ethernet (SMB)</text>
+<path d="M220,95 H300 V200 H366" fill="none" stroke="#339966" stroke-width="2" marker-end="url(#a)"/>
+<text x="300" y="85" font-size="12" font-weight="700" fill="#339966" text-anchor="middle">Internet</text>
+<line x1="590" y1="215" x2="756" y2="215" stroke="#006699" stroke-width="2" marker-end="url(#c)"/>
+<text x="675" y="205" font-size="12" font-weight="700" fill="#006699" text-anchor="middle">HDMI: audio + video</text>
+<line x1="756" y1="258" x2="594" y2="258" stroke="#990000" stroke-width="2" marker-end="url(#b)" marker-start="url(#b)"/>
+<text x="675" y="278" font-size="12" font-weight="700" fill="#990000" text-anchor="middle">HDMI-CEC: remote control</text>
+<text x="675" y="294" font-size="12" font-weight="700" fill="#990000" text-anchor="middle">keys, volume</text>
+<line x1="845" y1="190" x2="845" y2="134" stroke="#006699" stroke-width="2" marker-end="url(#c)"/>
+<text x="835" y="166" font-size="12" font-weight="700" fill="#006699" text-anchor="end">HDMI: video</text>
+<line x1="792" y1="280" x2="792" y2="386" stroke="#006699" stroke-width="2" marker-end="url(#c)"/>
+<line x1="892" y1="390" x2="892" y2="284" stroke="#990000" stroke-width="2" marker-end="url(#b)"/>
+<text x="882" y="340" font-size="12" font-weight="700" fill="#990000" text-anchor="end">infrared</text>
+<line x1="480" y1="390" x2="480" y2="304" stroke="#339966" stroke-width="2" marker-end="url(#a)" marker-start="url(#a)"/>
+<text x="490" y="352" font-size="12" font-weight="700" fill="#339966" text-anchor="start">Wi-Fi</text>
+</svg>

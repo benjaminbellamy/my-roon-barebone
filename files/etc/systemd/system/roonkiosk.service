@@ -1,0 +1,18 @@
+[Unit]
+Description=RoonKiosk
+After=systemd-user-sessions.service roonserver.service
+# Wants, not Requires: the kiosk must not be stopped each time Roon Server restarts.
+Wants=roonserver.service
+
+[Service]
+Type=simple
+User=roon
+RuntimeDirectory=roonkiosk
+RuntimeDirectoryMode=0700
+Environment=XDG_RUNTIME_DIR=/run/roonkiosk
+# dbus-run-session gives the X session the D-Bus session bus that Xsession and Qt look for.
+ExecStart=/usr/bin/dbus-run-session /usr/bin/startx /etc/X11/Xsession /opt/roonkiosk.sh
+Restart=always
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 560" width="960" height="560" font-family="Helvetica, Arial, sans-serif">
+<defs>
+<marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#339966"/></marker>
+<marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#990000"/></marker>
+<marker id="c" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#006699"/></marker>
+</defs>
+<rect width="960" height="560" rx="12" fill="#ffffff"/>
+<text x="40" y="38" font-size="17" font-weight="700" fill="#1a1a1a" text-anchor="start">What runs on the NUC</text>
+<rect x="220" y="60" width="520" height="470" rx="14" fill="#ffffff" stroke="#006699" stroke-width="2.5"/>
+<text x="240" y="86" font-size="14" font-weight="700" fill="#006699" text-anchor="start">NUC — Ubuntu Server LTS</text>
+<rect x="280" y="104" width="430" height="116" rx="10" fill="#f4f6fb" stroke="#9aa3b2" stroke-width="1.5"/>
+<text x="296" y="128" font-size="14" font-weight="700" fill="#1a1a1a" text-anchor="start">roonserver.service</text>
+<text x="694" y="128" font-size="12" font-weight="400" fill="#5f6672" text-anchor="end">runs as root</text>
+<text x="296" y="149" font-size="12.5" font-weight="400" fill="#5f6672" text-anchor="start">Roon Server, also the HDMI audio player</text>
+<text x="296" y="166" font-size="12.5" font-weight="400" fill="#5f6672" text-anchor="start">program in /opt/RoonServer</text>
+<text x="296" y="183" font-size="12.5" font-weight="400" fill="#5f6672" text-anchor="start">database, cache and logs in /var/roon</text>
+<text x="296" y="200" font-size="12.5" font-weight="400" fill="#5f6672" text-anchor="start">serves the display page on port 9330</text>
+<rect x="280" y="256" width="430" height="116" rx="10" fill="#f4f6fb" stroke="#9aa3b2" stroke-width="1.5"/>
+<text x="296" y="280" font-size="14" font-weight="700" fill="#1a1a1a" text-anchor="start">roonkiosk.service</text>
+<text x="694" y="280" font-size="12" font-weight="400" fill="#5f6672" text-anchor="end">runs as user “roon”</text>
+<text x="296" y="301" font-size="12.5" font-weight="400" fill="#5f6672" text-anchor="start">X server + openbox + qutebrowser, fullscreen</text>
+<text x="296" y="318" font-size="12.5" font-weight="400" fill="#5f6672" text-anchor="start">shows http://127.0.0.1:9330/display/</text>
+<text x="296" y="335" font-size="12.5" font-weight="400" fill="#5f6672" text-anchor="start">starts when the display page answers</text>
+<text x="296" y="352" font-size="12.5" font-weight="400" fill="#5f6672" text-anchor="start">no keyboard, no mouse, no login</text>
+<rect x="280" y="404" width="430" height="116" rx="10" fill="#f4f6fb" stroke="#9aa3b2" stroke-width="1.5"/>
+<text x="296" y="428" font-size="14" font-weight="700" fill="#1a1a1a" text-anchor="start">roon-cec-controller-extension.service</text>
+<text x="694" y="428" font-size="12" font-weight="400" fill="#5f6672" text-anchor="end">runs as a dynamic user</text>
+<text x="296" y="449" font-size="12.5" font-weight="400" fill="#5f6672" text-anchor="start">Node.js + cec-client</text>
+<text x="296" y="466" font-size="12.5" font-weight="400" fill="#5f6672" text-anchor="start">turns remote control keys into Roon commands</text>
+<text x="296" y="483" font-size="12.5" font-weight="400" fill="#5f6672" text-anchor="start">sets the amplifier volume asked by Roon</text>
+<text x="296" y="500" font-size="12.5" font-weight="400" fill="#5f6672" text-anchor="start">reads the CEC adapter on /dev/ttyACM0</text>
+<line x1="495" y1="220" x2="495" y2="252" stroke="#006699" stroke-width="2" marker-end="url(#c)"/>
+<text x="505" y="241" font-size="12" font-weight="700" fill="#006699" text-anchor="start">display page</text>
+<path d="M280,458 H262 V162 H276" fill="none" stroke="#990000" stroke-width="2" marker-end="url(#b)"/>
+<text x="250" y="310" font-size="12" font-weight="700" fill="#990000" text-anchor="middle" transform="rotate(-90 250 310)">Roon API: play, pause, next…</text>
+<rect x="30" y="104" width="150" height="56" rx="10" fill="#f4f6fb" stroke="#9aa3b2" stroke-width="1.5"/>
+<text x="105.0" y="128.5" font-size="15" font-weight="700" fill="#1a1a1a" text-anchor="middle">NAS</text>
+<text x="105.0" y="147.5" font-size="12.5" font-weight="400" fill="#5f6672" text-anchor="middle">music files</text>
+<line x1="180" y1="132" x2="216" y2="132" stroke="#339966" stroke-width="2" marker-end="url(#a)"/>
+<rect x="30" y="176" width="150" height="56" rx="10" fill="#f4f6fb" stroke="#9aa3b2" stroke-width="1.5"/>
+<text x="105.0" y="200.5" font-size="15" font-weight="700" fill="#1a1a1a" text-anchor="middle">SD card</text>
+<text x="105.0" y="219.5" font-size="12.5" font-weight="400" fill="#5f6672" text-anchor="middle">Roon backups</text>
+<line x1="220" y1="204" x2="184" y2="204" stroke="#339966" stroke-width="2" marker-end="url(#a)"/>
+<rect x="780" y="130" width="150" height="64" rx="10" fill="#f4f6fb" stroke="#9aa3b2" stroke-width="1.5"/>
+<text x="855.0" y="158.5" font-size="15" font-weight="700" fill="#1a1a1a" text-anchor="middle">AV amplifier</text>
+<text x="855.0" y="177.5" font-size="12.5" font-weight="400" fill="#5f6672" text-anchor="middle">5.1 audio</text>
+<line x1="710" y1="162" x2="776" y2="162" stroke="#006699" stroke-width="2" marker-end="url(#c)"/>
+<text x="743" y="154" font-size="11" font-weight="700" fill="#006699" text-anchor="middle">HDMI</text>
+<rect x="780" y="282" width="150" height="64" rx="10" fill="#f4f6fb" stroke="#9aa3b2" stroke-width="1.5"/>
+<text x="855.0" y="310.5" font-size="15" font-weight="700" fill="#1a1a1a" text-anchor="middle">TV</text>
+<text x="855.0" y="329.5" font-size="12.5" font-weight="400" fill="#5f6672" text-anchor="middle">through the amplifier</text>
+<line x1="710" y1="314" x2="776" y2="314" stroke="#006699" stroke-width="2" marker-end="url(#c)"/>
+<text x="743" y="306" font-size="11" font-weight="700" fill="#006699" text-anchor="middle">HDMI</text>
+<rect x="780" y="426" width="150" height="64" rx="10" fill="#f4f6fb" stroke="#9aa3b2" stroke-width="1.5"/>
+<text x="855.0" y="454.5" font-size="15" font-weight="700" fill="#1a1a1a" text-anchor="middle">AV amplifier</text>
+<text x="855.0" y="473.5" font-size="12.5" font-weight="400" fill="#5f6672" text-anchor="middle">remote keys, volume</text>
+<line x1="776" y1="458" x2="714" y2="458" stroke="#990000" stroke-width="2" marker-end="url(#b)" marker-start="url(#b)"/>
+<text x="747" y="450" font-size="11" font-weight="700" fill="#990000" text-anchor="middle">CEC</text>
+</svg>
