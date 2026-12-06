@@ -59,6 +59,8 @@
     input[type=number] { width: 5.5em; text-align: right; }
     input:focus-visible, button:focus-visible, a:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
     button { min-height: 34px; padding: 0 17px; border: 0; border-radius: 9px; background: var(--control); color: inherit; font: inherit; font-weight: 700; cursor: pointer; white-space: nowrap; transition: background 0.15s; }
+    button.icon { flex: none; width: 34px; padding: 0; display: inline-flex; align-items: center; justify-content: center; }
+    button.icon svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
     button:active:not(:disabled) { background: var(--control-active); }
     button:hover:not(:disabled) { background: var(--control-on); }
     button:disabled { opacity: 0.4; cursor: default; }

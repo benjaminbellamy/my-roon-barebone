@@ -78,6 +78,30 @@ function button(text, action) {
     return made;
 }
 
+// The drawings of the buttons that have no room for words, each in a square of 24 units.
+const DRAWINGS = {
+    // An eye: what is hidden will be shown.
+    shown:  '<path d="M2 12s3.600-6.500 10-6.500S22 12 22 12s-3.600 6.500-10 6.500S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
+    // An eye struck out: what is shown will be hidden.
+    hidden: '<path d="M2 12s3.600-6.500 10-6.500S22 12 22 12s-3.600 6.500-10 6.500S2 12 2 12z"/><circle cx="12" cy="12" r="3"/><path d="M4 4l16 16"/>',
+    // A bin.
+    bin:    '<path d="M4 7h16"/><path d="M9 7V4h6v3"/><path d="M6 7l1 13h10l1-13"/><path d="M10 11v6"/><path d="M14 11v6"/>',
+};
+
+// Gives a button a drawing, and the words it stands for to those who cannot see it.
+function draw(made, drawing, words) {
+    made.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true">' + DRAWINGS[drawing] + "</svg>";
+    made.title = words;
+    made.setAttribute("aria-label", words);
+}
+
+function iconButton(drawing, words, action) {
+    const made = button("", action);
+    made.classList.add("icon");
+    draw(made, drawing, words);
+    return made;
+}
+
 // Resolves with whether the deletion was confirmed in the dialog.
 function confirmDelete(name) {
     const dialog = element("confirm");
@@ -121,16 +145,16 @@ function showAccounts(state) {
                 else                    await load();
             });
 
-            const reveal = button("Show key", () => {
+            const reveal = iconButton("shown", "Show key", () => {
                 input.type = input.type === "password" ? "text" : "password";
-                reveal.textContent = input.type === "password" ? "Show key" : "Hide key";
+                draw(reveal, input.type === "password" ? "shown" : "hidden", input.type === "password" ? "Show key" : "Hide key");
             });
-            const remove = button("Delete key", async () => {
+            const remove = iconButton("bin", "Delete key", async () => {
                 if (!await confirmDelete(account.name)) return;
                 delete input.dataset.typed;
                 await save({ accounts: { [account.id]: "" } });
             });
-            remove.className = "destructive";
+            remove.classList.add("destructive");
 
             const entry = span("", "entry");
             entry.append(input, reveal, remove);
