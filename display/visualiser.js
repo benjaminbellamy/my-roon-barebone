@@ -272,7 +272,8 @@ class Visualiser {
         this.path = null;
         this.waiting = null;
         clearTimeout(this.timer);
-        decoder.kill();
+        // Not asked politely: a decoder that waits to write sound which is no longer read does not hear it, and stays.
+        decoder.kill("SIGKILL");
         this.onFrame(null);
     }
 }

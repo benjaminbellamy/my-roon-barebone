@@ -1,6 +1,7 @@
 "use strict";
 
 const assert = require("node:assert/strict");
+const { spawn } = require("node:child_process");
 const { EventEmitter } = require("node:events");
 const { test } = require("node:test");
 
@@ -207,6 +208,24 @@ test("without a file the pictures stop, and the page is told", () => {
     visualiser.draw();
     assert.ok(!visualiser.running);
     assert.equal(frames[frames.length - 1], null);
+});
+
+test("a decoder that does not listen to a polite request to stop is stopped all the same", async () => {
+    // ffmpeg waiting to write its sound, which is not read any more, does not end when asked to: this stands in for it.
+    let decoder;
+    const run = (command, args, options) => {
+        decoder = spawn("sh", ["-c", "trap '' TERM; while :; do sleep 0.1; done"], options);
+        return decoder;
+    };
+    const visualiser = new Visualiser(() => {}, run);
+    visualiser.follow("/music/a.flac", 0);
+    // The shell has to be up, and deaf, before it is told to stop.
+    await new Promise((resolve) => setTimeout(resolve, 300));
+    const ended = new Promise((resolve) => decoder.on("exit", resolve));
+    visualiser.stop();
+    const outcome = await Promise.race([ended.then(() => "ended"), new Promise((resolve) => setTimeout(resolve, 2000, "still running"))]);
+    if (outcome !== "ended") decoder.kill("SIGKILL");
+    assert.equal(outcome, "ended");
 });
 
 test("a file in several channels is measured channel by channel, each under the name of its loudspeaker", (t) => {
