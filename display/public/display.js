@@ -403,13 +403,16 @@ const SCALE_TOP   = 0.37;
 const SCALE_BEND  = 0.25;
 const SCALE_REACH = 0.33;
 
-// For a dial of that size: how far the scale is from the foot of the needle, which is under the
-// dial and out of sight, how far down that foot is, and half of the angle the needle sweeps.
+// For a dial of that size: the radius of the circle the scale is an arc of, how far down its
+// centre is, and half of the angle of the arc. The scale is flatter than the path of the needle's tip.
 function dialOf(wide, tall) {
     const reach  = SCALE_REACH * wide / tall;
     const radius = (reach * reach + SCALE_BEND * SCALE_BEND) / (2 * SCALE_BEND);
     return { radius: radius, foot: SCALE_TOP + radius, half: Math.asin(reach / radius) };
 }
+// Where the needle turns, in heights of the dial from its top, and the radius of the cap on it.
+const PIVOT     = 1.05;
+const PIVOT_CAP = 0.13;
 const TOP_VOLTS   = Math.pow(10, 3 / 20);
 
 // Where the needle is, from 0 at rest to 1 at +3, for a loudness as visualiser.js gives it.
@@ -531,16 +534,20 @@ function drawDial(context, left, top, wide, tall, needle, peak, name) {
     context.fill();
     context.shadowBlur = 0;
 
-    // The needle comes from under the dial.
+    // The needle turns on a pivot just under the dial: only the top of its round cap is seen.
     context.beginPath();
     context.rect(0, 0, wide, tall);
     context.clip();
     context.strokeStyle = DIAL_INK;
     context.lineWidth = tall * 0.012;
     context.beginPath();
-    context.moveTo(wide / 2, tall * dialOf(wide, tall).foot);
+    context.moveTo(wide / 2, tall * PIVOT);
     context.lineTo(...onDial(wide, tall, needle, 0.14));
     context.stroke();
+    context.beginPath();
+    context.arc(wide / 2, tall * PIVOT, tall * PIVOT_CAP, 0, 2 * Math.PI);
+    context.fillStyle = DIAL_INK;
+    context.fill();
     context.restore();
 }
 
