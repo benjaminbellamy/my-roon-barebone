@@ -391,12 +391,15 @@ const BAR_FALL_PER_S  = 1.1;
 const NEEDLE_MS       = 90;
 // How long the lamp of a dial stays lit after a sound cut at the loudest possible.
 const PEAK_HOLD_MS    = 600;
-// The height of a peak 3 decibels under the loudest possible, on the scale of visualiser.js, where 60 decibels under is 0.
-const PEAK_LAMP       = 1 - 3 / 60;
-// What the meters show now, each value from 0 to 1; the last frame of sound; when each lamp goes out.
+// The height of a peak 1.5 decibels under the loudest possible, on the scale of visualiser.js, where 60 decibels under is 0.
+const PEAK_LAMP       = 1 - 1.5 / 60;
+// How long a lamp takes to light up or to go out: it does not blink.
+const PEAK_FADE_MS    = 150;
+// What the meters show now, each value from 0 to 1; the last frame of sound; when each lamp goes out, and how lit it is, from 0 to 1.
 let meters    = [];
 let sound     = null;
 let peakUntil = [];
+let lamps     = [];
 let animating = false;
 let drawnAt   = 0;
 
@@ -558,7 +561,7 @@ function nameIn(wide, colour) {
     return nameDrawn.canvas;
 }
 
-// needle: from 0 to 1 (see needleOf); peak: whether the lamp is lit; name: as for faceOf().
+// needle: from 0 to 1 (see needleOf); peak: how lit the lamp is, from 0 to 1; name: as for faceOf().
 function drawDial(context, left, top, wide, tall, needle, peak, name) {
     context.save();
     context.globalAlpha = 1;
@@ -567,11 +570,16 @@ function drawDial(context, left, top, wide, tall, needle, peak, name) {
 
     context.beginPath();
     context.arc(wide - tall * 0.25, tall * 0.72, tall * 0.04, 0, 2 * Math.PI);
-    context.fillStyle = peak ? "#ff3b2a" : "#7a1f18";
+    context.fillStyle = "#7a1f18";
+    context.fill();
+    // The lit lamp and its glow, over the dark one.
+    context.globalAlpha = peak;
+    context.fillStyle = "#ff3b2a";
     context.shadowColor = "#ff3b2a";
-    context.shadowBlur = peak ? tall * 0.12 : 0;
+    context.shadowBlur = tall * 0.12;
     context.fill();
     context.shadowBlur = 0;
+    context.globalAlpha = 1;
 
     // The needle turns on the centre of the scale, under the dial: only the very top of its round cap is seen.
     const foot = dialOf(wide, tall).foot;
@@ -657,6 +665,10 @@ function animate(now) {
         const wide = Math.floor(Math.min((width - gap * (columns - 1)) / columns, FLATTEST * tall));
         const left = Math.round((width - columns * wide - gap * (columns - 1)) / 2);
         const top  = Math.round((height - rows.length * tall - gap * (rows.length - 1)) / 2);
+        lamps = meters.map((unused, channel) => {
+            const lit = lamps[channel] || 0, step = elapsed / PEAK_FADE_MS;
+            return now < (peakUntil[channel] || 0) ? Math.min(1, lit + step) : Math.max(0, lit - step);
+        });
         // The first place left empty gets the name of the display, and no other: it is on the screen once.
         let named = false;
         rows.forEach((row, line) => row.forEach((channel, place) => {
@@ -666,7 +678,7 @@ function animate(now) {
                 if (name) context.drawImage(name, left + place * (wide + gap) + Math.round((wide - name.width) / 2), top + line * (tall + gap) + Math.round((tall - name.height) / 2));
                 return;
             }
-            drawDial(context, left + place * (wide + gap), top + line * (tall + gap), wide, tall, meters[channel], now < (peakUntil[channel] || 0), meterNames[channel] || "");
+            drawDial(context, left + place * (wide + gap), top + line * (tall + gap), wide, tall, meters[channel], lamps[channel], meterNames[channel] || "");
         }));
     } else if (meter === "sphere") {
         Sphere.draw(context, width, height, sound.bands, elapsed, { lights: coverLights, wire: context.fillStyle });
