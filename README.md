@@ -120,8 +120,9 @@ service, in [`display/`](display/), which is a Roon extension named *Roon Displa
 - **A sound meter**: a spectrum as bars, a globe of light in the colours of the cover that
   swells and turns with the beat, a VU meter with bars or a VU meter with needles. The VU
   meters have one bar or one dial for each channel, up to eight, under the name of its
-  loudspeaker. The lamp of a dial lights on a peak within 1.5 dB of the loudest possible.
+  loudspeaker. The lamp of a dial lights when its needle goes past +2.
   Where five or eight dials leave an empty place, the name of the display is written.
+  During a pause and between two tracks the meter stays in its tile, at rest.
 - **Roon's own display page** in a tile, when asked for, on the TV only.
 - **A bottom row**: the position in the track, where the music comes from (the library or
   Qobuz), the format of the file (codec, bits, sample
@@ -357,7 +358,9 @@ The second command lists the CEC devices seen through the Pulse-Eight adapter. S
 - **Kiosk start.** `roonkiosk.sh` starts the browser as soon as the display's page answers.
 - **Fullscreen.** It is forced by openbox (`rc.xml`), not asked from qutebrowser: the
   qutebrowser command `:fullscreen` is a toggle, not a state.
-- **Black screen when idle.** A still picture left for hours marks some screens. After
+- **Black screen when idle.** A still picture left for hours marks some screens. While
+  nothing is played, the page only shows the name of the display, which fades in and out and
+  leaves the screen black for half of the time. After
   10 minutes without sound, `roonkiosk.sh` shows a black page; the display page comes back
   as soon as sound plays. The screen is not switched off, because HDMI audio needs the video
   signal. The delay is `IDLE_MINUTES` in the script.
