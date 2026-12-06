@@ -120,8 +120,9 @@ service, in [`display/`](display/), which is a Roon extension named *Roon Displa
 - **A sound meter**: a spectrum as bars, a globe of light in the colours of the cover that
   swells and turns with the beat, a VU meter with bars or a VU meter with needles. The VU
   meters have one bar or one dial for each channel, up to eight, under the name of its
-  loudspeaker.
-- **Roon's own display page** in a tile, when asked for.
+  loudspeaker. The lamp of a dial lights on a peak within 1.5 dB of the loudest possible.
+  Where five or eight dials leave an empty place, the name of the display is written.
+- **Roon's own display page** in a tile, when asked for, on the TV only.
 - **A bottom row**: the position in the track, where the music comes from (the library or
   Qobuz), the format of the file (codec, bits, sample
   rate, channels), the sound mode of the amplifier, the volume and mute.
@@ -165,7 +166,8 @@ on the same machine as Roon Server, and uses that:
   the sources and the keys of their accounts (with a link to the page where each key is
   created), the sound meter, Roon's own page in a tile, the reading speed, the time a picture
   stays, the minimal delay between two changes of the screen, and the address of a Yamaha
-  MusicCast amplifier. The page has no password.
+  MusicCast amplifier. The page has no password. A phone can install it as an application;
+  it does not work offline.
 - **With a MusicCast amplifier**, its sound mode is shown in the bottom row, and it is set to
   *Straight* when a track with more than two channels starts in another mode, *Direct*
   excepted.
@@ -368,6 +370,12 @@ The second command lists the CEC devices seen through the Pulse-Eight adapter. S
 - **Roon's page in a tile.** Its progress bar made the browser grow until it was killed at
   8 GiB. `roon-display.css` stops that animation, and `roonkiosk.sh` reloads the page if the
   browser ever shows an error.
+- **Nothing from outside.** The pages load their files from the NUC, and pictures from the
+  Wikimedia projects. Roon's own page asks a font service on the Internet for its fonts:
+  the kiosk browser refuses every request that does not go to the NUC or to Wikimedia
+  (see `config.py`), and the fonts installed on the NUC are used. For the same reason,
+  Roon's page is not loaded when the display is opened from another device, nor in the
+  preview of the settings page: its tile stays empty there.
 - **qutebrowser option names.** `statusbar.hide` was renamed `statusbar.show`. The
   configuration in this repository uses the new name.
 - **Music shares.** The share definitions (with an encrypted password) are stored by Roon in
