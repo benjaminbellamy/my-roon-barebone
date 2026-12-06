@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Roon Display</title>
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/display.css">
+</head>
+<body>
+<main id="tiles">
+    <section class="tile absent" id="tile-cover"><img id="cover" alt=""></section>
+    <section class="tile absent" id="tile-title">
+        <div class="names">
+            <h1 id="title"></h1>
+            <p id="artists"></p>
+            <p id="album"></p>
+        </div>
+    </section>
+    <section class="tile absent" id="tile-story">
+        <div class="panel">
+            <p id="story"></p>
+            <p id="story-source"></p>
+        </div>
+    </section>
+    <section class="tile absent" id="tile-picture">
+        <div class="frame">
+            <img id="picture" alt="">
+            <p id="picture-credit"></p>
+        </div>
+    </section>
+    <section class="tile absent" id="tile-queue">
+        <div class="panel"><ol id="queue"></ol></div>
+    </section>
+    <section class="tile absent" id="tile-visual">
+        <div class="panel"><canvas id="visual"></canvas></div>
+    </section>
+    <section class="tile absent" id="tile-roon"><iframe id="roon" title="Roon's own display"></iframe></section>
+</main>
+<footer id="bar">
+    <span id="position"></span>
+    <div id="progress"><div id="elapsed"></div></div>
+    <span id="length"></span>
+    <div id="format"></div>
+    <div id="sound-mode"></div>
+    <div id="volume">
+        <span id="volume-icon"></span>
+        <div id="volume-track"><div id="volume-level"></div></div>
+        <span id="volume-label"></span>
+    </div>
+</footer>
+<script src="/palette.js"></script>
+<script src="/layout.js"></script>
+<script src="/icons.js"></script>
+<script src="/display.js"></script>
+</body>
+</html>

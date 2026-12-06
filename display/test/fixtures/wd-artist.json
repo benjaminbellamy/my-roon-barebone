@@ -1,0 +1,690 @@
+{
+ "entities": {
+  "Q15897": {
+   "type": "item",
+   "id": "Q15897",
+   "labels": {
+    "en": {
+     "language": "en",
+     "value": "Amy Winehouse"
+    }
+   },
+   "descriptions": {
+    "en": {
+     "language": "en",
+     "value": "English singer-songwriter (1983–2011)"
+    }
+   },
+   "claims": {
+    "P18": [
+     {
+      "mainsnak": {
+       "snaktype": "value",
+       "property": "P18",
+       "hash": "f9ce36f70983da98f44a7be866f14ade965964fb",
+       "datavalue": {
+        "value": "Amy Winehouse f4962007 crop.jpg",
+        "type": "string"
+       },
+       "datatype": "commonsMedia"
+      },
+      "type": "statement",
+      "id": "Q15897$E001BD2C-B8AB-408B-9E14-F6246C79C27A",
+      "rank": "normal"
+     },
+     {
+      "mainsnak": {
+       "snaktype": "value",
+       "property": "P18",
+       "hash": "5d8aed580de068b7fa9f57abb95a43c76f68e249",
+       "datavalue": {
+        "value": "Amy Winehouse -Virgin Festival, Pimlico, Baltimore, Maryland-4August2007.jpg",
+        "type": "string"
+       },
+       "datatype": "commonsMedia"
+      },
+      "type": "statement",
+      "id": "Q15897$a90329f0-439c-a1f7-2c7e-c615ba7c3007",
+      "rank": "preferred"
+     },
+     {
+      "mainsnak": {
+       "snaktype": "value",
+       "property": "P18",
+       "hash": "2e58c40d8b7a1ad44a0911d958f283236ead0e42",
+       "datavalue": {
+        "value": "Amy Winehouse f5048439.jpg",
+        "type": "string"
+       },
+       "datatype": "commonsMedia"
+      },
+      "type": "statement",
+      "id": "Q15897$36DD0CC3-5BC2-4591-AD56-61F74ED1EE03",
+      "rank": "preferred"
+     }
+    ],
+    "P109": [
+     {
+      "mainsnak": {
+       "snaktype": "value",
+       "property": "P109",
+       "hash": "d635f4598ad47dc1acb097665becebaed93ca741",
+       "datavalue": {
+        "value": "Amy Winehouse sig.svg",
+        "type": "string"
+       },
+       "datatype": "commonsMedia"
+      },
+      "type": "statement",
+      "id": "Q15897$220e58dd-4c75-be3c-9c63-da9dd92b37ce",
+      "rank": "normal"
+     }
+    ],
+    "P509": [
+     {
+      "mainsnak": {
+       "snaktype": "value",
+       "property": "P509",
+       "hash": "6e63e4f6aa3592d8d0e9fddcf08a97c3058ac78f",
+       "datavalue": {
+        "value": {
+         "entity-type": "item",
+         "numeric-id": 205972,
+         "id": "Q205972"
+        },
+        "type": "wikibase-entityid"
+       },
+       "datatype": "wikibase-item"
+      },
+      "type": "statement",
+      "id": "Q15897$d5be9a9d-1ab6-40d6-9265-dcba1d35bf17",
+      "rank": "normal"
+     }
+    ],
+    "P1196": [
+     {
+      "mainsnak": {
+       "snaktype": "value",
+       "property": "P1196",
+       "hash": "95c96aff195f7cfc9cd0c684f46ebed97ae1c5f4",
+       "datavalue": {
+        "value": {
+         "entity-type": "item",
+         "numeric-id": 3739104,
+         "id": "Q3739104"
+        },
+        "type": "wikibase-entityid"
+       },
+       "datatype": "wikibase-item"
+      },
+      "type": "statement",
+      "id": "Q15897$96363741-0986-484F-B8DE-84115ECF66C4",
+      "rank": "normal"
+     }
+    ],
+    "P1477": [
+     {
+      "mainsnak": {
+       "snaktype": "value",
+       "property": "P1477",
+       "hash": "27fede4c4b3f0d1d85ab0be4296be16fadb82980",
+       "datavalue": {
+        "value": {
+         "text": "Amy Jade Winehouse",
+         "language": "en-gb"
+        },
+        "type": "monolingualtext"
+       },
+       "datatype": "monolingualtext"
+      },
+      "type": "statement",
+      "id": "Q15897$73c91cbd-411d-0bb7-fa12-71fcd6ff6920",
+      "rank": "normal"
+     }
+    ],
+    "P19": [
+     {
+      "mainsnak": {
+       "snaktype": "value",
+       "property": "P19",
+       "hash": "fa376ba1a2618c9c091bc4eb3109f6a8548b2897",
+       "datavalue": {
+        "value": {
+         "entity-type": "item",
+         "numeric-id": 2678895,
+         "id": "Q2678895"
+        },
+        "type": "wikibase-entityid"
+       },
+       "datatype": "wikibase-item"
+      },
+      "type": "statement",
+      "id": "q15897$cd91e158-4142-4d48-487c-b0d45f32252a",
+      "rank": "normal"
+     },
+     {
+      "mainsnak": {
+       "snaktype": "value",
+       "property": "P19",
+       "hash": "852d200368a32e692d3ab7e7da543989cea57093",
+       "datavalue": {
+        "value": {
+         "entity-type": "item",
+         "numeric-id": 84,
+         "id": "Q84"
+        },
+        "type": "wikibase-entityid"
+       },
+       "datatype": "wikibase-item"
+      },
+      "type": "statement",
+      "id": "Q15897$77a9fcf5-406f-1c53-9766-c4b22523fd8d",
+      "rank": "normal"
+     },
+     {
+      "mainsnak": {
+       "snaktype": "value",
+       "property": "P19",
+       "hash": "3570a8681c4c6839744a7f98c58ded9181192b43",
+       "datavalue": {
+        "value": {
+         "entity-type": "item",
+         "numeric-id": 5087127,
+         "id": "Q5087127"
+        },
+        "type": "wikibase-entityid"
+       },
+       "datatype": "wikibase-item"
+      },
+      "type": "statement",
+      "id": "Q15897$091f7209-47a4-e42f-0236-f477b5095cfe",
+      "rank": "preferred"
+     }
+    ],
+    "P20": [
+     {
+      "mainsnak": {
+       "snaktype": "value",
+       "property": "P20",
+       "hash": "a0295cf977b6fbd97cb554a99af581cd0172b414",
+       "datavalue": {
+        "value": {
+         "entity-type": "item",
+         "numeric-id": 202088,
+         "id": "Q202088"
+        },
+        "type": "wikibase-entityid"
+       },
+       "datatype": "wikibase-item"
+      },
+      "type": "statement",
+      "id": "Q15897$a8c0be37-42dd-7bb2-7bc8-66b7acc227b5",
+      "rank": "preferred"
+     },
+     {
+      "mainsnak": {
+       "snaktype": "value",
+       "property": "P20",
+       "hash": "fa5d2d94a735557e557df0dc68c3480147d26d1a",
+       "datavalue": {
+        "value": {
+         "entity-type": "item",
+         "numeric-id": 84,
+         "id": "Q84"
+        },
+        "type": "wikibase-entityid"
+       },
+       "datatype": "wikibase-item"
+      },
+      "type": "statement",
+      "id": "Q15897$6c7a9cb2-4ded-a66f-d014-9b41ae227cfe",
+      "rank": "normal"
+     }
+    ],
+    "P106": [
+     {
+      "mainsnak": {
+       "snaktype": "value",
+       "property": "P106",
+       "hash": "61625db170d5128ff2a4c75eea2b5fa7612ee73e",
+       "datavalue": {
+        "value": {
+         "entity-type": "item",
+         "numeric-id": 488205,
+         "id": "Q488205"
+        },
+        "type": "wikibase-entityid"
+       },
+       "datatype": "wikibase-item"
+      },
+      "type": "statement",
+      "id": "Q15897$4279E7F9-426B-4119-A0DE-B123E7794F36",
+      "rank": "normal"
+     },
+     {
+      "mainsnak": {
+       "snaktype": "value",
+       "property": "P106",
+       "hash": "b84229a0310f39be7f26bd725d2c484b415bf2e2",
+       "datavalue": {
+        "value": {
+         "entity-type": "item",
+         "numeric-id": 855091,
+         "id": "Q855091"
+        },
+        "type": "wikibase-entityid"
+       },
+       "datatype": "wikibase-item"
+      },
+      "type": "statement",
+      "id": "Q15897$79A75499-A0E5-4DDF-BDBC-A803D2443019",
+      "rank": "normal"
+     },
+     {
+      "mainsnak": {
+       "snaktype": "value",
+       "property": "P106",
+       "hash": "f9cb3a1c343af62b10a589936ceccaf0eb563240",
+       "datavalue": {
+        "value": {
+         "entity-type": "item",
+         "numeric-id": 15981151,
+         "id": "Q15981151"
+        },
+        "type": "wikibase-entityid"
+       },
+       "datatype": "wikibase-item"
+      },
+      "type": "statement",
+      "id": "Q15897$4C1FF3C8-C1DC-488C-9E89-009618B8E222",
+      "rank": "normal"
+     },
+     {
+      "mainsnak": {
+       "snaktype": "value",
+       "property": "P106",
+       "hash": "1b3378e4de04620662832ab3c19b12384551de3c",
+       "datavalue": {
+        "value": {
+         "entity-type": "item",
+         "numeric-id": 6168364,
+         "id": "Q6168364"
+        },
+        "type": "wikibase-entityid"
+       },
+       "datatype": "wikibase-item"
+      },
+      "type": "statement",
+      "id": "Q15897$BA44568F-AFB5-4C77-BDF0-8B64AA37EB48",
+      "rank": "normal"
+     },
+     {
+      "mainsnak": {
+       "snaktype": "value",
+       "property": "P106",
+       "hash": "7263b8947456c9026f1e8726c6773eb2ec39db24",
+       "datavalue": {
+        "value": {
+         "entity-type": "item",
+         "numeric-id": 639669,
+         "id": "Q639669"
+        },
+        "type": "wikibase-entityid"
+       },
+       "datatype": "wikibase-item"
+      },
+      "type": "statement",
+      "id": "Q15897$C5BF824B-3C2C-44F5-A675-9F576F4879CA",
+      "rank": "normal"
+     },
+     {
+      "mainsnak": {
+       "snaktype": "value",
+       "property": "P106",
+       "hash": "9d93b72105711b85bdaaf5fc4761c41a5d48eb86",
+       "datavalue": {
+        "value": {
+         "entity-type": "item",
+         "numeric-id": 55960555,
+         "id": "Q55960555"
+        },
+        "type": "wikibase-entityid"
+       },
+       "datatype": "wikibase-item"
+      },
+      "type": "statement",
+      "id": "Q15897$4e0ce6fe-40e6-1b4b-b124-015f8e6b40d4",
+      "rank": "normal"
+     },
+     {
+      "mainsnak": {
+       "snaktype": "value",
+       "property": "P106",
+       "hash": "5d9aed2c3197fcda899ff4eb02863355294acc5b",
+       "datavalue": {
+        "value": {
+         "entity-type": "item",
+         "numeric-id": 177220,
+         "id": "Q177220"
+        },
+        "type": "wikibase-entityid"
+       },
+       "datatype": "wikibase-item"
+      },
+      "type": "statement",
+      "id": "Q15897$c9e8742e-49cb-d329-457a-3af2eb8a9f4e",
+      "rank": "normal"
+     },
+     {
+      "mainsnak": {
+       "snaktype": "value",
+       "property": "P106",
+       "hash": "63a0f6b7daac2564b2dec7715441823a1649ba75",
+       "datavalue": {
+        "value": {
+         "entity-type": "item",
+         "numeric-id": 753110,
+         "id": "Q753110"
+        },
+        "type": "wikibase-entityid"
+       },
+       "datatype": "wikibase-item"
+      },
+      "type": "statement",
+      "id": "Q15897$3c8c308f-4c5a-a7a1-3ae2-f7a28fe125a9",
+      "rank": "normal"
+     },
+     {
+      "mainsnak": {
+       "snaktype": "value",
+       "property": "P106",
+       "hash": "f9297a95dae016a21c3094b33ce10828ad6539e6",
+       "datavalue": {
+        "value": {
+         "entity-type": "item",
+         "numeric-id": 36834,
+         "id": "Q36834"
+        },
+        "type": "wikibase-entityid"
+       },
+       "datatype": "wikibase-item"
+      },
+      "type": "statement",
+      "id": "Q15897$f426bd99-4678-d525-4dc9-90ab2b249501",
+      "rank": "normal"
+     }
+    ],
+    "P26": [
+     {
+      "mainsnak": {
+       "snaktype": "value",
+       "property": "P26",
+       "hash": "0bb2a39a2e77facbd37e2b4a6fbb222bde85ae78",
+       "datavalue": {
+        "value": {
+         "entity-type": "item",
+         "numeric-id": 21001112,
+         "id": "Q21001112"
+        },
+        "type": "wikibase-entityid"
+       },
+       "datatype": "wikibase-item"
+      },
+      "type": "statement",
+      "id": "Q15897$a94606e0-426a-f395-0f57-22d76fcf33f6",
+      "rank": "normal"
+     }
+    ],
+    "P1050": [
+     {
+      "mainsnak": {
+       "snaktype": "value",
+       "property": "P1050",
+       "hash": "f610b74c9d93a0939ba7c3d27605e8573c671b6c",
+       "datavalue": {
+        "value": {
+         "entity-type": "item",
+         "numeric-id": 131755,
+         "id": "Q131755"
+        },
+        "type": "wikibase-entityid"
+       },
+       "datatype": "wikibase-item"
+      },
+      "type": "statement",
+      "id": "Q15897$B575CD4C-69F9-4DDF-B278-482947B1D366",
+      "rank": "normal"
+     },
+     {
+      "mainsnak": {
+       "snaktype": "value",
+       "property": "P1050",
+       "hash": "5513130900c71308815eef7c10d6f7371ec8b6c2",
+       "datavalue": {
+        "value": {
+         "entity-type": "item",
+         "numeric-id": 64513386,
+         "id": "Q64513386"
+        },
+        "type": "wikibase-entityid"
+       },
+       "datatype": "wikibase-item"
+      },
+      "type": "statement",
+      "id": "Q15897$cf2b47f8-433c-7827-7486-ee2f391d7d83",
+      "rank": "normal"
+     },
+     {
+      "mainsnak": {
+       "snaktype": "value",
+       "property": "P1050",
+       "hash": "6bcc6568c3310667b103294e959809817415a65e",
+       "datavalue": {
+        "value": {
+         "entity-type": "item",
+         "numeric-id": 15326,
+         "id": "Q15326"
+        },
+        "type": "wikibase-entityid"
+       },
+       "datatype": "wikibase-item"
+      },
+      "type": "statement",
+      "id": "Q15897$0f9502d9-4f99-3c13-7220-d66a737467e5",
+      "rank": "normal"
+     },
+     {
+      "mainsnak": {
+       "snaktype": "value",
+       "property": "P1050",
+       "hash": "d86cde6933adc88a7a7138db84feabe24a1b5bc0",
+       "datavalue": {
+        "value": {
+         "entity-type": "item",
+         "numeric-id": 622527,
+         "id": "Q622527"
+        },
+        "type": "wikibase-entityid"
+       },
+       "datatype": "wikibase-item"
+      },
+      "type": "statement",
+      "id": "Q15897$989a3aba-437b-ebe2-3513-d8ae41b7af56",
+      "rank": "normal"
+     },
+     {
+      "mainsnak": {
+       "snaktype": "value",
+       "property": "P1050",
+       "hash": "b8511528854b360036ae8587a6da1c20630b7555",
+       "datavalue": {
+        "value": {
+         "entity-type": "item",
+         "numeric-id": 188605,
+         "id": "Q188605"
+        },
+        "type": "wikibase-entityid"
+       },
+       "datatype": "wikibase-item"
+      },
+      "type": "statement",
+      "id": "Q15897$65B43C8D-9020-4F96-925B-2BEEE1C4407B",
+      "rank": "normal"
+     }
+    ],
+    "P119": [
+     {
+      "mainsnak": {
+       "snaktype": "value",
+       "property": "P119",
+       "hash": "f9437e42862b6550d6627872e131cf27c5fbf3f8",
+       "datavalue": {
+        "value": {
+         "entity-type": "item",
+         "numeric-id": 149651,
+         "id": "Q149651"
+        },
+        "type": "wikibase-entityid"
+       },
+       "datatype": "wikibase-item"
+      },
+      "type": "statement",
+      "id": "Q15897$57D288AA-30E8-460C-99E2-4610A417070C",
+      "rank": "normal"
+     }
+    ],
+    "P69": [
+     {
+      "mainsnak": {
+       "snaktype": "value",
+       "property": "P69",
+       "hash": "edd8c91c494ebe562d30db9a56a6c3f06e73e690",
+       "datavalue": {
+        "value": {
+         "entity-type": "item",
+         "numeric-id": 653693,
+         "id": "Q653693"
+        },
+        "type": "wikibase-entityid"
+       },
+       "datatype": "wikibase-item"
+      },
+      "type": "statement",
+      "id": "Q15897$8938A208-17FE-443C-9B41-1BE1690C5BA7",
+      "rank": "normal"
+     },
+     {
+      "mainsnak": {
+       "snaktype": "value",
+       "property": "P69",
+       "hash": "11326b9e251e4c18424356990b84b081cdc98a28",
+       "datavalue": {
+        "value": {
+         "entity-type": "item",
+         "numeric-id": 16901553,
+         "id": "Q16901553"
+        },
+        "type": "wikibase-entityid"
+       },
+       "datatype": "wikibase-item"
+      },
+      "type": "statement",
+      "id": "Q15897$b13763d9-48a6-9811-3d86-805681e4b97a",
+      "rank": "normal"
+     },
+     {
+      "mainsnak": {
+       "snaktype": "value",
+       "property": "P69",
+       "hash": "98368e8b9b44b5c0a1851037c5f5765953cba8e7",
+       "datavalue": {
+        "value": {
+         "entity-type": "item",
+         "numeric-id": 4950240,
+         "id": "Q4950240"
+        },
+        "type": "wikibase-entityid"
+       },
+       "datatype": "wikibase-item"
+      },
+      "type": "statement",
+      "id": "Q15897$BEA5B19D-605A-46A3-B009-97E8508DD939",
+      "rank": "normal"
+     },
+     {
+      "mainsnak": {
+       "snaktype": "value",
+       "property": "P69",
+       "hash": "6757cf7f2e6327eb711605123bb6882b60dc8430",
+       "datavalue": {
+        "value": {
+         "entity-type": "item",
+         "numeric-id": 4805677,
+         "id": "Q4805677"
+        },
+        "type": "wikibase-entityid"
+       },
+       "datatype": "wikibase-item"
+      },
+      "type": "statement",
+      "id": "Q15897$12CBD426-A80B-4D13-8B3A-F9B80C4BF737",
+      "rank": "normal"
+     },
+     {
+      "mainsnak": {
+       "snaktype": "value",
+       "property": "P69",
+       "hash": "53be04b2e6571cd6badd41905da2ce46cec92ad3",
+       "datavalue": {
+        "value": {
+         "entity-type": "item",
+         "numeric-id": 796940,
+         "id": "Q796940"
+        },
+        "type": "wikibase-entityid"
+       },
+       "datatype": "wikibase-item"
+      },
+      "type": "statement",
+      "id": "Q15897$883F2737-2777-465C-B02E-E9F1A34A0C80",
+      "rank": "normal"
+     }
+    ],
+    "P569": [
+     {
+      "mainsnak": {
+       "snaktype": "value",
+       "property": "P569",
+       "hash": "a61424ed451ef4ab24ee2e83c3b3d37b2d8bb517",
+       "datavalue": {
+        "value": {
+         "time": "+1983-09-14T00:00:00Z",
+         "timezone": 0,
+         "before": 0,
+         "after": 0,
+         "precision": 11,
+         "calendarmodel": "http://www.wikidata.org/entity/Q1985727"
+        },
+        "type": "time"
+       },
+       "datatype": "time"
+      },
+      "type": "statement",
+      "id": "q15897$351C1184-71CA-4C2B-A546-D15993DB6DA6",
+      "rank": "normal"
+     }
+    ]
+   },
+   "sitelinks": {
+    "enwiki": {
+     "site": "enwiki",
+     "title": "Amy Winehouse",
+     "badges": [
+      "Q17437798"
+     ]
+    }
+   }
+  }
+ },
+ "success": 1
+}

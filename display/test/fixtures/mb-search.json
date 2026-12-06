@@ -1,0 +1,275 @@
+{
+ "created": "2026-12-05T19:19:33.764Z",
+ "count": 90,
+ "offset": 0,
+ "recordings": [
+  {
+   "id": "71cea72c-e1ac-4f43-97fc-8bc7a79569ee",
+   "score": 100,
+   "title": "You Know I’m No Good",
+   "length": 265293,
+   "artist-credit": [
+    {
+     "name": "Amy Winehouse",
+     "artist": {
+      "id": "dfe9a7c4-8cf2-47f4-9dcb-d233c2b86ec3",
+      "name": "Amy Winehouse"
+     }
+    }
+   ],
+   "releases": [
+    {
+     "id": "2246a792-3757-401c-a49a-e01c465c8f71",
+     "title": "Live From Holland!"
+    }
+   ]
+  },
+  {
+   "id": "1c611ad9-a96d-41b6-9153-449704cc50ad",
+   "score": 100,
+   "title": "You Know I’m No Good",
+   "length": 257200,
+   "artist-credit": [
+    {
+     "name": "Amy Winehouse",
+     "artist": {
+      "id": "dfe9a7c4-8cf2-47f4-9dcb-d233c2b86ec3",
+      "name": "Amy Winehouse"
+     }
+    }
+   ],
+   "releases": [
+    {
+     "id": "e3a2c1ab-0c74-4799-9c18-0b8639d7914d",
+     "title": "All Woman 3"
+    }
+   ]
+  },
+  {
+   "id": "6a7ee9f3-64f9-4081-9636-7183c3805ee3",
+   "score": 100,
+   "title": "You Know I’m No Good",
+   "length": 263613,
+   "artist-credit": [
+    {
+     "name": "Amy Winehouse",
+     "artist": {
+      "id": "dfe9a7c4-8cf2-47f4-9dcb-d233c2b86ec3",
+      "name": "Amy Winehouse"
+     }
+    }
+   ],
+   "releases": [
+    {
+     "id": "77c54de5-1f69-4afa-9036-258f42486191",
+     "title": "iTunes Festival: London 2007"
+    },
+    {
+     "id": "af5467b0-187e-4297-85df-21bf0a657572",
+     "title": "iTunes Festival: London"
+    }
+   ]
+  },
+  {
+   "id": "967f5a70-1db5-4e1c-912d-ee200d72fcf5",
+   "score": 100,
+   "title": "You Know I'm No Good",
+   "length": 252000,
+   "artist-credit": [
+    {
+     "name": "Amy Winehouse",
+     "artist": {
+      "id": "dfe9a7c4-8cf2-47f4-9dcb-d233c2b86ec3",
+      "name": "Amy Winehouse"
+     }
+    }
+   ],
+   "releases": [
+    {
+     "id": "03764b17-6bbe-41da-9019-12d4f00a16a4",
+     "title": "Hits – Volume Seven – 2007"
+    }
+   ]
+  },
+  {
+   "id": "2eab7a97-562c-4cb2-b07a-6cbcf64b61f1",
+   "score": 100,
+   "title": "You Know I’m No Good",
+   "length": 255024,
+   "artist-credit": [
+    {
+     "name": "Amy Winehouse",
+     "artist": {
+      "id": "dfe9a7c4-8cf2-47f4-9dcb-d233c2b86ec3",
+      "name": "Amy Winehouse"
+     }
+    }
+   ],
+   "releases": [
+    {
+     "id": "09d8e12a-f801-4005-88fb-19be4d28c761",
+     "title": "Live Eurockéennes 2007"
+    }
+   ]
+  },
+  {
+   "id": "82ee74b0-2461-4653-9384-465d3e2557e0",
+   "score": 100,
+   "title": "You Know I’m No Good",
+   "length": 239000,
+   "artist-credit": [
+    {
+     "name": "Amy Winehouse",
+     "artist": {
+      "id": "dfe9a7c4-8cf2-47f4-9dcb-d233c2b86ec3",
+      "name": "Amy Winehouse"
+     }
+    }
+   ],
+   "releases": [
+    {
+     "id": "1dcb0db2-7d8d-4940-8de4-ae0b8d0e3ea9",
+     "title": "2007-10-15: Absolutely Live, Tempodrom, Berlin (Radio FM 1 Broadcast)"
+    }
+   ]
+  },
+  {
+   "id": "2f531669-d4bb-4e5a-9739-52962dcd09e1",
+   "score": 100,
+   "title": "You Know I’m No Good",
+   "length": 256000,
+   "artist-credit": [
+    {
+     "name": "Amy Winehouse",
+     "artist": {
+      "id": "dfe9a7c4-8cf2-47f4-9dcb-d233c2b86ec3",
+      "name": "Amy Winehouse"
+     }
+    }
+   ],
+   "releases": [
+    {
+     "id": "e107c5cb-6847-4e5d-82fd-e27d946f0aec",
+     "title": "Het Beste uit Power Vrouwen Top 101"
+    }
+   ]
+  },
+  {
+   "id": "2e4cd485-954e-44c3-888a-0469c917aa5c",
+   "score": 100,
+   "title": "You Know I’m No Good",
+   "length": null,
+   "artist-credit": [
+    {
+     "name": "Amy Winehouse",
+     "artist": {
+      "id": "dfe9a7c4-8cf2-47f4-9dcb-d233c2b86ec3",
+      "name": "Amy Winehouse"
+     }
+    }
+   ],
+   "releases": [
+    {
+     "id": "c9042763-a5b6-47cc-a337-2220540c8dce",
+     "title": "Glastonbury 2007"
+    }
+   ]
+  },
+  {
+   "id": "2ba090ed-ad20-470a-b43a-bf19eeff2229",
+   "score": 100,
+   "title": "You Know I’m No Good",
+   "length": 257440,
+   "artist-credit": [
+    {
+     "name": "Amy Winehouse",
+     "artist": {
+      "id": "dfe9a7c4-8cf2-47f4-9dcb-d233c2b86ec3",
+      "name": "Amy Winehouse"
+     }
+    }
+   ],
+   "releases": [
+    {
+     "id": "06fe3b0f-350a-48a3-9455-cf4b86ceed9a",
+     "title": "Back to Black"
+    },
+    {
+     "id": "ec056772-f378-49cb-95ef-be9448b8a487",
+     "title": "2007-02-08: Paradiso, Amsterdam, Netherlands"
+    }
+   ]
+  },
+  {
+   "id": "1704f341-f44a-4e43-92d9-a56c7423d585",
+   "score": 100,
+   "title": "You Know I'm No Good",
+   "length": 253000,
+   "artist-credit": [
+    {
+     "name": "Amy Winehouse",
+     "artist": {
+      "id": "dfe9a7c4-8cf2-47f4-9dcb-d233c2b86ec3",
+      "name": "Amy Winehouse"
+     }
+    }
+   ],
+   "releases": [
+    {
+     "id": "f54c592a-040a-4470-b57f-4f316ed591a4",
+     "title": "The Summer Soul Festival"
+    }
+   ]
+  },
+  {
+   "id": "d24a9500-1a3f-43de-a36a-024cfde4529a",
+   "score": 100,
+   "title": "You Know I’m No Good",
+   "length": 194000,
+   "artist-credit": [
+    {
+     "name": "Amy Winehouse",
+     "artist": {
+      "id": "dfe9a7c4-8cf2-47f4-9dcb-d233c2b86ec3",
+      "name": "Amy Winehouse"
+     }
+    }
+   ],
+   "releases": [
+    {
+     "id": "2c40ba95-92e7-416d-a99d-281277b8006d",
+     "title": "The Soul of Unplugged and Electrified"
+    }
+   ]
+  },
+  {
+   "id": "3c55f43a-1aee-4010-905c-71d76fd6ae12",
+   "score": 100,
+   "title": "You Know I’m No Good",
+   "length": 263000,
+   "artist-credit": [
+    {
+     "name": "Amy Winehouse",
+     "artist": {
+      "id": "dfe9a7c4-8cf2-47f4-9dcb-d233c2b86ec3",
+      "name": "Amy Winehouse"
+     }
+    }
+   ],
+   "releases": [
+    {
+     "id": "dc708753-e7aa-4cfe-ab19-31f7bd2fe8bb",
+     "title": "Back to Black"
+    },
+    {
+     "id": "822a17ea-99aa-4543-8fa2-1568f7c6d094",
+     "title": "Back to Black"
+    },
+    {
+     "id": "ca4b4098-b553-492d-aa6e-02de503e4ac0",
+     "title": "Back to Black"
+    }
+   ]
+  }
+ ]
+}

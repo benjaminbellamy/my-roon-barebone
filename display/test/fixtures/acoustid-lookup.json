@@ -1,0 +1,33 @@
+{
+ "status": "ok",
+ "results": [
+  {
+   "id": "2cdd48db-f7be-4e03-8599-ed0ded081b8a",
+   "score": 0.91442513,
+   "recordings": [
+    {
+     "id": "b5aa5cd7-2645-4822-be9d-e6e2ded7da3c",
+     "title": "Bach, Johann Sebastian/Concerto in D minor BWV1043: Vivace",
+     "duration": 208.293,
+     "releasegroups": [
+      {
+       "id": "2f40139e-f39b-480b-8de0-b20190282537",
+       "title": "The Grand Tour"
+      }
+     ]
+    },
+    {
+     "id": "ee3734e9-2b98-4cbe-b083-26776391fdea",
+     "title": "Concerto for Two Violins in D minor, BWV 1043: I. Vivace",
+     "duration": 208.493,
+     "releasegroups": [
+      {
+       "id": "481272f4-a733-35f8-a5a0-dd0f3da28c2d",
+       "title": "Solo & Double Violin Concertos"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

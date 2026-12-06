@@ -1,0 +1,90 @@
+{
+ "response": {
+  "referents": [
+   {
+    "fragment": "Hand me your Stella and fly\n By the time I’m out the door",
+    "classification": "accepted",
+    "annotations": [
+     {
+      "state": "accepted",
+      "verified": false,
+      "votes_total": 26,
+      "body": {
+       "plain": "Stella Artois is a high alcohol beer associated with drinking culture in England.  The boyfriend in the story hands the narrator his beer, and goes outside to get in a fight."
+      }
+     }
+    ]
+   },
+   {
+    "fragment": "Sweet reunion, Jamaica and Spain\n We’re like how we were again",
+    "classification": "unreviewed",
+    "annotations": [
+     {
+      "state": "pending",
+      "verified": false,
+      "votes_total": 43,
+      "body": {
+       "plain": "Reunited in their ways with Jamaica representing smoking weed and Spain representing drinking wine"
+      }
+     }
+    ]
+   },
+   {
+    "fragment": "I cried for you on the kitchen floor",
+    "classification": "unreviewed",
+    "annotations": [
+     {
+      "state": "pending",
+      "verified": false,
+      "votes_total": 21,
+      "body": {
+       "plain": "Amy breaks down an cries for her boyfriend.  This could because of the guilt she feels about cheating on him.\n\nAlternatively, she could be crying because her boyfriend thinks she will end her self destructive ways once she is married, and she knows that she will not."
+      }
+     }
+    ]
+   },
+   {
+    "fragment": "This is when my buzzer goes\n Run out to meet ya, chips and pita",
+    "classification": "accepted",
+    "annotations": [
+     {
+      "state": "accepted",
+      "verified": false,
+      "votes_total": 21,
+      "body": {
+       "plain": "Her boyfriend rings the door bell and meet her with a chips and pita.\n\nA Chip and Pita is a cheap pita sandwich that is  stuffed with fried potatoes with a choice of a gravy or sauce.  It’s good for soaking up alcohol after a night drinking.\n\nThis detail helps to paint a picture of a young couple in London who frequent dive bars and have a hard drinking lifestyle.\n\nThere is also ambiguity as to the meaning of the phrase “buzzer goes.” It might be the literal buzzer of her apartment, or, in the context of the preceding lines, her orgasm, which she achieves only be thinking of her current boyfriend."
+      }
+     }
+    ]
+   },
+   {
+    "fragment": "Upstairs in bed with my ex-boy\n He’s in the place, but I can’t get joy\n Thinkin’ on you in the final throes",
+    "classification": "unreviewed",
+    "annotations": [
+     {
+      "state": "pending",
+      "verified": false,
+      "votes_total": 25,
+      "body": {
+       "plain": "Amy has cheated on her boyfriend again with her ex.  However, she feels nothing but guilt while she is with him."
+      }
+     }
+    ]
+   },
+   {
+    "fragment": "You tear men down like Roger Moore",
+    "classification": "accepted",
+    "annotations": [
+     {
+      "state": "accepted",
+      "verified": false,
+      "votes_total": 46,
+      "body": {
+       "plain": "A reference to the late James Bond actor, Sir Roger Moore, who would in a Bond manner tear down and defeat his enemies."
+      }
+     }
+    ]
+   }
+  ]
+ }
+}

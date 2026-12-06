@@ -1,0 +1,28 @@
+{
+ "recordings": [
+  {
+   "title": "Dogs (2018 remix)",
+   "disambiguation": "",
+   "length": 1026853,
+   "artist-credit": [
+    {
+     "joinphrase": "",
+     "artist": {
+      "type-id": "e431f5f6-b5d2-343d-8b36-72607fffb74b",
+      "country": "GB",
+      "name": "Pink Floyd",
+      "id": "83d91898-7763-47d7-b03b-b92132375c47",
+      "disambiguation": "",
+      "type": "Group",
+      "sort-name": "Pink Floyd"
+     },
+     "name": "Pink Floyd"
+    }
+   ],
+   "id": "9c3ba1f6-09f3-486c-9039-840e5568e93f",
+   "video": false,
+   "first-release-date": "2022-07-15"
+  }
+ ],
+ "isrc": "GBN9Y1800013"
+}

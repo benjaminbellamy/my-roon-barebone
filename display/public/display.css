@@ -1,0 +1,341 @@
+/*
+ * The screen is a grid of 16 columns by 9 rows of square cells. The last row is
+ * the progress bar; the 8 rows above hold the tiles, made of squares of 4 by 4
+ * cells. The page gives each tile its place (see layout.js).
+ */
+
+:root {
+    /* On a screen that is not 16:9 the grid takes the largest size that fits, and is centred. */
+    --cell: min(100vw / 16, 100vh / 9);
+    --gap: calc(var(--cell) * 0.08);
+    --radius: calc(var(--cell) * 0.25);
+    /* The times of a fade and of a move: display.js sets them, and waits as long. */
+    --fade: 0.7s;
+    --move: 1.6s;
+    /* The colours before a cover has given its own (see palette.js). */
+    --background: #121212;
+    --tile: #1f1f1f;
+    --text: #f2f2f2;
+    --text-dim: #a3a3a3;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+}
+
+html, body {
+    width: 100vw;
+    height: 100vh;
+    overflow: hidden;
+    background: var(--background);
+    color: var(--text);
+    /* From the colours of one album to those of the next. */
+    transition: background-color 1.5s ease, color 1.5s ease;
+    font-family: "Lato", "Inter", "Helvetica Neue", Arial, sans-serif;
+}
+
+body {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+#tiles {
+    position: relative;
+    flex: none;
+    width: calc(var(--cell) * 16);
+    height: calc(var(--cell) * 8);
+}
+
+/*
+ * left, top, width and height are set by the page, and are never animated: a
+ * tile slides to a new place by its transform, which costs the browser no new
+ * layout, and changes its size only while it is faded out (see display.js).
+ */
+.tile {
+    position: absolute;
+    padding: var(--gap);
+    overflow: hidden;
+    transition: transform var(--move) cubic-bezier(0.65, 0, 0.35, 1), opacity var(--fade) ease-in-out;
+    will-change: transform, opacity;
+}
+
+.tile > * {
+    width: 100%;
+    height: 100%;
+    border-radius: var(--radius);
+    overflow: hidden;
+}
+
+/* A tile that has no place takes none: it is not merely transparent. */
+.tile.absent {
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity var(--fade) ease-in-out, visibility 0s linear var(--fade);
+}
+
+/* For who asks the browser for less motion; also what makes a still picture of the page possible. */
+@media (prefers-reduced-motion: reduce) {
+    .tile, .tile.absent {
+        transition: none;
+    }
+}
+
+.tile.fading {
+    opacity: 0;
+}
+
+#cover {
+    display: block;
+    object-fit: cover;
+    background: var(--tile);
+}
+
+.names {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: calc(var(--cell) * 0.4);
+}
+
+#title {
+    font-size: calc(var(--cell) * 0.62);
+    font-weight: 700;
+    line-height: 1.1;
+    overflow-wrap: anywhere;
+}
+
+#artists {
+    margin-top: calc(var(--cell) * 0.25);
+    font-size: calc(var(--cell) * 0.36);
+    line-height: 1.25;
+}
+
+#album {
+    margin-top: calc(var(--cell) * 0.25);
+    font-size: calc(var(--cell) * 0.3);
+    line-height: 1.25;
+    color: var(--text-dim);
+}
+
+/* In a single square the names are smaller, and cut rather than spilled. */
+.narrow #title   { font-size: calc(var(--cell) * 0.42); }
+.narrow #artists { font-size: calc(var(--cell) * 0.27); margin-top: calc(var(--cell) * 0.15); }
+.narrow #album   { font-size: calc(var(--cell) * 0.23); margin-top: calc(var(--cell) * 0.15); }
+
+#title, #artists, #album {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+/* Each name keeps its whole lines: a tile too small cuts none in its height. */
+#title, #artists, #album {
+    flex: none;
+}
+
+/* What a tile one square high holds; a tile two squares high holds more. */
+#title   { -webkit-line-clamp: 2; }
+#artists { -webkit-line-clamp: 2; }
+#album   { -webkit-line-clamp: 1; }
+
+.tall #title   { -webkit-line-clamp: 4; }
+.tall #artists { -webkit-line-clamp: 3; }
+.tall #album   { -webkit-line-clamp: 2; }
+
+.panel {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: calc(var(--cell) * 0.35) calc(var(--cell) * 0.4);
+    background: var(--tile);
+    transition: background-color 1.5s ease;
+}
+
+#story {
+    font-size: calc(var(--cell) * 0.26);
+    line-height: 1.4;
+}
+
+.narrow #story { font-size: calc(var(--cell) * 0.2); }
+.large #story  { font-size: calc(var(--cell) * 0.34); }
+
+#story-source {
+    margin-top: calc(var(--cell) * 0.2);
+    font-size: calc(var(--cell) * 0.11);
+    color: var(--text-dim);
+}
+
+#queue {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: calc(var(--cell) * 0.1);
+    height: 100%;
+    padding: 0;
+    list-style: none;
+    font-size: calc(var(--cell) * 0.2);
+    overflow: hidden;
+}
+
+/* The song being played stands out; those before it and after it stay back. */
+#queue li {
+    display: flex;
+    justify-content: space-between;
+    gap: calc(var(--cell) * 0.2);
+    flex: none;
+    font-variant-numeric: tabular-nums;
+    color: var(--text-dim);
+}
+
+#queue li span:first-child {
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+#queue .current {
+    font-weight: 700;
+    color: var(--text);
+}
+
+/* The canvas takes the room of its tile, whatever the number of pixels it was last given. */
+#visual {
+    display: block;
+    flex: 1 1 0;
+    min-height: 0;
+    width: 100%;
+}
+
+.frame {
+    position: relative;
+    background: var(--tile);
+}
+
+#picture {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    /* Portraits are cut at the bottom rather than at the face. */
+    object-position: 50% 25%;
+    /* Behind a logo drawn in black on nothing, which would not show on a dark tile. */
+    background: #dcdcdc;
+}
+
+#picture-credit {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    padding: calc(var(--cell) * 0.08) calc(var(--cell) * 0.25);
+    font-size: calc(var(--cell) * 0.11);
+    background: rgba(0, 0, 0, 0.6);
+    color: var(--text);
+}
+
+#roon {
+    display: block;
+    border: 0;
+    background: var(--tile);
+}
+
+#bar {
+    flex: none;
+    width: calc(var(--cell) * 16);
+    display: flex;
+    align-items: center;
+    gap: calc(var(--cell) * 0.3);
+    height: var(--cell);
+    padding: 0 calc(var(--cell) * 0.5);
+    font-size: calc(var(--cell) * 0.24);
+    font-variant-numeric: tabular-nums;
+    color: var(--text-dim);
+}
+
+#progress {
+    flex: 1;
+    height: calc(var(--cell) * 0.06);
+    border-radius: calc(var(--cell) * 0.03);
+    background: var(--tile);
+    overflow: hidden;
+}
+
+/* No transition on the width: Roon gives the position once a second, and a
+   bar gliding without end between two values kept the kiosk browser drawing
+   all the time (see roon-display.css of the kiosk). */
+#elapsed {
+    width: 0;
+    height: 100%;
+    /* The same for every album: a bar in the colour of the cover was ugly on some. */
+    background: #e6e6e6;
+}
+
+#format, #sound-mode, #volume {
+    display: flex;
+    align-items: center;
+    margin-left: calc(var(--cell) * 0.3);
+}
+
+#format {
+    gap: calc(var(--cell) * 0.3);
+}
+
+.badge {
+    display: flex;
+    align-items: center;
+    gap: calc(var(--cell) * 0.08);
+    white-space: nowrap;
+}
+
+svg.icon {
+    width: calc(var(--cell) * 0.34);
+    height: calc(var(--cell) * 0.34);
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+svg.icon .solid {
+    fill: currentColor;
+    stroke: none;
+}
+
+#volume {
+    gap: calc(var(--cell) * 0.12);
+}
+
+#volume-icon {
+    display: flex;
+}
+
+#volume-track {
+    width: calc(var(--cell) * 0.5);
+    height: calc(var(--cell) * 0.06);
+    border-radius: calc(var(--cell) * 0.03);
+    background: var(--tile);
+    overflow: hidden;
+}
+
+#volume-level {
+    height: 100%;
+    background: var(--text-dim);
+    transition: width 0.3s ease;
+}
+
+.muted #volume-level {
+    background: transparent;
+}
+
+.hidden {
+    visibility: hidden;
+}
+
+/* The meters stand on the screen itself, without the background of a tile. */
+#tile-visual .panel {
+    background: none;
+}

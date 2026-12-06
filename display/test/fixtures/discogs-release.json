@@ -1,0 +1,1456 @@
+{
+ "id": 825438,
+ "uri": "https://www.discogs.com/release/825438-Amy-Winehouse-Back-To-Black",
+ "title": "Back To Black",
+ "notes": "Enhanced content provides access to exclusive videos on the Amy Winehouse Website.\n\nMade in EU.\n\nAll tracks published by EMI Music Publishing, except track 5 published by EMI Blackwood Music Inc., EMI Music Pub. Ltd., Inouye Music (BMI), track 7 published by EMI Music Publishing, Jobete Music Inc. and Jobete Music (UK) Ltd, track 10 published by EMI Music Publishing, IQ Music Ltd.\n\nTrack 7 contains a sample interpolation of [url=https://www.discogs.com/Marvin-Gaye-Tammi-Terrell-Aint-No-Mountain-High-Enough/master/253523]Ain't No Mountain High Enough[/url] written by Nickolas Ashford and Valerie Simpson. Published by Jobete Music Inc. and Jobete Music (UK) Ltd.\n\nTrack 10 contains a sample interpolation of [url=https://www.discogs.com/Icemen-My-Girl-Shes-A-Fox-I-Wonder-What-It-Takes/release/3001828]\"She's A Fox Now\"[/url] written by Richard and Robert Poindexter. Published by IQ Music Ltd.",
+ "companies": [
+  {
+   "name": "Universal Island Records Ltd.",
+   "entity_type_name": "Phonographic Copyright (p)"
+  },
+  {
+   "name": "Universal Island Records Ltd.",
+   "entity_type_name": "Copyright (c)"
+  },
+  {
+   "name": "EMI Music Publishing",
+   "entity_type_name": "Published By"
+  },
+  {
+   "name": "EMI Blackwood Music Inc.",
+   "entity_type_name": "Published By"
+  },
+  {
+   "name": "Inouye Music",
+   "entity_type_name": "Published By"
+  },
+  {
+   "name": "Jobete Music, Inc.",
+   "entity_type_name": "Published By"
+  },
+  {
+   "name": "Jobete Music (UK) Ltd.",
+   "entity_type_name": "Published By"
+  },
+  {
+   "name": "IQ Music Ltd.",
+   "entity_type_name": "Published By"
+  },
+  {
+   "name": "Dapking Studios",
+   "entity_type_name": "Recorded At"
+  },
+  {
+   "name": "Chung King Studios",
+   "entity_type_name": "Recorded At"
+  },
+  {
+   "name": "Metropolis Studios",
+   "entity_type_name": "Recorded At"
+  },
+  {
+   "name": "Daptone Studios",
+   "entity_type_name": "Recorded At"
+  },
+  {
+   "name": "Allido Sound",
+   "entity_type_name": "Recorded At"
+  },
+  {
+   "name": "Instrument Zoo",
+   "entity_type_name": "Recorded At"
+  },
+  {
+   "name": "Free Barrabas!",
+   "entity_type_name": "Designed At"
+  }
+ ],
+ "extraartists": [
+  {
+   "name": "Alex Hutchinson",
+   "anv": "",
+   "role": "Design",
+   "tracks": ""
+  },
+  {
+   "name": "Dom Morley",
+   "anv": "",
+   "role": "Engineer",
+   "tracks": "1, 5, 6, 10"
+  },
+  {
+   "name": "Raye Cosbert",
+   "anv": "",
+   "role": "Management",
+   "tracks": ""
+  },
+  {
+   "name": "Gary Noble",
+   "anv": "Gary \"G Major\" Noble",
+   "role": "Mixed By",
+   "tracks": "3, 4, 9, 11"
+  },
+  {
+   "name": "Tom Elmhirst",
+   "anv": "",
+   "role": "Mixed By",
+   "tracks": "1, 2, 5 to 8, 10"
+  },
+  {
+   "name": "James Wisner",
+   "anv": "",
+   "role": "Mixed By [Assistant]",
+   "tracks": "3, 4, 9, 11"
+  },
+  {
+   "name": "Matt Paul",
+   "anv": "",
+   "role": "Mixed By [Assistant]",
+   "tracks": "1, 2, 5 to 8, 10"
+  },
+  {
+   "name": "Mischa Richter",
+   "anv": "",
+   "role": "Photography By",
+   "tracks": ""
+  },
+  {
+   "name": "Harry Benson (2)",
+   "anv": "",
+   "role": "Photography By [Centre Page]",
+   "tracks": ""
+  },
+  {
+   "name": "Mark Ronson",
+   "anv": "",
+   "role": "Producer",
+   "tracks": "1, 2, 5, 6, 8, 10"
+  },
+  {
+   "name": "Salaam Remi",
+   "anv": "SALAAMREMI.COM",
+   "role": "Producer",
+   "tracks": "3, 4, 7, 9, 11"
+  },
+  {
+   "name": "Franklin Socorro",
+   "anv": "",
+   "role": "Recorded By",
+   "tracks": "3, 4, 7, 9, 11"
+  },
+  {
+   "name": "Gleyder \"Gee\" Disla",
+   "anv": "",
+   "role": "Recorded By [Assistant]",
+   "tracks": "3, 4, 7, 9, 11"
+  },
+  {
+   "name": "Shomari \"Sho\" Dillon",
+   "anv": "",
+   "role": "Recorded By [Assistant]",
+   "tracks": "3, 4, 7, 9, 11"
+  },
+  {
+   "name": "Amy Winehouse",
+   "anv": "",
+   "role": "Written-By",
+   "tracks": "1-4, 6, 9, 11"
+  }
+ ],
+ "tracklist": [
+  {
+   "position": "1",
+   "type_": "track",
+   "title": "Rehab",
+   "duration": "3:34",
+   "extraartists": [
+    {
+     "name": "Andy Mackintosh",
+     "anv": "",
+     "role": "Alto Saxophone",
+     "tracks": ""
+    },
+    {
+     "name": "Snake Davis",
+     "anv": "Chris Davies",
+     "role": "Alto Saxophone",
+     "tracks": ""
+    },
+    {
+     "name": "Gabriel Roth",
+     "anv": "",
+     "role": "Arranged By [Band]",
+     "tracks": ""
+    },
+    {
+     "name": "Mark Ronson",
+     "anv": "",
+     "role": "Arranged By [Band]",
+     "tracks": ""
+    },
+    {
+     "name": "Chris Elliott",
+     "anv": "",
+     "role": "Arranged By [Orchestra], Conductor",
+     "tracks": ""
+    },
+    {
+     "name": "Dave Bishop",
+     "anv": "",
+     "role": "Baritone Saxophone",
+     "tracks": ""
+    },
+    {
+     "name": "Ian Hendrickson-Smith",
+     "anv": "",
+     "role": "Baritone Saxophone",
+     "tracks": ""
+    },
+    {
+     "name": "Nick Movshon",
+     "anv": "",
+     "role": "Bass Guitar",
+     "tracks": ""
+    },
+    {
+     "name": "Anthony Pleeth",
+     "anv": "",
+     "role": "Cello",
+     "tracks": ""
+    },
+    {
+     "name": "Joely Koos",
+     "anv": "",
+     "role": "Cello",
+     "tracks": ""
+    },
+    {
+     "name": "John Heley",
+     "anv": "",
+     "role": "Cello",
+     "tracks": ""
+    },
+    {
+     "name": "Isobel Griffiths",
+     "anv": "",
+     "role": "Contractor [Orchestra]",
+     "tracks": ""
+    },
+    {
+     "name": "Homer Steinweiss",
+     "anv": "",
+     "role": "Drums",
+     "tracks": ""
+    },
+    {
+     "name": "Jesse Gladstone",
+     "anv": "",
+     "role": "Engineer [Assistant]",
+     "tracks": ""
+    },
+    {
+     "name": "Mike Makowski",
+     "anv": "",
+     "role": "Engineer [Assistant]",
+     "tracks": ""
+    },
+    {
+     "name": "Binky Griptite",
+     "anv": "",
+     "role": "Guitar",
+     "tracks": ""
+    },
+    {
+     "name": "Thomas Brenneck",
+     "anv": "",
+     "role": "Guitar",
+     "tracks": ""
+    },
+    {
+     "name": "Mark Ronson",
+     "anv": "",
+     "role": "Handclaps",
+     "tracks": ""
+    },
+    {
+     "name": "Vaughan Merrick",
+     "anv": "",
+     "role": "Handclaps",
+     "tracks": ""
+    },
+    {
+     "name": "Helen Tunstall",
+     "anv": "",
+     "role": "Harp",
+     "tracks": ""
+    },
+    {
+     "name": "Perry Montague-Mason",
+     "anv": "",
+     "role": "Leader [Orchestra]",
+     "tracks": ""
+    },
+    {
+     "name": "Frank Ricotti",
+     "anv": "",
+     "role": "Percussion",
+     "tracks": ""
+    },
+    {
+     "name": "Victor Axelrod",
+     "anv": "",
+     "role": "Piano, Electric Piano [Wurlitzer], Handclaps",
+     "tracks": ""
+    },
+    {
+     "name": "Mark Ronson",
+     "anv": "",
+     "role": "Recorded By",
+     "tracks": ""
+    },
+    {
+     "name": "Vaughan Merrick",
+     "anv": "",
+     "role": "Recorded By",
+     "tracks": ""
+    },
+    {
+     "name": "Jamie Talbot",
+     "anv": "",
+     "role": "Tenor Saxophone",
+     "tracks": ""
+    },
+    {
+     "name": "Mike Smith (3)",
+     "anv": "",
+     "role": "Tenor Saxophone",
+     "tracks": ""
+    },
+    {
+     "name": "Neal Sugarman",
+     "anv": "",
+     "role": "Tenor Saxophone",
+     "tracks": ""
+    },
+    {
+     "name": "Richard Edwards (2)",
+     "anv": "",
+     "role": "Tenor Trombone",
+     "tracks": ""
+    },
+    {
+     "name": "Dave Guy",
+     "anv": "",
+     "role": "Trumpet",
+     "tracks": ""
+    },
+    {
+     "name": "Steve Sidwell",
+     "anv": "",
+     "role": "Trumpet",
+     "tracks": ""
+    },
+    {
+     "name": "Bruce White",
+     "anv": "",
+     "role": "Viola",
+     "tracks": ""
+    },
+    {
+     "name": "Jon Thorne (3)",
+     "anv": "",
+     "role": "Viola",
+     "tracks": ""
+    },
+    {
+     "name": "Katie Wilkinson",
+     "anv": "",
+     "role": "Viola",
+     "tracks": ""
+    },
+    {
+     "name": "Rachel Bolt",
+     "anv": "",
+     "role": "Viola",
+     "tracks": ""
+    },
+    {
+     "name": "Boguslaw Kostecki",
+     "anv": "",
+     "role": "Violin",
+     "tracks": ""
+    },
+    {
+     "name": "Chris Tombling",
+     "anv": "",
+     "role": "Violin",
+     "tracks": ""
+    },
+    {
+     "name": "Elizabeth Edwards",
+     "anv": "Liz Edwards",
+     "role": "Violin",
+     "tracks": ""
+    },
+    {
+     "name": "Everton Nelson",
+     "anv": "",
+     "role": "Violin",
+     "tracks": ""
+    },
+    {
+     "name": "Jonathan Rees",
+     "anv": "",
+     "role": "Violin",
+     "tracks": ""
+    },
+    {
+     "name": "Mark Berrow",
+     "anv": "",
+     "role": "Violin",
+     "tracks": ""
+    },
+    {
+     "name": "Perry Montague-Mason",
+     "anv": "",
+     "role": "Violin",
+     "tracks": ""
+    },
+    {
+     "name": "Peter Hanson",
+     "anv": "",
+     "role": "Violin",
+     "tracks": ""
+    },
+    {
+     "name": "Tom Pigott-Smith",
+     "anv": "Tom Piggot-Smith",
+     "role": "Violin",
+     "tracks": ""
+    },
+    {
+     "name": "Warren Zielinski",
+     "anv": "",
+     "role": "Violin",
+     "tracks": ""
+    }
+   ]
+  },
+  {
+   "position": "2",
+   "type_": "track",
+   "title": "You Know I'm No Good",
+   "duration": "4:17",
+   "extraartists": [
+    {
+     "name": "Gabriel Roth",
+     "anv": "",
+     "role": "Arranged By [Band]",
+     "tracks": ""
+    },
+    {
+     "name": "Mark Ronson",
+     "anv": "",
+     "role": "Arranged By [Band]",
+     "tracks": ""
+    },
+    {
+     "name": "Ian Hendrickson-Smith",
+     "anv": "",
+     "role": "Baritone Saxophone",
+     "tracks": ""
+    },
+    {
+     "name": "Nick Movshon",
+     "anv": "",
+     "role": "Bass Guitar",
+     "tracks": ""
+    },
+    {
+     "name": "Homer Steinweiss",
+     "anv": "",
+     "role": "Drums",
+     "tracks": ""
+    },
+    {
+     "name": "Jesse Gladstone",
+     "anv": "",
+     "role": "Engineer [Assistant]",
+     "tracks": ""
+    },
+    {
+     "name": "Mike Makowski",
+     "anv": "",
+     "role": "Engineer [Assistant]",
+     "tracks": ""
+    },
+    {
+     "name": "Binky Griptite",
+     "anv": "",
+     "role": "Guitar",
+     "tracks": ""
+    },
+    {
+     "name": "Thomas Brenneck",
+     "anv": "",
+     "role": "Guitar",
+     "tracks": ""
+    },
+    {
+     "name": "Victor Axelrod",
+     "anv": "",
+     "role": "Piano, Electric Piano [Wurlitzer], Handclaps",
+     "tracks": ""
+    },
+    {
+     "name": "Mark Ronson",
+     "anv": "",
+     "role": "Recorded By",
+     "tracks": ""
+    },
+    {
+     "name": "Vaughan Merrick",
+     "anv": "",
+     "role": "Recorded By",
+     "tracks": ""
+    },
+    {
+     "name": "Neal Sugarman",
+     "anv": "",
+     "role": "Tenor Saxophone",
+     "tracks": ""
+    },
+    {
+     "name": "Dave Guy",
+     "anv": "",
+     "role": "Trumpet",
+     "tracks": ""
+    }
+   ]
+  },
+  {
+   "position": "3",
+   "type_": "track",
+   "title": "Me And Mr Jones",
+   "duration": "2:33",
+   "extraartists": [
+    {
+     "name": "Bruce Purse",
+     "anv": "",
+     "role": "Bass Trumpet, Flugelhorn",
+     "tracks": ""
+    },
+    {
+     "name": "Salaam Remi",
+     "anv": "",
+     "role": "Double Bass [Upright Bass], Drums, Piano",
+     "tracks": ""
+    },
+    {
+     "name": "Amy Winehouse",
+     "anv": "",
+     "role": "Guitar, Backing Vocals",
+     "tracks": ""
+    },
+    {
+     "name": "Vincent Henry",
+     "anv": "",
+     "role": "Guitar, Baritone Saxophone, Tenor Saxophone",
+     "tracks": ""
+    }
+   ]
+  },
+  {
+   "position": "4",
+   "type_": "track",
+   "title": "Just Friends",
+   "duration": "3:13",
+   "extraartists": [
+    {
+     "name": "Salaam Remi",
+     "anv": "",
+     "role": "Bass",
+     "tracks": ""
+    },
+    {
+     "name": "Vincent Henry",
+     "anv": "",
+     "role": "Clarinet, Bass Clarinet, Guitar",
+     "tracks": ""
+    },
+    {
+     "name": "Troy Auxilly-Wilson",
+     "anv": "",
+     "role": "Drums",
+     "tracks": ""
+    },
+    {
+     "name": "Amy Winehouse",
+     "anv": "",
+     "role": "Guitar",
+     "tracks": ""
+    },
+    {
+     "name": "John F. Adams",
+     "anv": "John Adams",
+     "role": "Organ, Electric Piano [Rhodes]",
+     "tracks": ""
+    },
+    {
+     "name": "Bruce Purse",
+     "anv": "",
+     "role": "Trumpet, Bass Trumpet, Flugelhorn",
+     "tracks": ""
+    }
+   ]
+  },
+  {
+   "position": "5",
+   "type_": "track",
+   "title": "Back To Black",
+   "duration": "4:01",
+   "extraartists": [
+    {
+     "name": "Andy Mackintosh",
+     "anv": "",
+     "role": "Alto Saxophone",
+     "tracks": ""
+    },
+    {
+     "name": "Snake Davis",
+     "anv": "Chris Davies",
+     "role": "Alto Saxophone",
+     "tracks": ""
+    },
+    {
+     "name": "Gabriel Roth",
+     "anv": "",
+     "role": "Arranged By [Band]",
+     "tracks": ""
+    },
+    {
+     "name": "Chris Elliott",
+     "anv": "",
+     "role": "Arranged By [Orchestra], Conductor",
+     "tracks": ""
+    },
+    {
+     "name": "Dave Bishop",
+     "anv": "",
+     "role": "Baritone Saxophone",
+     "tracks": ""
+    },
+    {
+     "name": "Nick Movshon",
+     "anv": "",
+     "role": "Bass Guitar",
+     "tracks": ""
+    },
+    {
+     "name": "Anthony Pleeth",
+     "anv": "",
+     "role": "Cello",
+     "tracks": ""
+    },
+    {
+     "name": "Joely Koos",
+     "anv": "",
+     "role": "Cello",
+     "tracks": ""
+    },
+    {
+     "name": "John Heley",
+     "anv": "",
+     "role": "Cello",
+     "tracks": ""
+    },
+    {
+     "name": "Isobel Griffiths",
+     "anv": "",
+     "role": "Contractor",
+     "tracks": ""
+    },
+    {
+     "name": "Homer Steinweiss",
+     "anv": "",
+     "role": "Drums",
+     "tracks": ""
+    },
+    {
+     "name": "Jesse Gladstone",
+     "anv": "",
+     "role": "Engineer [Assistant]",
+     "tracks": ""
+    },
+    {
+     "name": "Mike Makowski",
+     "anv": "",
+     "role": "Engineer [Assistant]",
+     "tracks": ""
+    },
+    {
+     "name": "Binky Griptite",
+     "anv": "",
+     "role": "Guitar",
+     "tracks": ""
+    },
+    {
+     "name": "Thomas Brenneck",
+     "anv": "",
+     "role": "Guitar",
+     "tracks": ""
+    },
+    {
+     "name": "Perry Montague-Mason",
+     "anv": "",
+     "role": "Leader [Orchestra]",
+     "tracks": ""
+    },
+    {
+     "name": "Frank Ricotti",
+     "anv": "",
+     "role": "Percussion",
+     "tracks": ""
+    },
+    {
+     "name": "Victor Axelrod",
+     "anv": "",
+     "role": "Piano",
+     "tracks": ""
+    },
+    {
+     "name": "Mark Ronson",
+     "anv": "",
+     "role": "Recorded By",
+     "tracks": ""
+    },
+    {
+     "name": "Vaughan Merrick",
+     "anv": "",
+     "role": "Recorded By",
+     "tracks": ""
+    },
+    {
+     "name": "Jamie Talbot",
+     "anv": "",
+     "role": "Tenor Saxophone",
+     "tracks": ""
+    },
+    {
+     "name": "Bruce White",
+     "anv": "",
+     "role": "Viola",
+     "tracks": ""
+    },
+    {
+     "name": "Jon Thorne (3)",
+     "anv": "",
+     "role": "Viola",
+     "tracks": ""
+    },
+    {
+     "name": "Katie Wilkinson",
+     "anv": "",
+     "role": "Viola",
+     "tracks": ""
+    },
+    {
+     "name": "Rachel Bolt",
+     "anv": "",
+     "role": "Viola",
+     "tracks": ""
+    },
+    {
+     "name": "Boguslaw Kostecki",
+     "anv": "",
+     "role": "Violin",
+     "tracks": ""
+    },
+    {
+     "name": "Chris Tombling",
+     "anv": "",
+     "role": "Violin",
+     "tracks": ""
+    },
+    {
+     "name": "Elizabeth Edwards",
+     "anv": "Liz Edwards",
+     "role": "Violin",
+     "tracks": ""
+    },
+    {
+     "name": "Everton Nelson",
+     "anv": "",
+     "role": "Violin",
+     "tracks": ""
+    },
+    {
+     "name": "Jonathan Rees",
+     "anv": "",
+     "role": "Violin",
+     "tracks": ""
+    },
+    {
+     "name": "Mark Berrow",
+     "anv": "",
+     "role": "Violin",
+     "tracks": ""
+    },
+    {
+     "name": "Perry Montague-Mason",
+     "anv": "",
+     "role": "Violin",
+     "tracks": ""
+    },
+    {
+     "name": "Peter Hanson",
+     "anv": "",
+     "role": "Violin",
+     "tracks": ""
+    },
+    {
+     "name": "Tom Pigott-Smith",
+     "anv": "Tom Piggot-Smith",
+     "role": "Violin",
+     "tracks": ""
+    },
+    {
+     "name": "Warren Zielinski",
+     "anv": "",
+     "role": "Violin",
+     "tracks": ""
+    },
+    {
+     "name": "Amy Winehouse",
+     "anv": "",
+     "role": "Written-By",
+     "tracks": ""
+    },
+    {
+     "name": "Mark Ronson",
+     "anv": "",
+     "role": "Written-By, Arranged By [Band], Tambourine",
+     "tracks": ""
+    }
+   ]
+  },
+  {
+   "position": "6",
+   "type_": "track",
+   "title": "Love Is A Losing Game",
+   "duration": "2:35",
+   "extraartists": [
+    {
+     "name": "Andy Mackintosh",
+     "anv": "",
+     "role": "Alto Saxophone",
+     "tracks": ""
+    },
+    {
+     "name": "Snake Davis",
+     "anv": "Chris Davies",
+     "role": "Alto Saxophone",
+     "tracks": ""
+    },
+    {
+     "name": "Gabriel Roth",
+     "anv": "",
+     "role": "Arranged By [Band]",
+     "tracks": ""
+    },
+    {
+     "name": "Mark Ronson",
+     "anv": "",
+     "role": "Arranged By [Band]",
+     "tracks": ""
+    },
+    {
+     "name": "Chris Elliott",
+     "anv": "",
+     "role": "Arranged By [Orchestra], Conductor",
+     "tracks": ""
+    },
+    {
+     "name": "Dave Bishop",
+     "anv": "",
+     "role": "Baritone Saxophone",
+     "tracks": ""
+    },
+    {
+     "name": "Nick Movshon",
+     "anv": "",
+     "role": "Bass Guitar",
+     "tracks": ""
+    },
+    {
+     "name": "Anthony Pleeth",
+     "anv": "",
+     "role": "Cello",
+     "tracks": ""
+    },
+    {
+     "name": "Joely Koos",
+     "anv": "",
+     "role": "Cello",
+     "tracks": ""
+    },
+    {
+     "name": "John Heley",
+     "anv": "",
+     "role": "Cello",
+     "tracks": ""
+    },
+    {
+     "name": "Isobel Griffiths",
+     "anv": "",
+     "role": "Contractor [Orchestra]",
+     "tracks": ""
+    },
+    {
+     "name": "Homer Steinweiss",
+     "anv": "",
+     "role": "Drums",
+     "tracks": ""
+    },
+    {
+     "name": "Jesse Gladstone",
+     "anv": "",
+     "role": "Engineer [Assistant]",
+     "tracks": ""
+    },
+    {
+     "name": "Mike Makowski",
+     "anv": "",
+     "role": "Engineer [Assistant]",
+     "tracks": ""
+    },
+    {
+     "name": "Binky Griptite",
+     "anv": "",
+     "role": "Guitar",
+     "tracks": ""
+    },
+    {
+     "name": "Thomas Brenneck",
+     "anv": "",
+     "role": "Guitar",
+     "tracks": ""
+    },
+    {
+     "name": "Helen Tunstall",
+     "anv": "",
+     "role": "Harp",
+     "tracks": ""
+    },
+    {
+     "name": "Perry Montague-Mason",
+     "anv": "",
+     "role": "Leader [Orchestra]",
+     "tracks": ""
+    },
+    {
+     "name": "Frank Ricotti",
+     "anv": "",
+     "role": "Percussion",
+     "tracks": ""
+    },
+    {
+     "name": "Victor Axelrod",
+     "anv": "",
+     "role": "Piano",
+     "tracks": ""
+    },
+    {
+     "name": "Mark Ronson",
+     "anv": "",
+     "role": "Recorded By",
+     "tracks": ""
+    },
+    {
+     "name": "Vaughan Merrick",
+     "anv": "",
+     "role": "Recorded By",
+     "tracks": ""
+    },
+    {
+     "name": "Jamie Talbot",
+     "anv": "",
+     "role": "Tenor Saxophone",
+     "tracks": ""
+    },
+    {
+     "name": "Mike Smith (3)",
+     "anv": "",
+     "role": "Tenor Saxophone",
+     "tracks": ""
+    },
+    {
+     "name": "Richard Edwards (2)",
+     "anv": "",
+     "role": "Tenor Trombone",
+     "tracks": ""
+    },
+    {
+     "name": "Steve Sidwell",
+     "anv": "",
+     "role": "Trumpet",
+     "tracks": ""
+    },
+    {
+     "name": "Bruce White",
+     "anv": "",
+     "role": "Viola",
+     "tracks": ""
+    },
+    {
+     "name": "Jon Thorne (3)",
+     "anv": "",
+     "role": "Viola",
+     "tracks": ""
+    },
+    {
+     "name": "Katie Wilkinson",
+     "anv": "",
+     "role": "Viola",
+     "tracks": ""
+    },
+    {
+     "name": "Rachel Bolt",
+     "anv": "",
+     "role": "Viola",
+     "tracks": ""
+    },
+    {
+     "name": "Boguslaw Kostecki",
+     "anv": "",
+     "role": "Violin",
+     "tracks": ""
+    },
+    {
+     "name": "Chris Tombling",
+     "anv": "",
+     "role": "Violin",
+     "tracks": ""
+    },
+    {
+     "name": "Elizabeth Edwards",
+     "anv": "Liz Edwards",
+     "role": "Violin",
+     "tracks": ""
+    },
+    {
+     "name": "Everton Nelson",
+     "anv": "",
+     "role": "Violin",
+     "tracks": ""
+    },
+    {
+     "name": "Jonathan Rees",
+     "anv": "",
+     "role": "Violin",
+     "tracks": ""
+    },
+    {
+     "name": "Mark Berrow",
+     "anv": "",
+     "role": "Violin",
+     "tracks": ""
+    },
+    {
+     "name": "Perry Montague-Mason",
+     "anv": "",
+     "role": "Violin",
+     "tracks": ""
+    },
+    {
+     "name": "Peter Hanson",
+     "anv": "",
+     "role": "Violin",
+     "tracks": ""
+    },
+    {
+     "name": "Tom Pigott-Smith",
+     "anv": "Tom Piggot-Smith",
+     "role": "Violin",
+     "tracks": ""
+    },
+    {
+     "name": "Warren Zielinski",
+     "anv": "",
+     "role": "Violin",
+     "tracks": ""
+    }
+   ]
+  },
+  {
+   "position": "7",
+   "type_": "track",
+   "title": "Tears Dry On Their Own",
+   "duration": "3:06",
+   "extraartists": [
+    {
+     "name": "Amy Winehouse",
+     "anv": "",
+     "role": "Backing Vocals",
+     "tracks": ""
+    },
+    {
+     "name": "Vincent Henry",
+     "anv": "",
+     "role": "Baritone Saxophone, Tenor Saxophone, Alto Saxophone, Flute, Clarinet, Piano, Celesta, Guitar",
+     "tracks": ""
+    },
+    {
+     "name": "Salaam Remi",
+     "anv": "",
+     "role": "Bass, Piano, Guitar",
+     "tracks": ""
+    },
+    {
+     "name": "Troy Auxilly-Wilson",
+     "anv": "",
+     "role": "Drums, Tambourine",
+     "tracks": ""
+    },
+    {
+     "name": "Marvin Gaye",
+     "anv": "",
+     "role": "Performer [Uncredited, Sample Interpolation]",
+     "tracks": ""
+    },
+    {
+     "name": "Tammi Terrell",
+     "anv": "",
+     "role": "Performer [Uncredited, Sample Interpolation]",
+     "tracks": ""
+    },
+    {
+     "name": "Bruce Purse",
+     "anv": "",
+     "role": "Trumpet, Bass Trumpet, Flugelhorn",
+     "tracks": ""
+    },
+    {
+     "name": "Amy Winehouse",
+     "anv": "",
+     "role": "Written-By",
+     "tracks": ""
+    },
+    {
+     "name": "Ashford & Simpson",
+     "anv": "Nickolas Ashford and Valerie Simpson",
+     "role": "Written-By",
+     "tracks": ""
+    },
+    {
+     "name": "Ashford & Simpson",
+     "anv": "Nickolas Ashford and Valerie Simpson",
+     "role": "Written-By [Sample Interpolation]",
+     "tracks": ""
+    }
+   ]
+  },
+  {
+   "position": "8",
+   "type_": "track",
+   "title": "Wake Up Alone",
+   "duration": "3:42",
+   "extraartists": [
+    {
+     "name": "Gabriel Roth",
+     "anv": "",
+     "role": "Arranged By [Band]",
+     "tracks": ""
+    },
+    {
+     "name": "Mark Ronson",
+     "anv": "",
+     "role": "Arranged By [Band], Recorded By",
+     "tracks": ""
+    },
+    {
+     "name": "Nick Movshon",
+     "anv": "",
+     "role": "Bass Guitar",
+     "tracks": ""
+    },
+    {
+     "name": "Homer Steinweiss",
+     "anv": "",
+     "role": "Drums",
+     "tracks": ""
+    },
+    {
+     "name": "Jesse Gladstone",
+     "anv": "",
+     "role": "Engineer [Assistant]",
+     "tracks": ""
+    },
+    {
+     "name": "Mike Makowski",
+     "anv": "",
+     "role": "Engineer [Assistant]",
+     "tracks": ""
+    },
+    {
+     "name": "Binky Griptite",
+     "anv": "",
+     "role": "Guitar",
+     "tracks": ""
+    },
+    {
+     "name": "Thomas Brenneck",
+     "anv": "",
+     "role": "Guitar",
+     "tracks": ""
+    },
+    {
+     "name": "Victor Axelrod",
+     "anv": "",
+     "role": "Piano",
+     "tracks": ""
+    },
+    {
+     "name": "Vaughan Merrick",
+     "anv": "",
+     "role": "Recorded By",
+     "tracks": ""
+    },
+    {
+     "name": "Paul Staveley O'Duffy",
+     "anv": "Paul O'Duffy",
+     "role": "Written-By",
+     "tracks": ""
+    }
+   ]
+  },
+  {
+   "position": "9",
+   "type_": "track",
+   "title": "Some Unholy War",
+   "duration": "2:22",
+   "extraartists": [
+    {
+     "name": "Salaam Remi",
+     "anv": "",
+     "role": "Bass, Drums, Guitar",
+     "tracks": ""
+    },
+    {
+     "name": "Vincent Henry",
+     "anv": "",
+     "role": "Guitar",
+     "tracks": ""
+    },
+    {
+     "name": "Amy Winehouse",
+     "anv": "",
+     "role": "Guitar, Backing Vocals",
+     "tracks": ""
+    },
+    {
+     "name": "John F. Adams",
+     "anv": "John Adams",
+     "role": "Organ",
+     "tracks": ""
+    }
+   ]
+  },
+  {
+   "position": "10",
+   "type_": "track",
+   "title": "He Can Only Hold Her",
+   "duration": "2:46",
+   "extraartists": [
+    {
+     "name": "Ade Omotayo",
+     "anv": "Ade",
+     "role": "Backing Vocals",
+     "tracks": ""
+    },
+    {
+     "name": "Zalon Thompson",
+     "anv": "Zalon",
+     "role": "Backing Vocals",
+     "tracks": ""
+    },
+    {
+     "name": "Cochemea Gastelum",
+     "anv": "",
+     "role": "Baritone Saxophone",
+     "tracks": ""
+    },
+    {
+     "name": "Nick Movshon",
+     "anv": "",
+     "role": "Bass Guitar",
+     "tracks": ""
+    },
+    {
+     "name": "Homer Steinweiss",
+     "anv": "",
+     "role": "Drums",
+     "tracks": ""
+    },
+    {
+     "name": "Mark Ronson",
+     "anv": "",
+     "role": "Finger Snaps",
+     "tracks": ""
+    },
+    {
+     "name": "Binky Griptite",
+     "anv": "",
+     "role": "Guitar",
+     "tracks": ""
+    },
+    {
+     "name": "Thomas Brenneck",
+     "anv": "",
+     "role": "Guitar",
+     "tracks": ""
+    },
+    {
+     "name": "Sam Koppelman",
+     "anv": "",
+     "role": "Percussion",
+     "tracks": ""
+    },
+    {
+     "name": "The Icemen (2)",
+     "anv": "",
+     "role": "Performer [Uncredited, Sample interpolation]",
+     "tracks": ""
+    },
+    {
+     "name": "Victor Axelrod",
+     "anv": "",
+     "role": "Piano",
+     "tracks": ""
+    },
+    {
+     "name": "P*Nut",
+     "anv": "",
+     "role": "Producer [Original Demo]",
+     "tracks": ""
+    },
+    {
+     "name": "Derek Pacuk",
+     "anv": "",
+     "role": "Recorded By",
+     "tracks": ""
+    },
+    {
+     "name": "Dom Morley",
+     "anv": "",
+     "role": "Recorded By",
+     "tracks": ""
+    },
+    {
+     "name": "Gabriel Roth",
+     "anv": "",
+     "role": "Recorded By",
+     "tracks": ""
+    },
+    {
+     "name": "Matt Paul",
+     "anv": "",
+     "role": "Recorded By",
+     "tracks": ""
+    },
+    {
+     "name": "Vaughan Merrick",
+     "anv": "",
+     "role": "Recorded By",
+     "tracks": ""
+    },
+    {
+     "name": "Neal Sugarman",
+     "anv": "",
+     "role": "Tenor Saxophone",
+     "tracks": ""
+    },
+    {
+     "name": "Dave Guy",
+     "anv": "",
+     "role": "Trumpet",
+     "tracks": ""
+    },
+    {
+     "name": "Amy Winehouse",
+     "anv": "",
+     "role": "Written-By",
+     "tracks": ""
+    },
+    {
+     "name": "Richard Poindexter",
+     "anv": "",
+     "role": "Written-By",
+     "tracks": ""
+    },
+    {
+     "name": "Robert Poindexter",
+     "anv": "",
+     "role": "Written-By",
+     "tracks": ""
+    },
+    {
+     "name": "Richard Poindexter",
+     "anv": "",
+     "role": "Written-By [Sample Interpolation]",
+     "tracks": ""
+    },
+    {
+     "name": "Robert Poindexter",
+     "anv": "",
+     "role": "Written-By [Sample Interpolation]",
+     "tracks": ""
+    }
+   ]
+  },
+  {
+   "position": "11",
+   "type_": "track",
+   "title": "Addicted",
+   "duration": "2:45",
+   "extraartists": [
+    {
+     "name": "Salaam Remi",
+     "anv": "",
+     "role": "Bass, Drums",
+     "tracks": ""
+    },
+    {
+     "name": "Troy Auxilly-Wilson",
+     "anv": "",
+     "role": "Drums",
+     "tracks": ""
+    },
+    {
+     "name": "Amy Winehouse",
+     "anv": "",
+     "role": "Guitar, Backing Vocals",
+     "tracks": ""
+    },
+    {
+     "name": "John F. Adams",
+     "anv": "John Adams",
+     "role": "Organ, Organ [Rhodes]",
+     "tracks": ""
+    },
+    {
+     "name": "Vincent Henry",
+     "anv": "",
+     "role": "Saxophone, Guitar",
+     "tracks": ""
+    },
+    {
+     "name": "Bruce Purse",
+     "anv": "",
+     "role": "Trumpet, Bass Trumpet, Flugelhorn",
+     "tracks": ""
+    }
+   ]
+  }
+ ]
+}

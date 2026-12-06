@@ -1,0 +1,55 @@
+{
+ "created": "2026-12-05T19:19:40.570Z",
+ "count": 6,
+ "offset": 0,
+ "release-groups": [
+  {
+   "id": "395c3c5d-a677-3c1f-ac1f-1beff237f62d",
+   "score": 100,
+   "title": "Back to Black",
+   "primary-type": "Single",
+   "secondary-types": null
+  },
+  {
+   "id": "6eac2e57-ee50-36f8-b0c4-c4c847a2c098",
+   "score": 100,
+   "title": "Back to Black",
+   "primary-type": "Album",
+   "secondary-types": null
+  },
+  {
+   "id": "943e83f7-f231-4e4b-995b-488111f1751e",
+   "score": 88,
+   "title": "Frank & Back to Black",
+   "primary-type": "Album",
+   "secondary-types": [
+    "Compilation"
+   ]
+  },
+  {
+   "id": "8400ddfa-acc1-46bf-9dd7-c9ab35892140",
+   "score": 88,
+   "title": "Back to Black: B‐Sides",
+   "primary-type": "EP",
+   "secondary-types": [
+    "Compilation"
+   ]
+  },
+  {
+   "id": "10ee9e20-ea0e-4863-b563-85a485099855",
+   "score": 81,
+   "title": "Back to Black (Remixes & B Sides)",
+   "primary-type": "EP",
+   "secondary-types": null
+  },
+  {
+   "id": "287c9187-08c3-4c36-bbfa-20fea5eccb9d",
+   "score": 81,
+   "title": "Back to Black - The Singles Remixes",
+   "primary-type": "EP",
+   "secondary-types": [
+    "Remix"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,355 @@
+{
+ "entities": {
+  "Q131272": {
+   "type": "item",
+   "id": "Q131272",
+   "labels": {
+    "en": {
+     "language": "en",
+     "value": "soul"
+    }
+   }
+  },
+  "Q131755": {
+   "type": "item",
+   "id": "Q131755",
+   "labels": {
+    "en": {
+     "language": "en",
+     "value": "bipolar disorder"
+    }
+   }
+  },
+  "Q134556": {
+   "type": "item",
+   "id": "Q134556",
+   "labels": {
+    "en": {
+     "language": "en",
+     "value": "single"
+    }
+   }
+  },
+  "Q149651": {
+   "type": "item",
+   "id": "Q149651",
+   "labels": {
+    "en": {
+     "language": "en",
+     "value": "Edgware"
+    }
+   }
+  },
+  "Q15326": {
+   "type": "item",
+   "id": "Q15326",
+   "labels": {
+    "en": {
+     "language": "en",
+     "value": "alcoholism"
+    }
+   }
+  },
+  "Q156670": {
+   "type": "item",
+   "id": "Q156670",
+   "labels": {
+    "en": {
+     "language": "en",
+     "value": "Back to Black"
+    }
+   }
+  },
+  "Q15897": {
+   "type": "item",
+   "id": "Q15897",
+   "labels": {
+    "en": {
+     "language": "en",
+     "value": "Amy Winehouse"
+    }
+   }
+  },
+  "Q15981151": {
+   "type": "item",
+   "id": "Q15981151",
+   "labels": {
+    "en": {
+     "language": "en",
+     "value": "jazz musician"
+    }
+   }
+  },
+  "Q16901553": {
+   "type": "item",
+   "id": "Q16901553",
+   "labels": {
+    "en": {
+     "language": "en",
+     "value": "The Mount, Mill Hill International"
+    }
+   }
+  },
+  "Q177220": {
+   "type": "item",
+   "id": "Q177220",
+   "labels": {
+    "en": {
+     "language": "en",
+     "value": "singer"
+    }
+   }
+  },
+  "Q1860": {
+   "type": "item",
+   "id": "Q1860",
+   "labels": {
+    "en": {
+     "language": "en",
+     "value": "English"
+    }
+   }
+  },
+  "Q188605": {
+   "type": "item",
+   "id": "Q188605",
+   "labels": {
+    "en": {
+     "language": "en",
+     "value": "pulmonary emphysema"
+    }
+   }
+  },
+  "Q190585": {
+   "type": "item",
+   "id": "Q190585",
+   "labels": {
+    "en": {
+     "language": "en",
+     "value": "Island Records"
+    }
+   }
+  },
+  "Q202088": {
+   "type": "item",
+   "id": "Q202088",
+   "labels": {
+    "en": {
+     "language": "en",
+     "value": "London Borough of Camden"
+    }
+   }
+  },
+  "Q205972": {
+   "type": "item",
+   "id": "Q205972",
+   "labels": {
+    "en": {
+     "language": "en",
+     "value": "alcohol intoxication"
+    }
+   }
+  },
+  "Q21001112": {
+   "type": "item",
+   "id": "Q21001112",
+   "labels": {
+    "en": {
+     "language": "en",
+     "value": "Blake Fielder-Civil"
+    }
+   }
+  },
+  "Q257517": {
+   "type": "item",
+   "id": "Q257517",
+   "labels": {
+    "en": {
+     "language": "en",
+     "value": "Rehab"
+    }
+   }
+  },
+  "Q2678895": {
+   "type": "item",
+   "id": "Q2678895",
+   "labels": {
+    "en": {
+     "language": "en",
+     "value": "Southgate"
+    }
+   }
+  },
+  "Q36834": {
+   "type": "item",
+   "id": "Q36834",
+   "labels": {
+    "en": {
+     "language": "en",
+     "value": "composer"
+    }
+   }
+  },
+  "Q3739104": {
+   "type": "item",
+   "id": "Q3739104",
+   "labels": {
+    "en": {
+     "language": "en",
+     "value": "natural causes"
+    }
+   }
+  },
+  "Q4805677": {
+   "type": "item",
+   "id": "Q4805677",
+   "labels": {
+    "en": {
+     "language": "en",
+     "value": "Ashmole Academy"
+    }
+   }
+  },
+  "Q488205": {
+   "type": "item",
+   "id": "Q488205",
+   "labels": {
+    "en": {
+     "language": "en",
+     "value": "singer-songwriter"
+    }
+   }
+  },
+  "Q4950240": {
+   "type": "item",
+   "id": "Q4950240",
+   "labels": {
+    "en": {
+     "language": "en",
+     "value": "Bourne Grammar School"
+    }
+   }
+  },
+  "Q5087127": {
+   "type": "item",
+   "id": "Q5087127",
+   "labels": {
+    "en": {
+     "language": "en",
+     "value": "Chase Farm Hospital"
+    }
+   }
+  },
+  "Q55960555": {
+   "type": "item",
+   "id": "Q55960555",
+   "labels": {
+    "en": {
+     "language": "en",
+     "value": "recording artist"
+    }
+   }
+  },
+  "Q6168364": {
+   "type": "item",
+   "id": "Q6168364",
+   "labels": {
+    "en": {
+     "language": "en",
+     "value": "jazz guitarist"
+    }
+   }
+  },
+  "Q622527": {
+   "type": "item",
+   "id": "Q622527",
+   "labels": {
+    "en": {
+     "language": "en",
+     "value": "self-injury"
+    }
+   }
+  },
+  "Q639669": {
+   "type": "item",
+   "id": "Q639669",
+   "labels": {
+    "en": {
+     "language": "en",
+     "value": "musician"
+    }
+   }
+  },
+  "Q64513386": {
+   "type": "item",
+   "id": "Q64513386",
+   "labels": {
+    "en": {
+     "language": "en",
+     "value": "bulimia nervosa"
+    }
+   }
+  },
+  "Q653693": {
+   "type": "item",
+   "id": "Q653693",
+   "labels": {
+    "en": {
+     "language": "en",
+     "value": "Sylvia Young Theatre School"
+    }
+   }
+  },
+  "Q753110": {
+   "type": "item",
+   "id": "Q753110",
+   "labels": {
+    "en": {
+     "language": "en",
+     "value": "songwriter"
+    }
+   }
+  },
+  "Q796940": {
+   "type": "item",
+   "id": "Q796940",
+   "labels": {
+    "en": {
+     "language": "en",
+     "value": "BRIT School for Performing Arts and Technology"
+    }
+   }
+  },
+  "Q84": {
+   "type": "item",
+   "id": "Q84",
+   "labels": {
+    "en": {
+     "language": "en",
+     "value": "London"
+    }
+   }
+  },
+  "Q855091": {
+   "type": "item",
+   "id": "Q855091",
+   "labels": {
+    "en": {
+     "language": "en",
+     "value": "guitarist"
+    }
+   }
+  },
+  "Q957761": {
+   "type": "item",
+   "id": "Q957761",
+   "labels": {
+    "en": {
+     "language": "en",
+     "value": "Back to Black"
+    }
+   }
+  }
+ },
+ "success": 1
+}

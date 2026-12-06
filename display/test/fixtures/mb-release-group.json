@@ -1,0 +1,48 @@
+{
+ "secondary-type-ids": [],
+ "title": "Back to Black",
+ "primary-type": "Album",
+ "disambiguation": "",
+ "first-release-date": "2006-10-30",
+ "id": "6eac2e57-ee50-36f8-b0c4-c4c847a2c098",
+ "primary-type-id": "f529b476-6e62-324f-b0aa-1f3e33d313fc",
+ "secondary-types": [],
+ "relations": [
+  {
+   "attributes": [],
+   "attribute-ids": {},
+   "end": null,
+   "target-type": "url",
+   "begin": null,
+   "type": "discogs",
+   "source-credit": "",
+   "target-credit": "",
+   "type-id": "99e550f3-5ab4-3110-b5b9-fe01d970b126",
+   "url": {
+    "resource": "https://www.discogs.com/master/51256",
+    "id": "c7b1c1a5-518b-45fc-8326-3e15b6d214db"
+   },
+   "attribute-values": {},
+   "ended": false,
+   "direction": "forward"
+  },
+  {
+   "url": {
+    "resource": "https://www.wikidata.org/wiki/Q156670",
+    "id": "86f1e1b6-bb60-484b-aaad-1d071b297808"
+   },
+   "attribute-values": {},
+   "ended": false,
+   "direction": "forward",
+   "target-credit": "",
+   "type-id": "b988d08c-5d86-4a57-9557-c83b399e3580",
+   "begin": null,
+   "type": "wikidata",
+   "source-credit": "",
+   "attributes": [],
+   "attribute-ids": {},
+   "target-type": "url",
+   "end": null
+  }
+ ]
+}

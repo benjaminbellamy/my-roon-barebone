@@ -1,0 +1,135 @@
+{
+ "batchcomplete": true,
+ "query": {
+  "pages": [
+   {
+    "ns": 6,
+    "title": "File:This file does not exist 12345.jpg",
+    "missing": true,
+    "imagerepository": ""
+   },
+   {
+    "pageid": 2345052,
+    "ns": 6,
+    "title": "File:Amy Winehouse f5048439.jpg",
+    "imagerepository": "local",
+    "imageinfo": [
+     {
+      "size": 1156854,
+      "width": 4368,
+      "height": 2912,
+      "thumburl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/52/Amy_Winehouse_f5048439.jpg/1920px-Amy_Winehouse_f5048439.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "thumbwidth": 1920,
+      "thumbheight": 1280,
+      "responsiveUrls": {
+       "2": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/52/Amy_Winehouse_f5048439.jpg/3840px-Amy_Winehouse_f5048439.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+      },
+      "thumbattribs": {
+       "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/52/Amy_Winehouse_f5048439.jpg/1920px-Amy_Winehouse_f5048439.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+       "decoding": "async",
+       "loading": "lazy",
+       "width": 1920,
+       "height": 1280,
+       "srcset": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/52/Amy_Winehouse_f5048439.jpg/3840px-Amy_Winehouse_f5048439.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail 2x"
+      },
+      "url": "https://upload.wikimedia.org/wikipedia/commons/5/52/Amy_Winehouse_f5048439.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "descriptionurl": "https://commons.wikimedia.org/wiki/File:Amy_Winehouse_f5048439.jpg",
+      "descriptionshorturl": "https://commons.wikimedia.org/wiki/Special:Redirect/page/2345052",
+      "extmetadata": {
+       "Artist": {
+        "value": "<a href=\"//commons.wikimedia.org/wiki/User:Rama\" title=\"User:Rama\">Rama</a>",
+        "source": "commons-desc-page"
+       },
+       "LicenseShortName": {
+        "value": "CC BY-SA 2.0 fr",
+        "source": "commons-desc-page",
+        "hidden": ""
+       }
+      },
+      "mime": "image/jpeg"
+     }
+    ]
+   },
+   {
+    "pageid": 25559769,
+    "ns": 6,
+    "title": "File:Amy Winehouse -Virgin Festival, Pimlico, Baltimore, Maryland-4August2007.jpg",
+    "imagerepository": "local",
+    "imageinfo": [
+     {
+      "size": 2803314,
+      "width": 1794,
+      "height": 2945,
+      "thumburl": "https://upload.wikimedia.org/wikipedia/commons/4/4c/Amy_Winehouse_-Virgin_Festival%2C_Pimlico%2C_Baltimore%2C_Maryland-4August2007.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+      "thumbwidth": 1920,
+      "thumbheight": 3152,
+      "thumbattribs": {
+       "src": "https://upload.wikimedia.org/wikipedia/commons/4/4c/Amy_Winehouse_-Virgin_Festival%2C_Pimlico%2C_Baltimore%2C_Maryland-4August2007.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+       "decoding": "async",
+       "loading": "lazy",
+       "width": 1920,
+       "height": 3152
+      },
+      "url": "https://upload.wikimedia.org/wikipedia/commons/4/4c/Amy_Winehouse_-Virgin_Festival%2C_Pimlico%2C_Baltimore%2C_Maryland-4August2007.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "descriptionurl": "https://commons.wikimedia.org/wiki/File:Amy_Winehouse_-Virgin_Festival,_Pimlico,_Baltimore,_Maryland-4August2007.jpg",
+      "descriptionshorturl": "https://commons.wikimedia.org/wiki/Special:Redirect/page/25559769",
+      "extmetadata": {
+       "Artist": {
+        "value": "Gregory Gebhardt from Laguna Beach, CA, USA",
+        "source": "commons-desc-page"
+       },
+       "LicenseShortName": {
+        "value": "CC BY 2.0",
+        "source": "commons-desc-page",
+        "hidden": ""
+       }
+      },
+      "mime": "image/jpeg"
+     }
+    ]
+   },
+   {
+    "pageid": 167586949,
+    "ns": 6,
+    "title": "File:Amy Winehouse sig.svg",
+    "imagerepository": "local",
+    "imageinfo": [
+     {
+      "size": 3120,
+      "width": 400,
+      "height": 288,
+      "thumburl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/22/Amy_Winehouse_sig.svg/1920px-Amy_Winehouse_sig.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "thumbwidth": 1920,
+      "thumbheight": 1382,
+      "responsiveUrls": {
+       "2": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/22/Amy_Winehouse_sig.svg/3840px-Amy_Winehouse_sig.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+      },
+      "thumbattribs": {
+       "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/22/Amy_Winehouse_sig.svg/1920px-Amy_Winehouse_sig.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+       "decoding": "async",
+       "loading": "lazy",
+       "width": 1920,
+       "height": 1382,
+       "srcset": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/22/Amy_Winehouse_sig.svg/3840px-Amy_Winehouse_sig.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail 2x"
+      },
+      "url": "https://upload.wikimedia.org/wikipedia/commons/2/22/Amy_Winehouse_sig.svg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "descriptionurl": "https://commons.wikimedia.org/wiki/File:Amy_Winehouse_sig.svg",
+      "descriptionshorturl": "https://commons.wikimedia.org/wiki/Special:Redirect/page/167586949",
+      "extmetadata": {
+       "Artist": {
+        "value": "Amy Winehouse",
+        "source": "commons-desc-page"
+       },
+       "LicenseShortName": {
+        "value": "Public domain",
+        "source": "commons-desc-page",
+        "hidden": ""
+       }
+      },
+      "mime": "image/svg+xml"
+     }
+    ]
+   }
+  ]
+ }
+}

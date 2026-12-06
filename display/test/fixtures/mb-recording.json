@@ -1,0 +1,54 @@
+{
+ "length": 257267,
+ "relations": [
+  {
+   "work": {
+    "language": "eng",
+    "attributes": [],
+    "type": "Song",
+    "type-id": "f061270a-2fd6-32f1-a641-f0f8676d14e6",
+    "id": "7c208a4d-4c79-31cd-8354-0eb6ac0c296a",
+    "languages": [
+     "eng"
+    ],
+    "title": "You Know I’m No Good",
+    "iswcs": [
+     "T-900.192.724-8"
+    ],
+    "disambiguation": ""
+   },
+   "direction": "forward",
+   "target-credit": "",
+   "source-credit": "",
+   "attribute-ids": {},
+   "attribute-values": {},
+   "end": null,
+   "ended": false,
+   "target-type": "work",
+   "begin": null,
+   "type-id": "a3005666-a872-32c3-ad06-98af558e99b0",
+   "type": "performance",
+   "attributes": []
+  }
+ ],
+ "id": "69fe6ae9-a7d7-42ff-aade-eaf9adfd8350",
+ "artist-credit": [
+  {
+   "name": "Amy Winehouse",
+   "joinphrase": "",
+   "artist": {
+    "sort-name": "Winehouse, Amy",
+    "country": "GB",
+    "disambiguation": "",
+    "name": "Amy Winehouse",
+    "type-id": "b6e035f4-3ce9-331c-97df-83397230b0df",
+    "id": "dfe9a7c4-8cf2-47f4-9dcb-d233c2b86ec3",
+    "type": "Person"
+   }
+  }
+ ],
+ "video": false,
+ "title": "You Know I’m No Good",
+ "first-release-date": "2006",
+ "disambiguation": ""
+}

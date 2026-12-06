@@ -1,0 +1,108 @@
+{
+ "sort-name": "Winehouse, Amy",
+ "relations": [
+  {
+   "attribute-ids": {},
+   "type": "allmusic",
+   "type-id": "6b3e3c85-0002-4f34-aca6-80ace0d7e846",
+   "url": {
+    "id": "cd07ed0a-3831-4fd0-b8c9-807e456a7d60",
+    "resource": "https://www.allmusic.com/artist/mn0000627026"
+   },
+   "begin": null,
+   "ended": false,
+   "direction": "forward",
+   "target-type": "url",
+   "end": null,
+   "attributes": [],
+   "source-credit": "",
+   "target-credit": "",
+   "attribute-values": {}
+  },
+  {
+   "direction": "forward",
+   "target-type": "url",
+   "end": null,
+   "ended": false,
+   "attribute-values": {},
+   "target-credit": "",
+   "source-credit": "",
+   "attributes": [],
+   "attribute-ids": {},
+   "type": "discogs",
+   "url": {
+    "id": "a3cb1f17-af63-4126-b5d2-db6637cbbc41",
+    "resource": "https://www.discogs.com/artist/151223"
+   },
+   "begin": null,
+   "type-id": "04a5b104-a4c2-4bac-99a1-7b837c37d9e4"
+  },
+  {
+   "attributes": [],
+   "source-credit": "",
+   "target-credit": "",
+   "attribute-values": {},
+   "ended": false,
+   "direction": "forward",
+   "target-type": "url",
+   "end": null,
+   "type-id": "689870a4-a1e4-4912-b17f-7b2664215698",
+   "url": {
+    "resource": "https://www.wikidata.org/wiki/Q15897",
+    "id": "7196205e-6def-496e-a981-80b5487f19f9"
+   },
+   "begin": null,
+   "attribute-ids": {},
+   "type": "wikidata"
+  }
+ ],
+ "type-id": "b6e035f4-3ce9-331c-97df-83397230b0df",
+ "end-area": {
+  "sort-name": "Camden",
+  "iso-3166-2-codes": [
+   "GB-CMD"
+  ],
+  "type-id": null,
+  "type": null,
+  "disambiguation": "",
+  "name": "Camden",
+  "id": "627f7b90-32b6-4bc6-b11e-ee1d86ca1cd7"
+ },
+ "gender": "Female",
+ "isnis": [
+  "0000000079920467"
+ ],
+ "type": "Person",
+ "ipis": [
+  "00461733556"
+ ],
+ "gender-id": "93452b5a-a947-30c8-934f-6a4056b151c2",
+ "name": "Amy Winehouse",
+ "country": "GB",
+ "life-span": {
+  "begin": "1983-09-14",
+  "end": "2011-07-23",
+  "ended": true
+ },
+ "begin-area": {
+  "type": null,
+  "sort-name": "Southgate",
+  "disambiguation": "",
+  "id": "c9bf7b06-c753-4c03-b35c-b27364b77e2e",
+  "type-id": null,
+  "name": "Southgate"
+ },
+ "area": {
+  "type": null,
+  "disambiguation": "",
+  "name": "United Kingdom",
+  "id": "8a754a16-0027-3a29-b6d7-2b40ea0481ed",
+  "iso-3166-1-codes": [
+   "GB"
+  ],
+  "sort-name": "United Kingdom",
+  "type-id": null
+ },
+ "disambiguation": "",
+ "id": "dfe9a7c4-8cf2-47f4-9dcb-d233c2b86ec3"
+}

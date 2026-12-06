@@ -1,0 +1,36 @@
+{
+ "response": {
+  "hits": [
+   {
+    "type": "song",
+    "result": {
+     "id": 88356,
+     "title": "You Know I’m No Good",
+     "primary_artist": {
+      "name": "Amy Winehouse"
+     }
+    }
+   },
+   {
+    "type": "song",
+    "result": {
+     "id": 3388,
+     "title": "You Know I’m No Good",
+     "primary_artist": {
+      "name": "Ghostface Killah"
+     }
+    }
+   },
+   {
+    "type": "song",
+    "result": {
+     "id": 13259775,
+     "title": "You Know I’m No Good (Amy Winehouse Live Cover)",
+     "primary_artist": {
+      "name": "Good Rzn"
+     }
+    }
+   }
+  ]
+ }
+}

@@ -1,0 +1,1308 @@
+{
+ "type": "setlists",
+ "itemsPerPage": 20,
+ "page": 1,
+ "total": 319,
+ "setlist": [
+  {
+   "id": "13d30961",
+   "eventDate": "18-06-2011",
+   "url": "https://www.setlist.fm/setlist/amy-winehouse/2011/kalemegdan-park-belgrade-serbia-13d30961.html",
+   "artist": {
+    "mbid": "dfe9a7c4-8cf2-47f4-9dcb-d233c2b86ec3",
+    "name": "Amy Winehouse"
+   },
+   "venue": {
+    "name": "Kalemegdan Park",
+    "city": {
+     "name": "Belgrade",
+     "country": {
+      "name": "Serbia"
+     }
+    }
+   },
+   "sets": {
+    "set": [
+     {
+      "song": [
+       {
+        "name": "Shimmy Shimmy Ko Ko Bop",
+        "info": "Amy was introduced with this song, played live by the backing band",
+        "cover": {
+         "name": "Little Anthony & the Imperials"
+        }
+       },
+       {
+        "name": "Just Friends"
+       },
+       {
+        "name": "Addicted"
+       },
+       {
+        "name": "Tears Dry on Their Own"
+       },
+       {
+        "name": "Cherry",
+        "info": "Amy introduced the band"
+       },
+       {
+        "name": "Some Unholy War"
+       },
+       {
+        "name": "The Boulevard of Broken Dreams",
+        "info": "sung by Ade Omotayo",
+        "cover": {
+         "name": "Hal Kemp and His Orchestra"
+        }
+       },
+       {
+        "name": "I'm on the Outside (Looking In)",
+        "cover": {
+         "name": "Little Anthony & the Imperials"
+        }
+       },
+       {
+        "name": "Back to Black"
+       },
+       {
+        "name": "Love Is a Losing Game"
+       },
+       {
+        "name": "You Know I'm No Good"
+       },
+       {
+        "name": "Valerie",
+        "cover": {
+         "name": "The Zutons"
+        }
+       },
+       {
+        "name": "You're Wondering Now",
+        "cover": {
+         "name": "Andy and Joey"
+        }
+       },
+       {
+        "name": "What's a Man to Do",
+        "info": "performed by backing vocalist Zalon Thompson after Amy left the stage"
+       },
+       {
+        "name": "The Click",
+        "info": "performed by backing vocalist Zalon Thompson after Amy left the stage"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "b465596",
+   "eventDate": "12-06-2011",
+   "url": "https://www.setlist.fm/setlist/amy-winehouse/2011/100-club-london-england-b465596.html",
+   "artist": {
+    "mbid": "dfe9a7c4-8cf2-47f4-9dcb-d233c2b86ec3",
+    "name": "Amy Winehouse"
+   },
+   "venue": {
+    "name": "100 Club",
+    "city": {
+     "name": "London",
+     "country": {
+      "name": "United Kingdom"
+     }
+    }
+   },
+   "sets": {
+    "set": [
+     {
+      "song": [
+       {
+        "name": "Rehab",
+        "info": "Final performance"
+       },
+       {
+        "name": "Back to Black"
+       },
+       {
+        "name": "Valerie",
+        "cover": {
+         "name": "The Zutons"
+        }
+       },
+       {
+        "name": ""
+       },
+       {
+        "name": ""
+       },
+       {
+        "name": ""
+       },
+       {
+        "name": ""
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "7bf7a240",
+   "eventDate": "11-02-2011",
+   "url": "https://www.setlist.fm/setlist/amy-winehouse/2011/dubai-festival-city-dubai-united-arab-emirates-7bf7a240.html",
+   "artist": {
+    "mbid": "dfe9a7c4-8cf2-47f4-9dcb-d233c2b86ec3",
+    "name": "Amy Winehouse"
+   },
+   "venue": {
+    "name": "Dubai Festival City",
+    "city": {
+     "name": "Dubai",
+     "country": {
+      "name": "United Arab Emirates"
+     }
+    }
+   },
+   "sets": {
+    "set": [
+     {
+      "song": [
+       {
+        "name": "Just Friends",
+        "info": "extended intro"
+       },
+       {
+        "name": "Tears Dry on Their Own"
+       },
+       {
+        "name": "Back to Black"
+       },
+       {
+        "name": "Some Unholy War",
+        "info": "down-tempo version"
+       },
+       {
+        "name": "I Heard Love Is Blind",
+        "info": "extended intro, alternative version"
+       },
+       {
+        "name": "Wake Up Alone"
+       },
+       {
+        "name": "What's a Man to Do",
+        "info": "Sung by Zalon Thompson",
+        "cover": {
+         "name": "Zalon Thompson"
+        }
+       },
+       {
+        "name": "The Click",
+        "info": "Sung by Zalon Thompson",
+        "cover": {
+         "name": "Zalon Thompson"
+        }
+       },
+       {
+        "name": "Rehab"
+       },
+       {
+        "name": "Cherry",
+        "info": "band intro; played instrumental by the band for solos"
+       },
+       {
+        "name": "Stag' Lee",
+        "cover": {
+         "name": "[traditional]"
+        }
+       },
+       {
+        "name": "Valerie",
+        "cover": {
+         "name": "The Zutons"
+        }
+       },
+       {
+        "name": "You Know I'm No Good"
+       }
+      ]
+     },
+     {
+      "song": [
+       {
+        "name": "Love Is a Losing Game"
+       },
+       {
+        "name": "Me & Mr Jones"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "73d2e25d",
+   "eventDate": "15-01-2011",
+   "url": "https://www.setlist.fm/setlist/amy-winehouse/2011/arena-anhembi-sao-paulo-brazil-73d2e25d.html",
+   "artist": {
+    "mbid": "dfe9a7c4-8cf2-47f4-9dcb-d233c2b86ec3",
+    "name": "Amy Winehouse"
+   },
+   "venue": {
+    "name": "Arena Anhembi",
+    "city": {
+     "name": "São Paulo",
+     "country": {
+      "name": "Brazil"
+     }
+    }
+   },
+   "sets": {
+    "set": [
+     {
+      "song": [
+       {
+        "name": "Shimmy Shimmy Ko Ko Bop",
+        "info": "shortened, played as an intro by the band",
+        "cover": {
+         "name": "Little Anthony & the Imperials"
+        }
+       },
+       {
+        "name": "Just Friends",
+        "info": "extended intro"
+       },
+       {
+        "name": "Back to Black"
+       },
+       {
+        "name": "Tears Dry on Their Own"
+       },
+       {
+        "name": "The Boulevard of Broken Dreams",
+        "cover": {
+         "name": "Hal Kemp and His Orchestra"
+        }
+       },
+       {
+        "name": "I'm on the Outside (Looking In)",
+        "cover": {
+         "name": "Little Anthony & the Imperials"
+        }
+       },
+       {
+        "name": "Some Unholy War",
+        "info": "down-tempo version"
+       },
+       {
+        "name": "I Heard Love Is Blind",
+        "info": "extended intro, alternative version"
+       },
+       {
+        "name": "Wake Up Alone"
+       },
+       {
+        "name": "What's a Man to Do",
+        "info": "Sung by Zalon Thompson",
+        "cover": {
+         "name": "Zalon Thompson"
+        }
+       },
+       {
+        "name": "The Click",
+        "info": "Sung by Zalon Thompson",
+        "cover": {
+         "name": "Zalon Thompson"
+        }
+       },
+       {
+        "name": "Rehab"
+       },
+       {
+        "name": "Cherry",
+        "info": "band intro; played instrumental by the band for solos"
+       },
+       {
+        "name": "Stag' Lee",
+        "info": "extended intro",
+        "cover": {
+         "name": "[traditional]"
+        }
+       },
+       {
+        "name": "Valerie",
+        "cover": {
+         "name": "The Zutons"
+        }
+       },
+       {
+        "name": "You Know I'm No Good",
+        "info": "extended intro"
+       }
+      ]
+     },
+     {
+      "song": [
+       {
+        "name": "Love Is a Losing Game"
+       },
+       {
+        "name": "Me & Mr Jones",
+        "info": "outro contains elements of \"Know You Now\""
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "23d18c3b",
+   "eventDate": "13-01-2011",
+   "url": "https://www.setlist.fm/setlist/amy-winehouse/2011/centro-de-convencoes-de-pernambuco-olinda-brazil-23d18c3b.html",
+   "artist": {
+    "mbid": "dfe9a7c4-8cf2-47f4-9dcb-d233c2b86ec3",
+    "name": "Amy Winehouse"
+   },
+   "venue": {
+    "name": "Centro de Convenções de Pernambuco",
+    "city": {
+     "name": "Olinda",
+     "country": {
+      "name": "Brazil"
+     }
+    }
+   },
+   "sets": {
+    "set": [
+     {
+      "song": [
+       {
+        "name": "Shimmy Shimmy Ko Ko Bop",
+        "info": "shortened, played as an intro by the band",
+        "cover": {
+         "name": "Little Anthony & the Imperials"
+        }
+       },
+       {
+        "name": "Just Friends",
+        "info": "extended intro"
+       },
+       {
+        "name": "Back to Black"
+       },
+       {
+        "name": "Tears Dry on Their Own"
+       },
+       {
+        "name": "The Boulevard of Broken Dreams",
+        "info": "shortened; Amy sang the first line of the song then ended it abruptly",
+        "cover": {
+         "name": "Hal Kemp and His Orchestra"
+        }
+       },
+       {
+        "name": "I'm on the Outside (Looking In)",
+        "cover": {
+         "name": "Little Anthony & the Imperials"
+        }
+       },
+       {
+        "name": "I Heard Love Is Blind",
+        "info": "extended intro, alternative version"
+       },
+       {
+        "name": "Wake Up Alone"
+       },
+       {
+        "name": "What's a Man to Do",
+        "info": "Sung by Zalon Thompson",
+        "cover": {
+         "name": "Zalon Thompson"
+        }
+       },
+       {
+        "name": "The Click",
+        "info": "Sung by Zalon Thompson",
+        "cover": {
+         "name": "Zalon Thompson"
+        }
+       },
+       {
+        "name": "Rehab"
+       },
+       {
+        "name": "Some Unholy War",
+        "info": "down-tempo version"
+       },
+       {
+        "name": "Cherry",
+        "info": "band intro; played instrumental by the band for solos"
+       },
+       {
+        "name": "Stag' Lee",
+        "info": "extended intro",
+        "cover": {
+         "name": "[traditional]"
+        }
+       },
+       {
+        "name": "Me & Mr Jones"
+       },
+       {
+        "name": "You Know I'm No Good",
+        "info": "extended intro"
+       },
+       {
+        "name": "Valerie",
+        "cover": {
+         "name": "The Zutons"
+        }
+       }
+      ]
+     },
+     {
+      "song": [
+       {
+        "name": "You're Wondering Now",
+        "cover": {
+         "name": "Andy and Joey"
+        }
+       },
+       {
+        "name": "Love Is a Losing Game"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "53d2e785",
+   "eventDate": "11-01-2011",
+   "url": "https://www.setlist.fm/setlist/amy-winehouse/2011/hsbc-arena-rio-de-janeiro-brazil-53d2e785.html",
+   "artist": {
+    "mbid": "dfe9a7c4-8cf2-47f4-9dcb-d233c2b86ec3",
+    "name": "Amy Winehouse"
+   },
+   "venue": {
+    "name": "HSBC Arena",
+    "city": {
+     "name": "Rio de Janeiro",
+     "country": {
+      "name": "Brazil"
+     }
+    }
+   },
+   "sets": {
+    "set": [
+     {
+      "song": [
+       {
+        "name": "Shimmy Shimmy Ko Ko Bop",
+        "info": "shortened, played as an intro by the band",
+        "cover": {
+         "name": "Little Anthony & the Imperials"
+        }
+       },
+       {
+        "name": "Just Friends",
+        "info": "extended intro"
+       },
+       {
+        "name": "Back to Black"
+       },
+       {
+        "name": "Tears Dry on Their Own"
+       },
+       {
+        "name": "The Boulevard of Broken Dreams",
+        "cover": {
+         "name": "Hal Kemp and His Orchestra"
+        }
+       },
+       {
+        "name": "I'm on the Outside (Looking In)",
+        "cover": {
+         "name": "Little Anthony & the Imperials"
+        }
+       },
+       {
+        "name": "I Heard Love Is Blind",
+        "info": "extended intro, alternative version"
+       },
+       {
+        "name": "Some Unholy War",
+        "info": "down-tempo version"
+       },
+       {
+        "name": "Wake Up Alone",
+        "info": "tour debut, extended intro"
+       },
+       {
+        "name": "What's a Man to Do",
+        "info": "Sung by Zalon Thompson",
+        "cover": {
+         "name": "Zalon Thompson"
+        }
+       },
+       {
+        "name": "The Click",
+        "info": "Sung by Zalon Thompson",
+        "cover": {
+         "name": "Zalon Thompson"
+        }
+       },
+       {
+        "name": "Stag' Lee",
+        "info": "tour debut, extended intro",
+        "cover": {
+         "name": "[traditional]"
+        }
+       },
+       {
+        "name": "Rehab"
+       },
+       {
+        "name": "Cherry",
+        "info": "first time sung since 2009 (snippet); transitions into the band intro like the rest of the tour"
+       },
+       {
+        "name": "You Know I'm No Good"
+       },
+       {
+        "name": "Valerie",
+        "info": "extended intro",
+        "cover": {
+         "name": "The Zutons"
+        }
+       }
+      ]
+     },
+     {
+      "song": [
+       {
+        "name": "You're Wondering Now",
+        "cover": {
+         "name": "Andy and Joey"
+        }
+       },
+       {
+        "name": "Love Is a Losing Game",
+        "info": "extended intro"
+       },
+       {
+        "name": "Me & Mr Jones",
+        "info": "extended intro; outro contains elements of \"Know You Now\""
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "2bd2e432",
+   "eventDate": "10-01-2011",
+   "url": "https://www.setlist.fm/setlist/amy-winehouse/2011/hsbc-arena-rio-de-janeiro-brazil-2bd2e432.html",
+   "artist": {
+    "mbid": "dfe9a7c4-8cf2-47f4-9dcb-d233c2b86ec3",
+    "name": "Amy Winehouse"
+   },
+   "venue": {
+    "name": "HSBC Arena",
+    "city": {
+     "name": "Rio de Janeiro",
+     "country": {
+      "name": "Brazil"
+     }
+    }
+   },
+   "sets": {
+    "set": [
+     {
+      "song": [
+       {
+        "name": "Shimmy Shimmy Ko Ko Bop",
+        "info": "shortened, played as an intro by the band",
+        "cover": {
+         "name": "Little Anthony & the Imperials"
+        }
+       },
+       {
+        "name": "Just Friends",
+        "info": "extended intro"
+       },
+       {
+        "name": "Back to Black"
+       },
+       {
+        "name": "Tears Dry on Their Own"
+       },
+       {
+        "name": "The Boulevard of Broken Dreams",
+        "cover": {
+         "name": "Hal Kemp and His Orchestra"
+        }
+       },
+       {
+        "name": "I'm on the Outside (Looking In)",
+        "cover": {
+         "name": "Little Anthony & the Imperials"
+        }
+       },
+       {
+        "name": "I Heard Love Is Blind",
+        "info": "extended intro, alternative version"
+       },
+       {
+        "name": "Some Unholy War",
+        "info": "down-tempo version"
+       },
+       {
+        "name": "What's a Man to Do",
+        "info": "sung by Zalon Thompson",
+        "cover": {
+         "name": "Zalon Thompson"
+        }
+       },
+       {
+        "name": "The Click",
+        "info": "sung by Zalon Thompson",
+        "cover": {
+         "name": "Zalon Thompson"
+        }
+       },
+       {
+        "name": "Cherry",
+        "info": "band intro; played instrumental by the band for solos"
+       },
+       {
+        "name": "Rehab"
+       },
+       {
+        "name": "You Know I'm No Good",
+        "info": "extended intro"
+       },
+       {
+        "name": "Valerie",
+        "cover": {
+         "name": "The Zutons"
+        }
+       }
+      ]
+     },
+     {
+      "song": [
+       {
+        "name": "Love Is a Losing Game",
+        "info": "extended intro"
+       },
+       {
+        "name": "Me & Mr Jones"
+       },
+       {
+        "name": "You're Wondering Now",
+        "info": "outro; sang by backing singers Heshima and Zalon after Amy left the stage.",
+        "cover": {
+         "name": "Andy and Joey"
+        }
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "13d2e559",
+   "eventDate": "08-01-2011",
+   "url": "https://www.setlist.fm/setlist/amy-winehouse/2011/stage-music-park-florianopolis-brazil-13d2e559.html",
+   "artist": {
+    "mbid": "dfe9a7c4-8cf2-47f4-9dcb-d233c2b86ec3",
+    "name": "Amy Winehouse"
+   },
+   "venue": {
+    "name": "Stage Music Park",
+    "city": {
+     "name": "Florianópolis",
+     "country": {
+      "name": "Brazil"
+     }
+    }
+   },
+   "sets": {
+    "set": [
+     {
+      "song": [
+       {
+        "name": "Shimmy Shimmy Ko Ko Bop",
+        "info": "shortened, played as an intro by the band",
+        "cover": {
+         "name": "Little Anthony & the Imperials"
+        }
+       },
+       {
+        "name": "Just Friends",
+        "info": "extended intro"
+       },
+       {
+        "name": "Back to Black"
+       },
+       {
+        "name": "Tears Dry on Their Own"
+       },
+       {
+        "name": "The Boulevard of Broken Dreams",
+        "info": "debut performance",
+        "cover": {
+         "name": "Hal Kemp and His Orchestra"
+        }
+       },
+       {
+        "name": "I'm on the Outside (Looking In)",
+        "info": "debut performance",
+        "cover": {
+         "name": "Little Anthony & the Imperials"
+        }
+       },
+       {
+        "name": "Lovers Never Say Goodbye",
+        "info": "interlude; sung by backing singers Heshima and Zalon Thompson",
+        "cover": {
+         "name": "The Flamingos"
+        }
+       },
+       {
+        "name": "I Heard Love Is Blind",
+        "info": "first time since 2007; extended intro, alternative version"
+       },
+       {
+        "name": "Love Is a Losing Game"
+       },
+       {
+        "name": "Some Unholy War",
+        "info": "down-tempo version"
+       },
+       {
+        "name": "Everybody Here Wants You",
+        "info": "sung by Zalon Thompson",
+        "cover": {
+         "name": "Jeff Buckley"
+        }
+       },
+       {
+        "name": "The Click",
+        "info": "sung by Zalon Thompson, debut of Zalon's new material",
+        "cover": {
+         "name": "Zalon Thompson"
+        }
+       },
+       {
+        "name": "Rehab"
+       },
+       {
+        "name": "Cherry",
+        "info": "band intro; played instrumental by the band for solos"
+       },
+       {
+        "name": "You Know I'm No Good",
+        "info": "extended intro"
+       },
+       {
+        "name": "Me & Mr Jones"
+       }
+      ]
+     },
+     {
+      "song": [
+       {
+        "name": "You're Wondering Now",
+        "cover": {
+         "name": "Andy and Joey"
+        }
+       },
+       {
+        "name": "Valerie",
+        "info": "'68 version; outro contains elements of \"Know You Now\"",
+        "cover": {
+         "name": "The Zutons"
+        }
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "1ba28110",
+   "eventDate": "17-12-2010",
+   "url": "https://www.setlist.fm/setlist/amy-winehouse/2010/tsvetnoy-central-market-moscow-russia-1ba28110.html",
+   "artist": {
+    "mbid": "dfe9a7c4-8cf2-47f4-9dcb-d233c2b86ec3",
+    "name": "Amy Winehouse"
+   },
+   "venue": {
+    "name": "Tsvetnoy Central Market",
+    "city": {
+     "name": "Moscow",
+     "country": {
+      "name": "Russia"
+     }
+    }
+   },
+   "sets": {
+    "set": [
+     {
+      "song": [
+       {
+        "name": "Cupid",
+        "cover": {
+         "name": "Sam Cooke"
+        }
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "bf101fe",
+   "eventDate": "21-10-2010",
+   "url": "https://www.setlist.fm/setlist/amy-winehouse/2010/fred-perry-shop-old-spitalfields-market-london-london-england-bf101fe.html",
+   "artist": {
+    "mbid": "dfe9a7c4-8cf2-47f4-9dcb-d233c2b86ec3",
+    "name": "Amy Winehouse"
+   },
+   "venue": {
+    "name": "Fred Perry Shop, Old Spitalfield's Market, London",
+    "city": {
+     "name": "London",
+     "country": {
+      "name": "United Kingdom"
+     }
+    }
+   },
+   "sets": {
+    "set": [
+     {
+      "song": [
+       {
+        "name": "Love Is a Losing Game"
+       },
+       {
+        "name": "Caravan",
+        "cover": {
+         "name": "Duke Ellington and His Orchestra"
+        }
+       },
+       {
+        "name": "Lullaby of Birdland",
+        "cover": {
+         "name": "The George Shearing Quintet"
+        }
+       },
+       {
+        "name": "Don't Look Back in Anger",
+        "cover": {
+         "name": "Oasis"
+        }
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "6b4d6e66",
+   "eventDate": "07-10-2010",
+   "url": "https://www.setlist.fm/setlist/amy-winehouse/2010/city-burlesque-london-england-6b4d6e66.html",
+   "artist": {
+    "mbid": "dfe9a7c4-8cf2-47f4-9dcb-d233c2b86ec3",
+    "name": "Amy Winehouse"
+   },
+   "venue": {
+    "name": "City Burlesque",
+    "city": {
+     "name": "London",
+     "country": {
+      "name": "United Kingdom"
+     }
+    }
+   },
+   "sets": {
+    "set": [
+     {
+      "song": [
+       {
+        "name": "April in Paris",
+        "cover": {
+         "name": "Vernon Duke"
+        }
+       },
+       {
+        "name": "Embraceable You",
+        "cover": {
+         "name": "George Gershwin"
+        }
+       },
+       {
+        "name": "Fly Me to the Moon",
+        "info": "dedicated to an interviewer that Amy nicknamed \"Twosy\" / \"Toozy\"",
+        "cover": {
+         "name": "Kaye Ballard"
+        }
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "babe1a6",
+   "eventDate": "04-10-2010",
+   "url": "https://www.setlist.fm/setlist/amy-winehouse/2010/the-hawley-arms-london-england-babe1a6.html",
+   "artist": {
+    "mbid": "dfe9a7c4-8cf2-47f4-9dcb-d233c2b86ec3",
+    "name": "Amy Winehouse"
+   },
+   "venue": {
+    "name": "The Hawley Arms",
+    "city": {
+     "name": "London",
+     "country": {
+      "name": "United Kingdom"
+     }
+    }
+   },
+   "sets": {
+    "set": [
+     {
+      "song": [
+       {
+        "name": "Tears Dry on Their Own"
+       },
+       {
+        "name": "Rudy a Message to You",
+        "cover": {
+         "name": "Dandy Livingstone"
+        }
+       },
+       {
+        "name": ""
+       },
+       {
+        "name": ""
+       },
+       {
+        "name": ""
+       },
+       {
+        "name": ""
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "6b4d6e7e",
+   "eventDate": "10-09-2010",
+   "url": "https://www.setlist.fm/setlist/amy-winehouse/2010/jazz-cafe-london-england-6b4d6e7e.html",
+   "artist": {
+    "mbid": "dfe9a7c4-8cf2-47f4-9dcb-d233c2b86ec3",
+    "name": "Amy Winehouse"
+   },
+   "venue": {
+    "name": "Jazz Cafe",
+    "city": {
+     "name": "London",
+     "country": {
+      "name": "United Kingdom"
+     }
+    }
+   },
+   "sets": {
+    "set": [
+     {
+      "song": [
+       {
+        "name": "Valerie",
+        "info": "with The Hackney Colliery Band",
+        "cover": {
+         "name": "The Zutons"
+        }
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "4b73bb3a",
+   "eventDate": "29-08-2010",
+   "url": "https://www.setlist.fm/setlist/amy-winehouse/2010/dyrham-park-country-club-barnet-england-4b73bb3a.html",
+   "artist": {
+    "mbid": "dfe9a7c4-8cf2-47f4-9dcb-d233c2b86ec3",
+    "name": "Amy Winehouse"
+   },
+   "venue": {
+    "name": "Dyrham Park Country Club",
+    "city": {
+     "name": "Barnet",
+     "country": {
+      "name": "United Kingdom"
+     }
+    }
+   },
+   "sets": {
+    "set": [
+     {
+      "song": [
+       {
+        "name": "My Girl",
+        "cover": {
+         "name": "The Temptations"
+        }
+       },
+       {
+        "name": "Fly Me to the Moon",
+        "cover": {
+         "name": "Kaye Ballard"
+        }
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "3a3fd27",
+   "eventDate": "30-07-2010",
+   "url": "https://www.setlist.fm/setlist/amy-winehouse/2010/aint-nothin-but-london-england-3a3fd27.html",
+   "artist": {
+    "mbid": "dfe9a7c4-8cf2-47f4-9dcb-d233c2b86ec3",
+    "name": "Amy Winehouse"
+   },
+   "venue": {
+    "name": "Ain't Nothin' But...",
+    "city": {
+     "name": "London",
+     "country": {
+      "name": "United Kingdom"
+     }
+    }
+   },
+   "sets": {
+    "set": [
+     {
+      "song": [
+       {
+        "name": "Back-Water Blues",
+        "cover": {
+         "name": "Bessie Smith"
+        }
+       },
+       {
+        "name": "I Heard It Through the Grapevine",
+        "cover": {
+         "name": "Gladys Knight & the Pips"
+        }
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "2ba64066",
+   "eventDate": "06-07-2010",
+   "url": "https://www.setlist.fm/setlist/amy-winehouse/2010/100-club-london-england-2ba64066.html",
+   "artist": {
+    "mbid": "dfe9a7c4-8cf2-47f4-9dcb-d233c2b86ec3",
+    "name": "Amy Winehouse"
+   },
+   "venue": {
+    "name": "100 Club",
+    "city": {
+     "name": "London",
+     "country": {
+      "name": "United Kingdom"
+     }
+    }
+   },
+   "sets": {
+    "set": [
+     {
+      "song": [
+       {
+        "name": "Valerie",
+        "cover": {
+         "name": "The Zutons"
+        }
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "6b746246",
+   "eventDate": "23-06-2010",
+   "url": "https://www.setlist.fm/setlist/amy-winehouse/2010/proud-camden-london-england-6b746246.html",
+   "artist": {
+    "mbid": "dfe9a7c4-8cf2-47f4-9dcb-d233c2b86ec3",
+    "name": "Amy Winehouse"
+   },
+   "venue": {
+    "name": "Proud Camden",
+    "city": {
+     "name": "London",
+     "country": {
+      "name": "United Kingdom"
+     }
+    }
+   },
+   "sets": {
+    "set": [
+     {
+      "song": [
+       {
+        "name": "Just Be Good to Green",
+        "info": "Amy sang Lily Allen's verses of the song",
+        "cover": {
+         "name": "Professor Green"
+        }
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "734f4641",
+   "eventDate": "20-06-2010",
+   "url": "https://www.setlist.fm/setlist/amy-winehouse/2010/pizza-on-the-park-london-england-734f4641.html",
+   "artist": {
+    "mbid": "dfe9a7c4-8cf2-47f4-9dcb-d233c2b86ec3",
+    "name": "Amy Winehouse"
+   },
+   "venue": {
+    "name": "Pizza On The Park",
+    "city": {
+     "name": "London",
+     "country": {
+      "name": "United Kingdom"
+     }
+    }
+   },
+   "sets": {
+    "set": [
+     {
+      "song": [
+       {
+        "name": "Fly Me to the Moon",
+        "cover": {
+         "name": "Kaye Ballard"
+        }
+       },
+       {
+        "name": "The Girl From Ipanema",
+        "cover": {
+         "name": "Pery Ribeiro"
+        }
+       },
+       {
+        "name": "Autumn Leaves",
+        "info": "dedicated to Cynthia Winehouse",
+        "cover": {
+         "name": "Frank Sinatra"
+        }
+       },
+       {
+        "name": "Tenderly",
+        "cover": {
+         "name": "Walter Gross"
+        }
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "334f44ad",
+   "eventDate": "03-06-2010",
+   "url": "https://www.setlist.fm/setlist/amy-winehouse/2010/jazz-after-dark-london-england-334f44ad.html",
+   "artist": {
+    "mbid": "dfe9a7c4-8cf2-47f4-9dcb-d233c2b86ec3",
+    "name": "Amy Winehouse"
+   },
+   "venue": {
+    "name": "Jazz After Dark",
+    "city": {
+     "name": "London",
+     "country": {
+      "name": "United Kingdom"
+     }
+    }
+   },
+   "sets": {
+    "set": [
+     {
+      "song": [
+       {
+        "name": "The Girl From Ipanema",
+        "info": "shortened; with Rodrigo Lampreia",
+        "cover": {
+         "name": "Pery Ribeiro"
+        }
+       },
+       {
+        "name": "Happy Birthday to You",
+        "info": "dedicated to a member of the audience, shortened; with Rodrigo Lampreia",
+        "cover": {
+         "name": "Mildred J. Hill & Patty Hill"
+        }
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "5b4acf20",
+   "eventDate": "27-04-2010",
+   "url": "https://www.setlist.fm/setlist/amy-winehouse/2010/hay-hill-gallery-london-england-5b4acf20.html",
+   "artist": {
+    "mbid": "dfe9a7c4-8cf2-47f4-9dcb-d233c2b86ec3",
+    "name": "Amy Winehouse"
+   },
+   "venue": {
+    "name": "Hay Hill Gallery",
+    "city": {
+     "name": "London",
+     "country": {
+      "name": "United Kingdom"
+     }
+    }
+   },
+   "sets": {
+    "set": [
+     {
+      "song": [
+       {
+        "name": "Fly Me to the Moon",
+        "cover": {
+         "name": "Kaye Ballard"
+        }
+       },
+       {
+        "name": "September in the Rain",
+        "cover": {
+         "name": "Shep Fields & His Rippling Rhythm Orchestra"
+        }
+       }
+      ]
+     }
+    ]
+   }
+  }
+ ]
+}

@@ -1,0 +1,167 @@
+{
+ "response": {
+  "song": {
+   "id": 88356,
+   "title": "You Know I’m No Good",
+   "url": "https://genius.com/Amy-winehouse-you-know-im-no-good-lyrics",
+   "description": {
+    "plain": "In the quintessential Winehouse track “You Know I’m No Good,” Amy uses her drug and alcohol use to justify her infidelity in a relationship. The track is quite telling of Amy’s dark and dangerous lifestyle of heavy drinking and addiction, with her extensive drinking habits ultimately leading to her demise in 2011.\n\nThroughout the track, Amy paints a telling picture of her tempestuous relationship with her man. Even though she exhibits warning signs of her bad behaviour and precarious lifestyle of substance abuse and cheating, her man still takes her back and looks past all her damaging actions.\n\nThe song was the second single from 2006’s Back to Black and was released alongside the B-side track “Monkey Man.”"
+   },
+   "primary_artist": {
+    "name": "Amy Winehouse"
+   },
+   "song_relationships": [
+    {
+     "relationship_type": "samples",
+     "songs": []
+    },
+    {
+     "relationship_type": "sampled_in",
+     "songs": [
+      {
+       "title": "Mad Qveen Mantra",
+       "primary_artist": {
+        "name": "Qveen Herby"
+       }
+      },
+      {
+       "title": "ɈiddɒЯ ɘɈiʜW",
+       "primary_artist": {
+        "name": "Joe Hawley"
+       }
+      },
+      {
+       "title": "TE ARREPENTIRÁS",
+       "primary_artist": {
+        "name": "JEDET"
+       }
+      }
+     ]
+    },
+    {
+     "relationship_type": "interpolates",
+     "songs": [
+      {
+       "title": "You Know I’m No Good (Demo Version)",
+       "primary_artist": {
+        "name": "Amy Winehouse"
+       }
+      }
+     ]
+    },
+    {
+     "relationship_type": "interpolated_by",
+     "songs": []
+    },
+    {
+     "relationship_type": "cover_of",
+     "songs": []
+    },
+    {
+     "relationship_type": "covered_by",
+     "songs": [
+      {
+       "title": "You Know I’m No Good (Deezer Home Sessions)",
+       "primary_artist": {
+        "name": "Ava Max"
+       }
+      },
+      {
+       "title": "You Know I’m No Good",
+       "primary_artist": {
+        "name": "Mária Čírová"
+       }
+      },
+      {
+       "title": "You Know I’m No Good",
+       "primary_artist": {
+        "name": "United Rhythms Of Brazil"
+       }
+      }
+     ]
+    },
+    {
+     "relationship_type": "remix_of",
+     "songs": []
+    },
+    {
+     "relationship_type": "remixed_by",
+     "songs": [
+      {
+       "title": "You Know I’m No Good (Skeewiff Mix)",
+       "primary_artist": {
+        "name": "Amy Winehouse"
+       }
+      },
+      {
+       "title": "You Know I’m No Good (Ghostface UK Version)",
+       "primary_artist": {
+        "name": "Amy Winehouse"
+       }
+      },
+      {
+       "title": "You Know I’m No Good",
+       "primary_artist": {
+        "name": "Ghostface Killah"
+       }
+      }
+     ]
+    },
+    {
+     "relationship_type": "live_version_of",
+     "songs": []
+    },
+    {
+     "relationship_type": "performed_live_as",
+     "songs": [
+      {
+       "title": "You Know I’m No Good (Live At Shepherd’s Bush Empire, London / 2007)",
+       "primary_artist": {
+        "name": "Amy Winehouse"
+       }
+      },
+      {
+       "title": "I’m No Good (Live)",
+       "primary_artist": {
+        "name": "Meg DeLacy"
+       }
+      },
+      {
+       "title": "You Know I’m No Good (Vodafone Live At TBA)",
+       "primary_artist": {
+        "name": "Amy Winehouse"
+       }
+      }
+     ]
+    },
+    {
+     "relationship_type": "translation_of",
+     "songs": []
+    },
+    {
+     "relationship_type": "translations",
+     "songs": [
+      {
+       "title": "Amy Winehouse - You Know That I’m No Good (Traduction française)",
+       "primary_artist": {
+        "name": "Genius traductions françaises"
+       }
+      },
+      {
+       "title": "Amy Winehouse - You Know I’m No Good (Traduzione Italiana)",
+       "primary_artist": {
+        "name": "Genius Traduzioni Italiane"
+       }
+      },
+      {
+       "title": "Amy Winehouse - You Know I’m No Good (Türkçe Çeviri)",
+       "primary_artist": {
+        "name": "Genius Türkçe Çeviriler"
+       }
+      }
+     ]
+    }
+   ]
+  }
+ }
+}
