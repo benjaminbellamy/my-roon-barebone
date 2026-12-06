@@ -9,6 +9,10 @@ function clock(seconds) {
 
 // Roon serves its own display page on the same machine as this one.
 const ROON_DISPLAY_URL = "http://" + location.hostname + ":9330/display/";
+// Roon's own page asks a font service on the Internet for its fonts. The browser of the TV, which runs on
+// this machine, refuses such requests (see the qutebrowser configuration); any other browser would make
+// them. So the page is only loaded on the TV: elsewhere, as in the preview of the settings, its tile stays empty.
+const ON_THE_TV = ["127.0.0.1", "localhost"].includes(location.hostname);
 
 // The side, in pixels, of the small copy of the cover whose colours are read.
 const SAMPLE = 32;
@@ -155,7 +159,7 @@ async function transition(content) {
 
     // The frame is emptied when it is not shown, so that Roon's page does not keep running unseen.
     const frame = element("roon");
-    if (next.roon && !frame.hasAttribute("src")) frame.src = ROON_DISPLAY_URL;
+    if (next.roon && !frame.hasAttribute("src") && ON_THE_TV) frame.src = ROON_DISPLAY_URL;
     if (!next.roon) frame.removeAttribute("src");
 
     let moving = false;
