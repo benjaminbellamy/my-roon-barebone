@@ -6,7 +6,7 @@ const os     = require("node:os");
 const path   = require("node:path");
 const { test } = require("node:test");
 
-const { parseLogLine, RoonLog, soundOf, findFile } = require("../track-file");
+const { parseLogLine, RoonLog, soundOf, findFile, originOf } = require("../track-file");
 
 // Lines as Roon Server 2.75 writes them, with the storage identifier shortened.
 const PLAYING  = "12/05 19:14:22 [Local 12/05 20:14:22] Info: [Living room] [zoneplayer] Playing: /mnt/RoonStorage_ab12/The Beatles/Abbey Road (2019 Mix, Multichannel)/01 - Come Together.flac";
@@ -46,6 +46,29 @@ test("the log is read as it grows, each path once, the last played last", () => 
         fs.appendFileSync(file, QUEUEING.slice(80) + "\n" + PLAYING + "\n");
         assert.deepEqual(log.refresh(), [SOMETHING, COME_TOGETHER]);
     });
+});
+
+test("the log tells what the last track started is played from", () => {
+    temporaryLog((file) => {
+        const stream = "https://streaming-qobuz-std.example/file?id=1";
+        fs.writeFileSync(file, PLAYING + "\n" + QUEUEING + "\n");
+        const log = new RoonLog(file);
+        log.refresh();
+        // A track that is only prepared has not started.
+        assert.equal(log.started, COME_TOGETHER);
+        fs.appendFileSync(file, PLAYING.replace(COME_TOGETHER, stream) + "\n");
+        log.refresh();
+        assert.equal(log.started, stream);
+    });
+});
+
+test("a track comes from the library when its file is found, from a streaming service when Roon started a stream of it", () => {
+    assert.equal(originOf({ path: COME_TOGETHER }, COME_TOGETHER), "library");
+    assert.equal(originOf(null, "https://streaming-qobuz-std.example/file?id=1"), "qobuz");
+    // Nothing is said of a stream of a service that is not known, of a file that was not found, or without a log.
+    assert.equal(originOf(null, "https://streaming.example/file?id=1"), null);
+    assert.equal(originOf(null, COME_TOGETHER), null);
+    assert.equal(originOf(null, null), null);
 });
 
 test("a new log file is read from its start", () => {

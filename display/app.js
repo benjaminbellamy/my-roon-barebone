@@ -12,14 +12,14 @@ const RoonApiStatus    = require("node-roon-api-status");
 const RoonApiTransport = require("node-roon-api-transport");
 
 const { songsAround }            = require("./album");
-const { readOutput, describeFormat } = require("./audio-format");
+const { readOutput, describeFormat, describeOrigin } = require("./audio-format");
 const { createClient }          = require("./fetch-json");
 const { lookup }                = require("./lookup");
 const { describeDisplay }       = require("./now-playing");
 const { Queue }                 = require("./queue");
 const { Rotation }              = require("./rotation");
 const display_settings          = require("./settings");
-const { RoonLog, probe, fingerprint, findFile } = require("./track-file");
+const { RoonLog, probe, fingerprint, findFile, originOf } = require("./track-file");
 const { Visualiser, channelNames } = require("./visualiser");
 const { soundMode, reshapes, setStraight } = require("./amplifier");
 const { createDisplayServer }   = require("./web");
@@ -196,7 +196,7 @@ const roon_log = new RoonLog(ROON_LOG);
 
 // The track being looked up: its names, what stops its lookup, and what came of it.
 // album: the songs around the track (see album.js); null when its folder gives none, undefined until that is known.
-const following = (key, track) => ({ key: key, track: track, timer: null, abort: null, identified: null, items: 0, finished: false, file: null, format: null, album: track ? undefined : null });
+const following = (key, track) => ({ key: key, track: track, timer: null, abort: null, identified: null, items: 0, finished: false, file: null, origin: null, format: null, album: track ? undefined : null });
 let followed = following(null, null);
 
 function follow_track(track) {
@@ -223,13 +223,14 @@ async function look_up(track, signal, outcome) {
     } catch (error) {
         console.error("No file found for \"" + track.title + "\": " + error.message);
     }
+    outcome.origin = originOf(file, roon_log.started);
     if (file) {
         tags = file.tags;
         outcome.file   = file.path;
         outcome.format = file.sound;
-        // A paused track brings no news from Roon: its format is shown now.
-        if (!signal.aborted) publish_zone();
     }
+    // A paused track brings no news from Roon: its origin and its format are shown now.
+    if (outcome.origin && !signal.aborted) publish_zone();
     // The songs of the album are listed aside: the lookup does not wait for them.
     (file ? songsAround(file.path, probe) : Promise.resolve(null))
         .catch((error) => {
@@ -358,7 +359,7 @@ function publish_zone() {
     const drawn = state && state.state === "playing" && settings.visualisation !== "off" && followed.file;
     visualiser.follow(drawn ? followed.file : null, drawn ? state.track.position : 0, drawn ? followed.format.channels : 2);
     if (state && state.track) {
-        state.format = describeFormat(followed.format, readOutput());
+        state.format = [ ...describeOrigin(followed.origin), ...describeFormat(followed.format, readOutput()) ];
         state.visual = followed.file ? settings.visualisation : "off";
         // The name of the loudspeaker of each meter.
         if (followed.file) state.meter_channels = channelNames(followed.format.channels);

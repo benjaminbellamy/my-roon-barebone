@@ -15,6 +15,10 @@ const { execFile } = require("node:child_process");
 const { sameName } = require("./text");
 
 const PLAYED = /\[zoneplayer\] (?:Playing|Queueing): (\/.+)$/;
+// What Roon starts to play: the path of a file, or the address of a stream.
+const STARTED = /\[zoneplayer\] Playing: (.+)$/;
+// The streaming services known by the host of their streams, as seen in the log.
+const SERVICES = [ [/qobuz/, "qobuz"] ];
 // At start, enough of the log to find the track that is already playing. Roon
 // names a file when the track before it starts, and writes about a megabyte
 // every five minutes: half an hour of it.
@@ -40,6 +44,8 @@ class RoonLog {
         this.position = null;
         this.rest     = "";
         this.paths    = [];
+        // What the last track that started is played from: a path or an address, as Roon wrote it.
+        this.started  = null;
     }
 
     // Returns the paths of the files Roon played or prepared last, oldest first.
@@ -75,6 +81,8 @@ class RoonLog {
         const lines = (rest + buffer.toString("utf8")).split("\n");
         const last  = lines.pop();
         for (const line of lines) {
+            const started = STARTED.exec(line.trimEnd());
+            if (started) this.started = started[1];
             const path = parseLogLine(line.trimEnd());
             if (!path) continue;
             this.paths = this.paths.filter((known) => known !== path);
@@ -134,6 +142,22 @@ async function findFile(track, paths, probeFile) {
     return null;
 }
 
+/*
+ * Where the track being played comes from: "library" for a file of the
+ * library, the name of a streaming service ("qobuz") for a stream of it, or
+ * null when nothing tells.
+ *
+ * file:    what findFile() gave for the track
+ * started: what Roon's log says the last track started is played from
+ */
+function originOf(file, started) {
+    if (file) return "library";
+    if (!started || !URL.canParse(started)) return null;
+    const host = new URL(started).hostname;
+    const service = SERVICES.find(([pattern]) => pattern.test(host));
+    return service ? service[1] : null;
+}
+
 // The fingerprint of the sound of a file, as AcoustID takes it. The first two minutes are enough.
 function fingerprint(path) {
     return new Promise((resolve, reject) => {
@@ -142,4 +166,4 @@ function fingerprint(path) {
     });
 }
 
-module.exports = { parseLogLine, RoonLog, soundOf, probe, fingerprint, findFile };
+module.exports = { parseLogLine, RoonLog, soundOf, probe, fingerprint, findFile, originOf };

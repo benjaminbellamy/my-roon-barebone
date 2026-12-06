@@ -10,6 +10,10 @@
 const SVG = "http://www.w3.org/2000/svg";
 
 const DRAWINGS = {
+    // A shelf of records: the music comes from the library.
+    library: '<path d="M5 4v16"/><path d="M9 4v16"/><path d="M13 5l5 15"/><path d="M3 20h18"/>',
+    // A cloud: the music comes from a streaming service.
+    stream: '<path d="M7 18a4 4 0 0 1-.6-7.950A6 6 0 0 1 18 9.500a4.250 4.250 0 0 1 0 8.500z"/>',
     // A sheet with a folded corner: the format of the file.
     file:   '<path d="M6 3h8l5 5v13H6z"/><path d="M14 3v5h5"/>',
     // Steps: how finely each sample is measured.

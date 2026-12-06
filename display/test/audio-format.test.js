@@ -6,7 +6,7 @@ const os     = require("node:os");
 const path   = require("node:path");
 const { test } = require("node:test");
 
-const { readOutput, describeFormat } = require("../audio-format");
+const { readOutput, describeFormat, describeOrigin } = require("../audio-format");
 
 // As the kernel writes it for an open device (Linux 7.0), and for a closed one.
 const OPEN   = "access: RW_INTERLEAVED\nformat: S32_LE\nsubformat: STD\nchannels: 6\nrate: 96000 (96000/1)\nperiod_size: 1920\nbuffer_size: 3840\n";
@@ -68,4 +68,10 @@ test("without the file, only what the output receives is shown", () => {
 test("the loudspeakers carry the number of channels, for their drawing", () => {
     assert.equal(describeFormat(null, { rate: 48000, channels: 4 })[1].channels, 4);
     assert.equal(describeFormat(null, { rate: 48000, channels: 4 })[1].label, "4 channels");
+});
+
+test("the origin of the music is shown when it is known", () => {
+    assert.deepEqual(describeOrigin("library"), [{ icon: "library", label: "Library" }]);
+    assert.deepEqual(describeOrigin("qobuz"), [{ icon: "stream", label: "Qobuz" }]);
+    assert.deepEqual(describeOrigin(null), []);
 });

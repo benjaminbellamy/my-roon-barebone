@@ -79,4 +79,9 @@ function describeFormat(source, output) {
     return parts;
 }
 
-module.exports = { readOutput, describeFormat };
+const ORIGINS = { library: { icon: "library", label: "Library" }, qobuz: { icon: "stream", label: "Qobuz" } };
+
+// What the bottom row shows for where the music comes from (see originOf() of track-file.js), as [ { icon, label } ]: nothing when it is not known.
+const describeOrigin = (origin) => (ORIGINS[origin] ? [ ORIGINS[origin] ] : []);
+
+module.exports = { readOutput, describeFormat, describeOrigin };
