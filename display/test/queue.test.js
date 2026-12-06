@@ -49,6 +49,43 @@ test("the tracks played are kept as they go by, for the album being played only"
     assert.equal(queue.describe().current.title, "Three");
 });
 
+const SONGS = { played: [{ title: "One", length: 200 }], current: { title: "Two", length: 200 }, next: [{ title: "Three", length: 200 }] };
+
+test("an album played in its order is listed from its folder", () => {
+    const queue = new Queue();
+    queue.apply("Subscribed", { items: [item(2, "Two"), item(3, "A work in three parts", 600)] });
+    queue.play(track("Two"));
+    assert.equal(queue.shown(SONGS), SONGS);
+});
+
+test("a playlist is listed as Roon's queue, with the tracks played from other albums", () => {
+    const queue = new Queue();
+    queue.apply("Subscribed", { items: [item(1, "Before", 200, "Another Album"), item(2, "Two"), item(3, "After", 200, "A Third Album")] });
+    queue.play(track("Before", 200, "Another Album"));
+    queue.apply("Changed", { changes: [{ operation: "remove", index: 0, count: 1 }] });
+    queue.play(track("Two"));
+    const shown = queue.shown(SONGS);
+    assert.deepEqual(titles(shown.played), ["Before"]);
+    assert.deepEqual(shown.current, track("Two"));
+    assert.deepEqual(titles(shown.next), ["After"]);
+});
+
+test("the last song of an album is still listed with its album, whatever follows", () => {
+    const queue = new Queue();
+    queue.apply("Subscribed", { items: [item(3, "Three"), item(4, "After", 200, "Another Album")] });
+    queue.play(track("Three"));
+    const last = { played: SONGS.played, current: { title: "Three", length: 200 }, next: [] };
+    assert.equal(queue.shown(last), last);
+});
+
+test("without the songs of a folder, Roon's queue is listed", () => {
+    const queue = new Queue();
+    queue.apply("Subscribed", { items: [item(1, "One"), item(2, "Two")] });
+    queue.play(track("One"));
+    assert.deepEqual(titles(queue.shown(null).next), ["Two"]);
+    assert.deepEqual(new Queue().shown(null), { played: [], current: null, next: [] });
+});
+
 test("when nothing plays, nothing is shown", () => {
     const queue = new Queue();
     queue.apply("Subscribed", { items: [item(1, "One")] });

@@ -60,24 +60,46 @@ class Queue {
         return true;
     }
 
-    /*
-     * What the page shows: { played, current, next }, each track as
-     * { title, artists, album, length }. Only the tracks played from the album
-     * of the current one are given: the tile tells where one is in an album,
-     * not what was listened to during the day.
-     */
-    describe() {
-        if (!this.current) return { played: [], current: null, next: [] };
+    // The tracks that Roon will play after the one being played.
+    following() {
         const next = this.items.map(describe);
         // Roon's queue starts with the track being played.
         if (next.length && next[0].title === this.current.title && next[0].length === this.current.length) next.shift();
+        return next;
+    }
 
+    /*
+     * Roon's queue as the page shows it: { played, current, next }, each track
+     * as { title, artists, album, length }.
+     *
+     * all: whether every track played is given. Without it, only those from
+     * the album of the current one are: the tile tells where one is in an
+     * album, not what was listened to during the day.
+     */
+    describe(all = false) {
+        if (!this.current) return { played: [], current: null, next: [] };
         const played = [];
         for (const track of this.played.slice().reverse()) {
-            if (track.album !== this.current.album) break;
+            if (!all && track.album !== this.current.album) break;
             played.unshift(track);
         }
-        return { played: played, current: this.current, next: next };
+        return { played: played, current: this.current, next: this.following() };
+    }
+
+    /*
+     * What the tile of the queue shows, as describe() gives it.
+     *
+     * album: the songs of the folder of the track (see album.js), or null.
+     *
+     * An album is listed whole from its folder: Roon's queue groups its songs
+     * into works. A playlist is listed as Roon's queue: it is one when the
+     * track that follows is from another album, before the album's end.
+     */
+    shown(album) {
+        const next     = this.current ? this.following()[0] : undefined;
+        const playlist = Boolean(next && next.album !== this.current.album);
+        if (album && (!playlist || !album.next.length)) return album;
+        return this.describe(playlist);
     }
 }
 

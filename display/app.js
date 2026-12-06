@@ -271,7 +271,7 @@ function publish_queue() {
     // Until the folder of the track is known the list stays as it is: Roon's
     // queue, which groups songs into works, would flash by at each track.
     if (followed.album === undefined) return;
-    const described = followed.album || queue.describe();
+    const described = queue.shown(followed.album);
     // Roon tells of changes that do not show in what is listed.
     const text = JSON.stringify(described);
     if (text === queue_sent) return;
