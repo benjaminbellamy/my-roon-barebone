@@ -337,6 +337,36 @@ svg.icon .solid {
     background: transparent;
 }
 
+/* The name of the display, in the middle of the screen while nothing is played. */
+#idle {
+    position: fixed;
+    left: 50%;
+    top: 50%;
+    width: calc(var(--cell) * 5);
+    aspect-ratio: 42.333 / 9.2604;
+    translate: -50% -50%;
+    visibility: hidden;
+    opacity: 0;
+    /* The drawing is black: only its shape is kept, in a light colour. */
+    background: #dcdcdc;
+    -webkit-mask: url("/roon-display.svg") center / contain no-repeat;
+    mask: url("/roon-display.svg") center / contain no-repeat;
+}
+
+/* It comes and goes, and the screen is black for half of the time: a picture that stays marks a screen. */
+body.hidden #idle {
+    visibility: visible;
+    animation: idle-name 30s ease-in-out infinite;
+}
+
+@keyframes idle-name {
+    0%   { opacity: 0; }
+    20%  { opacity: 0.7; }
+    35%  { opacity: 0.7; }
+    55%  { opacity: 0; }
+    100% { opacity: 0; }
+}
+
 .hidden {
     visibility: hidden;
 }
