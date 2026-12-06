@@ -391,6 +391,8 @@ const BAR_FALL_PER_S  = 1.1;
 const NEEDLE_MS       = 90;
 // How long the lamp of a dial stays lit after a sound cut at the loudest possible.
 const PEAK_HOLD_MS    = 600;
+// The height of a peak 3 decibels under the loudest possible, on the scale of visualiser.js, where 60 decibels under is 0.
+const PEAK_LAMP       = 1 - 3 / 60;
 // What the meters show now, each value from 0 to 1; the last frame of sound; when each lamp goes out.
 let meters    = [];
 let sound     = null;
@@ -593,8 +595,9 @@ function drawDial(context, left, top, wide, tall, needle, peak, name) {
 function drawMeters(frame) {
     sound = frame;
     if (!frame) return;
+    // The lamp of a channel lights when its loudest sample comes near the loudest possible, and when the sound is cut there.
     frame.clipped.forEach((clipped, index) => {
-        if (clipped) peakUntil[index] = performance.now() + PEAK_HOLD_MS;
+        if (clipped || frame.levels[index] >= PEAK_LAMP) peakUntil[index] = performance.now() + PEAK_HOLD_MS;
     });
     if (!animating) {
         animating = true;
