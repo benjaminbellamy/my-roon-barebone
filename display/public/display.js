@@ -492,29 +492,28 @@ const FATTEST  = 1.6;
 const FLATTEST = 3.2;
 // Tiles less wide than this, for their height, have the two dials of a stereo sound one above the other.
 const BESIDE_FROM = 1.8;
+// The loudspeakers of each side, from the front to the back; the others are in the middle.
+const LEFT_NAMES  = ["L", "Ls", "Lb"];
+const RIGHT_NAMES = ["R", "Rs", "Rb"];
 
 /*
- * The rows of dials for those loudspeakers, from top to bottom, as
- * [ { channels: [index, ...] } ]: the front pair, the centre, the other
- * loudspeakers two by two, and the subwoofer last.
+ * Where the dial of each loudspeaker is: rows from top to bottom, each with
+ * the index of a channel, or null for an empty place, in every column. The
+ * left and right loudspeakers are on their side, from the front to the back;
+ * the centre is between the front ones, the subwoofer under it.
  *
  * shape: the width of the tile divided by its height.
  */
 function dialRows(names, count, shape) {
-    const of = (name) => names.indexOf(name);
-    const rows = [];
-    const others = [];
-    for (let channel = 0; channel < count; channel++) {
-        if (!["L", "R", "C", "LFE"].includes(names[channel])) others.push(channel);
-    }
-    if (of("L") !== -1 && of("R") !== -1) {
-        if (count === 2 && shape < BESIDE_FROM) rows.push({ channels: [of("L")] }, { channels: [of("R")] });
-        else rows.push({ channels: [of("L"), of("R")] });
-    }
-    if (of("C") !== -1) rows.push({ channels: [of("C")] });
-    for (let first = 0; first < others.length; first += 2) rows.push({ channels: others.slice(first, first + 2) });
-    if (of("LFE") !== -1) rows.push({ channels: [of("LFE")] });
-    return rows;
+    const known  = names.slice(0, count);
+    const side   = (wanted) => wanted.map((name) => known.indexOf(name)).filter((channel) => channel !== -1);
+    const left   = side(LEFT_NAMES), right = side(RIGHT_NAMES);
+    const middle = known.map((name, channel) => channel).filter((channel) => !left.includes(channel) && !right.includes(channel));
+    if (!middle.length && count === 2 && shape < BESIDE_FROM) return [[left[0]], [right[0]]];
+    const sides = Math.max(left.length, right.length);
+    const at = (list, line) => (line < list.length ? list[line] : null);
+    return Array.from({ length: Math.max(sides, middle.length) }, (unused, line) =>
+        [...(sides ? [at(left, line)] : []), ...(middle.length ? [at(middle, line)] : []), ...(sides ? [at(right, line)] : [])]);
 }
 
 // needle: from 0 to 1 (see needleOf); peak: whether the lamp is lit; name: as for faceOf().
@@ -600,34 +599,26 @@ function animate(now) {
 
     const count = meters.length;
     if (meter === "needles") {
-        // The dials take the whole tile: their shape comes from the room there is, within what still looks like a dial.
-        const gap  = Math.round(Math.min(width, height) * 0.05);
-        const rows = dialRows(meterNames, count, width / height);
-        const paired = rows.some((row) => row.channels.length === 2);
-        // The width of a dial of that row, in a block of dials that wide.
-        const dialWide = (row, block) => (block - gap * (row.channels.length - 1)) / row.channels.length;
-        // A dial alone in a row of a block of pairs is as wide as two, so twice as flat at most.
-        const flattest = (row) => FLATTEST * (paired && row.channels.length === 1 ? 2 : 1);
-
-        // The height of every dial: what the tile gives, less when that would make a dial too fat.
-        const tall = Math.floor(Math.min((height - gap * (rows.length - 1)) / rows.length, ...rows.map((row) => dialWide(row, width) / FATTEST)));
-        // The width of the block: the tile, less when that would make a dial too flat.
-        const block = Math.min(width, ...rows.map((row) => row.channels.length * flattest(row) * tall + gap * (row.channels.length - 1)));
-        const left  = Math.round((width - block) / 2);
-        const top   = Math.round((height - rows.length * tall - gap * (rows.length - 1)) / 2);
-        rows.forEach((row, line) => {
-            const wide = Math.floor(dialWide(row, block));
-            row.channels.forEach((channel, place) =>
-                drawDial(context, left + place * (wide + gap), top + line * (tall + gap), wide, tall, meters[channel], now < (peakUntil[channel] || 0), meterNames[channel] || ""));
-        });
+        // The dials take the whole tile, all of the same size: their shape comes from the room there is, within what still looks like a dial.
+        const gap     = Math.round(Math.min(width, height) * 0.05);
+        const rows    = dialRows(meterNames, count, width / height);
+        const columns = rows[0].length;
+        const tall = Math.floor(Math.min((height - gap * (rows.length - 1)) / rows.length, (width - gap * (columns - 1)) / columns / FATTEST));
+        const wide = Math.floor(Math.min((width - gap * (columns - 1)) / columns, FLATTEST * tall));
+        const left = Math.round((width - columns * wide - gap * (columns - 1)) / 2);
+        const top  = Math.round((height - rows.length * tall - gap * (rows.length - 1)) / 2);
+        rows.forEach((row, line) => row.forEach((channel, place) => {
+            if (channel === null) return;
+            drawDial(context, left + place * (wide + gap), top + line * (tall + gap), wide, tall, meters[channel], now < (peakUntil[channel] || 0), meterNames[channel] || "");
+        }));
     } else if (meter === "vu") {
         // One thin bar a channel, from left to right, each on the faint line of its full length, after the name of its loudspeaker.
         const thick = Math.min(height / 10, height / (count * 2.5));
         const names = thick * 5;
         context.font = Math.round(thick * 1.5) + "px Lato, sans-serif";
         context.textBaseline = "middle";
-        // In the order of the dials: the subwoofer last.
-        dialRows(meterNames, count, 2).flatMap((row) => row.channels).forEach((channel, index) => {
+        // In the order of the dials.
+        dialRows(meterNames, count, 2).flat().filter((channel) => channel !== null).forEach((channel, index) => {
             const value = meters[channel];
             const top = height / 2 + (index - count / 2) * thick * 2.5 + thick * 0.75;
             context.globalAlpha = 0.85;
