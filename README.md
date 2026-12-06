@@ -123,7 +123,7 @@ service, in [`display/`](display/), which is a Roon extension named *Roon Displa
   loudspeaker. The lamp of a dial lights when its needle goes past +2.
   Where five or eight dials leave an empty place, the name of the display is written.
   During a pause and between two tracks the meter stays in its tile, at rest.
-- **Roon's own display page** in a tile, when asked for, on the TV only.
+- **Roon's own display page** in a tile, when asked for.
 - **A bottom row**: the position in the track, where the music comes from (the library or
   Qobuz), the format of the file (codec, bits, sample
   rate, channels), the sound mode of the amplifier, the volume and mute.
@@ -373,12 +373,9 @@ The second command lists the CEC devices seen through the Pulse-Eight adapter. S
 - **Roon's page in a tile.** Its progress bar made the browser grow until it was killed at
   8 GiB. `roon-display.css` stops that animation, and `roonkiosk.sh` reloads the page if the
   browser ever shows an error.
-- **Nothing from outside.** The pages load their files from the NUC, and pictures from the
-  Wikimedia projects. Roon's own page asks a font service on the Internet for its fonts:
-  the kiosk browser refuses every request that does not go to the NUC or to Wikimedia
-  (see `config.py`), and the fonts installed on the NUC are used. For the same reason,
-  Roon's page is not loaded when the display is opened from another device, nor in the
-  preview of the settings page: its tile stays empty there.
+- **Nothing from outside.** The display's own pages load their files from the NUC, and
+  pictures from the Wikimedia projects. Roon's own page, when shown in a tile, asks a font
+  service on the Internet for its fonts: that is Roon's doing and is left alone.
 - **qutebrowser option names.** `statusbar.hide` was renamed `statusbar.show`. The
   configuration in this repository uses the new name.
 - **Music shares.** The share definitions (with an encrypted password) are stored by Roon in
