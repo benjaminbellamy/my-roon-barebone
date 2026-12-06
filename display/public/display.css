@@ -139,11 +139,11 @@ body {
 /* What a tile one square high holds; a tile two squares high holds more. */
 #title   { -webkit-line-clamp: 2; }
 #artists { -webkit-line-clamp: 2; }
-#album   { -webkit-line-clamp: 1; }
+/* The name of the album is never cut. */
+#album   { -webkit-line-clamp: none; }
 
 .tall #title   { -webkit-line-clamp: 4; }
 .tall #artists { -webkit-line-clamp: 3; }
-.tall #album   { -webkit-line-clamp: 2; }
 
 .panel {
     display: flex;
