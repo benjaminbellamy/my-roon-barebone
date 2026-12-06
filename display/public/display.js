@@ -389,11 +389,10 @@ function showQueue(queue) {
 const BAR_RISE_MS     = 25;
 const BAR_FALL_PER_S  = 1.1;
 const NEEDLE_MS       = 90;
-// How long the lamp of a dial stays lit after a sound cut at the loudest possible.
+// How long the lamp of a dial stays lit after its needle went past PEAK_MARK, or after a sound cut at the loudest possible.
 const PEAK_HOLD_MS    = 600;
-// The height of a peak 1.5 decibels under the loudest possible, on the scale of visualiser.js, where 60 decibels under is 0.
-const PEAK_LAMP       = 1 - 1.5 / 60;
-// How long a lamp takes to light up or to go out: it does not blink.
+// How long a lamp takes to light up and to go out: it does not blink.
+const PEAK_RISE_MS    = 40;
 const PEAK_FADE_MS    = 150;
 // What the meters show now, each value from 0 to 1; the last frame of sound; when each lamp goes out, and how lit it is, from 0 to 1.
 let meters    = [];
@@ -436,6 +435,8 @@ const TOP_VOLTS   = Math.pow(10, 3 / 20);
 // Where the needle is, from 0 at rest to 1 at +3, for a loudness as visualiser.js gives it.
 const needleOf = (power) => Math.min(1.04, Math.pow(10, (FLOOR_DB * (1 - power) - ZERO_VU_DB) / 20) / TOP_VOLTS);
 const needleOfMark = (decibels) => Math.pow(10, decibels / 20) / TOP_VOLTS;
+// The lamp of a dial lights when its needle goes past this mark of the scale.
+const PEAK_MARK = 2;
 
 // The point that far beyond the scale of a dial of that size drawn at 0, 0, for a needle place from 0 to 1.
 function onDial(wide, tall, place, beyond) {
@@ -606,9 +607,8 @@ function drawDial(context, left, top, wide, tall, needle, peak, name) {
 function drawMeters(frame) {
     sound = frame;
     if (!frame) return;
-    // The lamp of a channel lights when its loudest sample comes near the loudest possible, and when the sound is cut there.
     frame.clipped.forEach((clipped, index) => {
-        if (clipped || frame.levels[index] >= PEAK_LAMP) peakUntil[index] = performance.now() + PEAK_HOLD_MS;
+        if (clipped) peakUntil[index] = performance.now() + PEAK_HOLD_MS;
     });
     if (!animating) {
         animating = true;
@@ -666,8 +666,9 @@ function animate(now) {
         const left = Math.round((width - columns * wide - gap * (columns - 1)) / 2);
         const top  = Math.round((height - rows.length * tall - gap * (rows.length - 1)) / 2);
         lamps = meters.map((unused, channel) => {
-            const lit = lamps[channel] || 0, step = elapsed / PEAK_FADE_MS;
-            return now < (peakUntil[channel] || 0) ? Math.min(1, lit + step) : Math.max(0, lit - step);
+            if (meters[channel] > needleOfMark(PEAK_MARK)) peakUntil[channel] = now + PEAK_HOLD_MS;
+            const lit = lamps[channel] || 0;
+            return now < (peakUntil[channel] || 0) ? Math.min(1, lit + elapsed / PEAK_RISE_MS) : Math.max(0, lit - elapsed / PEAK_FADE_MS);
         });
         // The first place left empty gets the name of the display, and no other: it is on the screen once.
         let named = false;
