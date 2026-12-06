@@ -399,6 +399,10 @@ let meters    = [];
 let sound     = null;
 let peakUntil = [];
 let lamps     = [];
+// How long the meters are still drawn after the sound stops, to come to rest; when sound was last here; the spectrum of silence.
+const REST_MS    = 2000;
+let soundAt      = 0;
+const REST_BANDS = new Array(24).fill(0);
 let animating = false;
 let drawnAt   = 0;
 
@@ -602,7 +606,7 @@ function drawDial(context, left, top, wide, tall, needle, peak, name) {
 
 /*
  * frame: { levels: [left, right], power: [left, right], clipped: [left, right], bands: [...] } as visualiser.js gives it, or null when the sound stops.
- * The meters are drawn at each picture of the screen while there is sound, and not at all without: the page is still when the music is.
+ * The meters are drawn at each picture of the screen while there is sound, and until they are at rest after it: the page is still when the music is.
  */
 function drawMeters(frame) {
     sound = frame;
@@ -620,13 +624,19 @@ function drawMeters(frame) {
 // now: the time of this picture of the screen, as the browser gives it.
 function animate(now) {
     const canvas = element("visual");
-    if (!sound || meter === "off" || element("tile-visual").classList.contains("absent")) {
-        // A pause leaves no bar standing.
+    if (meter === "off" || element("tile-visual").classList.contains("absent")) {
         meters = [];
         canvas.getContext("2d").clearRect(0, 0, canvas.width, canvas.height);
         animating = false;
         return;
     }
+    // Without sound, as in a pause or between two tracks, the meter stays, and comes to rest: then the page is still.
+    if (sound) soundAt = now;
+    else if (now - soundAt > REST_MS) {
+        animating = false;
+        return;
+    }
+    const frame = sound || { power: meterNames.map(() => 0), levels: meterNames.map(() => 0), clipped: meterNames.map(() => false), bands: REST_BANDS };
     requestAnimationFrame(animate);
     // After a hold-up the meters do not jump.
     const elapsed = Math.min(100, now - drawnAt);
@@ -634,9 +644,9 @@ function animate(now) {
     const towards = (rate) => 1 - Math.exp(-elapsed / rate);
     if (meter === "needles") {
         // A sound cut at the loudest possible sends the needle to the end of the red.
-        meters = sound.power.map((value, index) => (meters[index] || 0) + ((sound.clipped[index] ? 1 : needleOf(value)) - (meters[index] || 0)) * towards(NEEDLE_MS));
+        meters = frame.power.map((value, index) => (meters[index] || 0) + ((frame.clipped[index] ? 1 : needleOf(value)) - (meters[index] || 0)) * towards(NEEDLE_MS));
     } else {
-        const values = meter === "vu" ? sound.levels : sound.bands;
+        const values = meter === "vu" ? frame.levels : frame.bands;
         meters = values.map((value, index) => {
             const shown = meters[index] || 0;
             return value > shown ? shown + (value - shown) * towards(BAR_RISE_MS) : Math.max(value, shown - BAR_FALL_PER_S * elapsed / 1000);
@@ -682,7 +692,7 @@ function animate(now) {
             drawDial(context, left + place * (wide + gap), top + line * (tall + gap), wide, tall, meters[channel], lamps[channel], meterNames[channel] || "");
         }));
     } else if (meter === "sphere") {
-        Sphere.draw(context, width, height, sound.bands, elapsed, { lights: coverLights, wire: context.fillStyle });
+        Sphere.draw(context, width, height, frame.bands, elapsed, { lights: coverLights, wire: context.fillStyle });
     } else if (meter === "vu") {
         // One thin bar a channel, from left to right, each on the faint line of its full length, after the name of its loudspeaker.
         const thick = Math.min(height / 10, height / (count * 2.5));

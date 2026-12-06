@@ -196,7 +196,7 @@ const roon_log = new RoonLog(ROON_LOG);
 
 // The track being looked up: its names, what stops its lookup, and what came of it.
 // album: the songs around the track (see album.js); null when its folder gives none, undefined until that is known.
-const following = (key, track) => ({ key: key, track: track, timer: null, abort: null, identified: null, items: 0, finished: false, file: null, origin: null, format: null, album: track ? undefined : null });
+const following = (key, track) => ({ key: key, track: track, timer: null, abort: null, identified: null, items: 0, finished: false, located: !track, file: null, origin: null, format: null, album: track ? undefined : null });
 let followed = following(null, null);
 
 function follow_track(track) {
@@ -223,6 +223,7 @@ async function look_up(track, signal, outcome) {
     } catch (error) {
         console.error("No file found for \"" + track.title + "\": " + error.message);
     }
+    outcome.located = true;
     outcome.origin = originOf(file, roon_log.started);
     if (file) {
         tags = file.tags;
@@ -360,9 +361,18 @@ function publish_zone() {
     visualiser.follow(drawn ? followed.file : null, drawn ? state.track.position : 0, drawn ? followed.format.channels : 2);
     if (state && state.track) {
         state.format = [ ...describeOrigin(followed.origin), ...describeFormat(followed.format, readOutput()) ];
-        state.visual = followed.file ? settings.visualisation : "off";
-        // The name of the loudspeaker of each meter.
-        if (followed.file) state.meter_channels = channelNames(followed.format.channels);
+        if (followed.located) {
+            state.visual = followed.file ? settings.visualisation : "off";
+            // The name of the loudspeaker of each meter.
+            if (followed.file) state.meter_channels = channelNames(followed.format.channels);
+        } else if (playing && playing.track) {
+            // The file of a track that starts is not known yet: the meter of the track before
+            // stays, at rest. A tile taken away to be put back a moment later moves the others twice.
+            state.visual = playing.visual === "off" ? "off" : settings.visualisation;
+            if (playing.meter_channels) state.meter_channels = playing.meter_channels;
+        } else {
+            state.visual = "off";
+        }
         state.sound_mode = amplifier_mode;
     }
     playing = state;
