@@ -11,8 +11,10 @@ Roon Server plays through the HDMI output itself: no separate Roon Bridge is nee
 - **What it is.** One Intel NUC running Ubuntu Server, plugged into a 5.1 AV amplifier with
   one HDMI cable.
 - **What it does.** It runs Roon Server and plays music itself, in stereo or 5.1. It shows
-  what is playing on the TV. Play, pause, next and previous work from the amplifier remote
-  control, and the amplifier volume can be set from the Roon app, through HDMI-CEC and the
+  what is playing on the TV, with stories and pictures about the music and sound meters:
+  see [The display](#the-display). Play, pause, next and previous work from the amplifier
+  remote control, and the amplifier volume can be set from the Roon app, through HDMI-CEC or
+  the network and the
   [Roon CEC Controller Extension](https://github.com/benjaminbellamy/roon-cec-controller-extension).
 - **What is here.** The configuration files of the machine, an install script, and the steps
   to rebuild it.
@@ -22,9 +24,10 @@ Roon Server plays through the HDMI output itself: no separate Roon Bridge is nee
   running flawlessly for 8 years, upgraded in place from one Ubuntu LTS release to the next.
 - **Hardware needed.** An Intel Core i3 is plenty for usual Roon use.
 
-![The TV screen while music plays](images/tv-display.jpg)
+![Roon's own display page on the TV](images/tv-display.jpg)
 
-*The TV screen while music plays. Photo:
+*Roon's own display page, which the TV showed until December 2026; it now shows
+[the display](#the-display) of this repository. Photo:
 [Kimiko Ishizaka studying a musical score](https://commons.wikimedia.org/wiki/File:Kimiko_Ishizaka_studying_a_musical_score.jpg)
 by RobertDouglass, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), cropped and
 placed in the screenshot. Cover: Open Goldberg Variations, Kimiko Ishizaka, CC0. This picture
@@ -83,18 +86,91 @@ serve music.
 - **One HDMI cable** carries the audio (stereo or 5.1) and the video to the amplifier, which
   passes the video on to the TV.
 - **The same cable carries HDMI-CEC** both ways: the keys pressed on the amplifier remote
-  control come back to the NUC, and the NUC sets the amplifier volume.
+  control come back to the NUC, and the NUC sets the amplifier volume. With a Yamaha
+  MusicCast amplifier, the volume can go over the network instead.
 - **The NUC has no CEC of its own.** An internal HDMI-CEC adapter adds it.
 
 ![What runs on the NUC](images/software.svg)
 
-Three systemd services start at boot:
+The drawing is older than the display: the kiosk browser now shows the page of
+`roon-display.service`, on port 9420.
+
+Four systemd services start at boot:
 
 | Service | Unit file comes from | Role |
 |---|---|---|
 | `roonserver.service` | written by the Roon installer | Roon Server, which also plays through the HDMI output |
-| `roonkiosk.service` | [`files/etc/systemd/system/roonkiosk.service`](files/etc/systemd/system/roonkiosk.service) | X session with a fullscreen browser on Roon's display page |
-| `roon-cec-controller-extension.service` | [roon-cec-controller-extension](https://github.com/benjaminbellamy/roon-cec-controller-extension) | Remote control and amplifier volume through HDMI-CEC |
+| `roonkiosk.service` | [`files/etc/systemd/system/roonkiosk.service`](files/etc/systemd/system/roonkiosk.service) | X session with a fullscreen browser on the display's page |
+| `roon-display.service` | [`display/roon-display.service`](display/roon-display.service) | The page shown on the TV, and its settings page |
+| `roon-cec-controller-extension.service` | [roon-cec-controller-extension](https://github.com/benjaminbellamy/roon-cec-controller-extension) | Remote control through HDMI-CEC, amplifier volume through HDMI-CEC or the network |
+
+## The display
+
+Roon's own display page shows a cover, a title, the artists, a progress bar and an artist
+photo, and nothing can be added to it. The TV shows instead a page served by a small Node.js
+service, in [`display/`](display/), which is a Roon extension named *Roon Display*.
+
+**What is on the screen**
+
+- **The cover, the title, the artists and the album**, as Roon gives them.
+- **Stories and pictures about the music**, looked up when a track starts. The unexpected is
+  preferred to the data sheet: how a song was recorded rather than its release date. Each
+  text and picture is shown with its source, and pictures with their author and licence.
+- **The queue**: the songs of the album, or what comes next.
+- **A sound meter**: a spectrum, a VU meter with bars or a VU meter with needles. The VU
+  meters have one bar or one dial for each channel, up to eight, under the name of its
+  loudspeaker.
+- **Roon's own display page** in a tile, when asked for.
+- **A bottom row**: the position in the track, the format of the file (codec, bits, sample
+  rate, channels), the sound mode of the amplifier, the volume and mute.
+- **Colours** taken from the cover.
+
+The screen is a grid of eight squares over the bottom row; each of these is a tile of one or
+several squares. Tiles are placed once at the start of a track, and nothing moves more often
+than every 30 seconds.
+
+**Where the stories come from**
+
+| Source | What it brings | Account |
+|---|---|---|
+| [MusicBrainz](https://musicbrainz.org/) | Identifies the recording, and links to the other sources | No |
+| [Wikidata](https://www.wikidata.org/), [Wikipedia](https://www.wikipedia.org/), [Wikimedia Commons](https://commons.wikimedia.org/) | Facts, stories, free pictures | No |
+| [Discogs](https://www.discogs.com/) | Who plays on the track, studios and sleeve notes | Yes |
+| [Genius](https://genius.com/) | Explanations of the lyrics, samples | Yes |
+| [setlist.fm](https://www.setlist.fm/) | Latest concerts with the song | Yes |
+| [AcoustID](https://acoustid.org/) | Identifies a file by its sound | Yes |
+
+A source without its key is skipped. When nothing is sure about a track, nothing is shown
+about it: no story rather than a wrong one.
+
+**How it knows more than Roon tells**
+
+Roon's API gives three lines of text, a cover, the position and the volume. The service runs
+on the same machine as Roon Server, and uses that:
+
+- **The file being played** is named in Roon's log
+  (`/var/roon/RoonServer/Logs/RoonServer_log.txt`). Its tags may hold MusicBrainz identifiers
+  or an ISRC, which identify the recording without guessing from names. The log is not an
+  interface: without it the display still works, only less precisely.
+- **The sound meters** come from that file, decoded a second time with `ffmpeg` from the
+  position Roon reports. The sound that goes to the amplifier is not touched.
+- **A streamed track has no file**: it is looked up by its names, and has no sound meter.
+
+**Settings**
+
+- **In Roon**, *Settings > Extensions > Roon Display*: the zone to show.
+- **On the settings page**, `http://<NUC>:9420/admin`, from any device of the local network:
+  the sources and the keys of their accounts (with a link to the page where each key is
+  created), the sound meter, Roon's own page in a tile, the reading speed, the time a picture
+  stays, the minimal delay between two changes of the screen, and the address of a Yamaha
+  MusicCast amplifier. The page has no password.
+- **With a MusicCast amplifier**, its sound mode is shown in the bottom row, and it is set to
+  *Straight* when a track with more than two channels starts in another mode, *Direct*
+  excepted.
+- **The settings and the keys** are kept on the machine, in
+  `/var/lib/roon-display/config.json`, never in this repository.
+
+The tests run with `node --test` in `display/`.
 
 ## Hardware
 
@@ -135,6 +211,8 @@ Versions seen on the running server on 2026-12-05:
 | openbox | 3.6.1 | Ubuntu package |
 | X.Org (`xorg`, `xserver-xorg-legacy`) | 7.7 / 21.1.22 | Ubuntu packages |
 | unclutter | 8 | Ubuntu package |
+| fonts-lato | 2.015 | Ubuntu package |
+| roon-display | 0.1.0 | [`display/`](display/) of this repository |
 | Node.js | 22.22.1 | Ubuntu package |
 | cec-utils / libcec | 7.1.1 | Ubuntu package |
 | ffmpeg | 8.0.1 | Ubuntu package |
@@ -156,6 +234,8 @@ Versions seen on the running server on 2026-12-05:
 | [`files/home/roon/.config/openbox/rc.xml`](files/home/roon/.config/openbox/rc.xml) | `/home/roon/.config/openbox/rc.xml` |
 | [`files/home/roon/.local/share/qutebrowser/state`](files/home/roon/.local/share/qutebrowser/state) | `/home/roon/.local/share/qutebrowser/state`, if absent |
 | [`files/etc/fstab.roonback`](files/etc/fstab.roonback) | One line appended to `/etc/fstab` |
+| [`display/`](display/) | `/opt/roon-display` |
+| [`display/roon-display.service`](display/roon-display.service) | `/etc/systemd/system/roon-display.service` |
 
 The files under `files/` are the ones installed on the server.
 
@@ -208,7 +288,7 @@ What it does, in order:
 2. If an SD card is present at `/dev/mmcblk0p1`, mounts it on `/media/ROONBACK` and adds it to
    `/etc/fstab`.
 3. Creates the unprivileged `roon` user, installs `xorg`, `xserver-xorg-legacy`, `openbox`,
-   `qutebrowser`, `unclutter` and `dbus-daemon` (without recommended packages), then the
+   `qutebrowser`, `unclutter`, `dbus-daemon` and `fonts-lato` (without recommended packages), then the
    kiosk script, the qutebrowser and openbox configurations, `Xwrapper.config` (lets a
    non-console user start X) and `roonkiosk.service`. It also creates the qutebrowser
    `state` file that stops the browser from opening its quickstart page.
@@ -217,9 +297,13 @@ What it does, in order:
    `/var/roon-cec-controller-extension`, runs `npm ci` and installs its service. The service
    runs as a dynamic user in the `dialout` group, which owns `/dev/ttyACM0`. It keeps its
    Roon pairing token and its settings in `/var/lib/roon-cec-controller-extension`.
-5. Enables the `ufw` firewall: everything is allowed from `<LAN_SUBNET>` and from IPv6
+5. Copies [`display/`](display/) to `/opt/roon-display`, runs `npm ci` there and installs
+   `roon-display.service`. The service runs as a dynamic user and keeps its Roon pairing
+   token and its settings in `/var/lib/roon-display`.
+6. Enables the `ufw` firewall: everything is allowed from `<LAN_SUBNET>` and from IPv6
    link-local addresses, port 55002 (Roon ARC) is open to all, the rest is refused.
-6. Enables and starts `roonkiosk.service` and `roon-cec-controller-extension.service`.
+7. Enables and starts `roonkiosk.service`, `roon-cec-controller-extension.service` and
+   `roon-display.service`.
 
 ### 3. SSH
 
@@ -243,17 +327,21 @@ From a Roon remote (phone, tablet or computer):
    server writes one every 4 days at 02:00 UTC. It also has a second scheduled backup, to
    `/var/RoonBackups` on the system disk, at 01:00 UTC.
 4. *Settings > Audio*: enable the HDMI output of the NUC and set it up as a 5.1 device.
-5. Choose the display for the amplifier zone: the kiosk browser appears in Roon as a
-   display once it has loaded the display page.
-6. *Settings > Extensions*: enable *Roon CEC Controller*, open its settings and choose the
+5. *Settings > Extensions*: enable *Roon Display*, open its settings and choose the zone to
+   show (the amplifier zone). The other settings are on its own page,
+   `http://<NUC>:9420/admin`: see [The display](#the-display).
+6. Only when Roon's own page is shown in a tile: choose the display for the amplifier zone.
+   The kiosk browser appears in Roon as a display once it has loaded that page.
+7. *Settings > Extensions*: enable *Roon CEC Controller*, open its settings and choose the
    zone to control (the amplifier zone) and the seek amount (5 seconds here).
-7. To set the amplifier volume from the Roon app, choose *HDMI-CEC amplifier* as the volume
-   control in the device setup of the amplifier zone.
+8. To set the amplifier volume from the Roon app, choose *HDMI-CEC amplifier*, or
+   *MusicCast amplifier* when the extension was given the amplifier's address, as the
+   volume control in the device setup of the amplifier zone.
 
 ### 5. Checks
 
 ```
-systemctl status roonserver roonkiosk roon-cec-controller-extension
+systemctl status roonserver roonkiosk roon-display roon-cec-controller-extension
 echo "scan" | cec-client -s -d 1
 ```
 
@@ -262,7 +350,7 @@ The second command lists the CEC devices seen through the Pulse-Eight adapter. S
 
 ## Notes
 
-- **Kiosk start.** `roonkiosk.sh` starts the browser as soon as Roon's display page answers.
+- **Kiosk start.** `roonkiosk.sh` starts the browser as soon as the display's page answers.
 - **Fullscreen.** It is forced by openbox (`rc.xml`), not asked from qutebrowser: the
   qutebrowser command `:fullscreen` is a toggle, not a state.
 - **Black screen when idle.** A still picture left for hours marks some screens. After
@@ -273,7 +361,11 @@ The second command lists the CEC devices seen through the Pulse-Eight adapter. S
   keeps running when Roon Server restarts.
 - **No error window.** qutebrowser is started with `--no-err-windows`, so that nothing can
   open in front of the display page.
-- **Display port.** Roon's display page is on port 9330. It was on port 9100 in 2018.
+- **Display ports.** The display's page is on port 9420. Roon's own display page is on
+  port 9330; it was on port 9100 in 2018.
+- **Roon's page in a tile.** Its progress bar made the browser grow until it was killed at
+  8 GiB. `roon-display.css` stops that animation, and `roonkiosk.sh` reloads the page if the
+  browser ever shows an error.
 - **qutebrowser option names.** `statusbar.hide` was renamed `statusbar.show`. The
   configuration in this repository uses the new name.
 - **Music shares.** The share definitions (with an encrypted password) are stored by Roon in
@@ -297,4 +389,6 @@ The second command lists the CEC devices seen through the Pulse-Eight adapter. S
 
 [MIT](LICENSE), except [`images/tv-display.jpg`](images/tv-display.jpg), which contains a
 photo by RobertDouglass and is under
-[CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+[CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). The note of
+[`display/public/icon.svg`](display/public/icon.svg) is "Music" by Noah Jacobus, in the
+public domain.
