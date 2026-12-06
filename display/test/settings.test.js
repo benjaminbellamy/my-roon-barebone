@@ -64,6 +64,7 @@ test("the meter is one of those that exist", () => {
     assert.equal(change(DEFAULTS, { visualisation: "vu" }).visualisation, "vu");
     assert.equal(change(DEFAULTS, { visualisation: "off" }).visualisation, "off");
     assert.equal(change(DEFAULTS, { visualisation: "needles" }).visualisation, "needles");
+    assert.equal(change(DEFAULTS, { visualisation: "sphere" }).visualisation, "sphere");
     assert.equal(complete({}).amplifier, "");
     assert.equal(change(DEFAULTS, { amplifier: " amp.example " }).amplifier, "amp.example");
     assert.throws(() => change(DEFAULTS, { amplifier: "amp.example/path?x" }), /amplifier must be/);

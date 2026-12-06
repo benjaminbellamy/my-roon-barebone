@@ -27,7 +27,7 @@ const DEFAULTS = {
     accounts:         { discogs: "", secondhandsongs: "", genius: "", setlistfm: "", acoustid: "" },
 };
 
-const VISUALISATIONS = ["off", "spectrum", "vu", "needles"];
+const VISUALISATIONS = ["off", "spectrum", "sphere", "vu", "needles"];
 
 // No key of these sources is longer; anything longer is a mistake.
 const MAX_KEY_LENGTH = 200;

@@ -12,6 +12,8 @@ const ROON_DISPLAY_URL = "http://" + location.hostname + ":9330/display/";
 
 // The side, in pixels, of the small copy of the cover whose colours are read.
 const SAMPLE = 32;
+// The colours of the cover that the globe of light is drawn in (see palette.js).
+let coverLights = ["#f2f2f2", "#bdbdbd", "#8f8f8f"];
 
 // Gives the page the colours of the cover, once it is loaded.
 element("cover").addEventListener("load", () => {
@@ -29,6 +31,7 @@ element("cover").addEventListener("load", () => {
     style.setProperty("--tile", colours.tile);
     style.setProperty("--text", colours.text);
     style.setProperty("--text-dim", colours.dim);
+    coverLights = colours.lights;
 });
 
 /*
@@ -595,7 +598,9 @@ function animate(now) {
     }
 
     // The canvas has the pixels of its place on the screen.
-    const width = Math.round(canvas.clientWidth * devicePixelRatio), height = Math.round(canvas.clientHeight * devicePixelRatio);
+    // The globe is made of light, not of sharp lines: half of the pixels each way are enough, and the browser has four times less to do.
+    const fine  = meter === "sphere" ? devicePixelRatio / 2 : devicePixelRatio;
+    const width = Math.round(canvas.clientWidth * fine), height = Math.round(canvas.clientHeight * fine);
     // Not laid out yet: a canvas given no pixel would keep none.
     if (!width || !height) return;
     if (canvas.width !== width || canvas.height !== height) Object.assign(canvas, { width, height });
@@ -618,6 +623,8 @@ function animate(now) {
             if (channel === null) return;
             drawDial(context, left + place * (wide + gap), top + line * (tall + gap), wide, tall, meters[channel], now < (peakUntil[channel] || 0), meterNames[channel] || "");
         }));
+    } else if (meter === "sphere") {
+        Sphere.draw(context, width, height, sound.bands, elapsed, { lights: coverLights, wire: context.fillStyle });
     } else if (meter === "vu") {
         // One thin bar a channel, from left to right, each on the faint line of its full length, after the name of its loudspeaker.
         const thick = Math.min(height / 10, height / (count * 2.5));

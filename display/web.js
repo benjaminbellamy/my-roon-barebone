@@ -19,6 +19,7 @@ const FILES = {
     "/palette.js":  { file: "palette.js",  type: "text/javascript; charset=utf-8" },
     "/layout.js":   { file: "layout.js",   type: "text/javascript; charset=utf-8" },
     "/icons.js":    { file: "icons.js",    type: "text/javascript; charset=utf-8" },
+    "/sphere.js":   { file: "sphere.js",   type: "text/javascript; charset=utf-8" },
     "/icon.svg":    { file: "icon.svg",    type: "image/svg+xml" },
     "/admin":       { file: "admin.html",  type: "text/html; charset=utf-8" },
     "/admin.js":    { file: "admin.js",    type: "text/javascript; charset=utf-8" },

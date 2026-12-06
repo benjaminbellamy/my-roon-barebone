@@ -21,6 +21,9 @@ const MIN_LIGHTNESS  = 0.12;
 const MAX_LIGHTNESS  = 0.9;
 // Contrast asked between text and what is behind it (WCAG, normal text).
 const MIN_CONTRAST = 4.5;
+// How many colours are kept for what is drawn in light, and the share of the coloured pixels a hue needs to be one.
+const LIGHTS      = 3;
+const LIGHT_SHARE = 0.08;
 
 function toHsl([r, g, b]) {
     r /= 255; g /= 255; b /= 255;
@@ -73,7 +76,9 @@ function readableOn(background, hsl) {
 
 /*
  * pixels: [ [r, g, b], ... ], a small version of the cover.
- * Returns { background, tile, text, dim } as "#rrggbb".
+ * Returns { background, tile, text, dim } as "#rrggbb", and { lights }, three
+ * of them: the colours of the cover at full strength, for what is drawn in
+ * light and is not read.
  */
 function palette(pixels) {
     // The pixels that have a hue, sorted by hue.
@@ -95,6 +100,7 @@ function palette(pixels) {
         return {
             background: hex(background), tile: hex(toRgb([0, 0, 0.12])),
             text: hex(toRgb([0, 0, 0.95])), dim: hex(readableOn(background, [0, 0, 0.6])),
+            lights: [0.95, 0.74, 0.56].map((lightness) => hex(toRgb([0, 0, lightness]))),
         };
     }
 
@@ -103,8 +109,17 @@ function palette(pixels) {
     // A cover that is all colour gives a tinted page, a cover with a touch of colour a nearly neutral one.
     const tint = Math.min(0.45, (dominant.saturation / dominant.count) * Math.min(1, 3 * dominant.count / pixels.length));
 
+    // The hues most present, each bright enough to shine on the dark page. A cover of one hue gives it in three lights.
+    const present = coloured.filter((bin) => bin.count >= total * LIGHT_SHARE).sort((a, b) => b.count - a.count).slice(0, LIGHTS);
+    const lights  = Array.from({ length: LIGHTS }, (unused, index) => {
+        const bin = present[index % present.length];
+        const again = Math.floor(index / present.length);
+        return hex(toRgb([bin.hue / bin.count, Math.max(0.6, bin.saturation / bin.count), 0.62 + 0.12 * again]));
+    });
+
     const background = toRgb([hue, tint, 0.08]);
     return {
+        lights:     lights,
         background: hex(background),
         tile:       hex(toRgb([hue, tint, 0.14])),
         text:       hex(toRgb([hue, 0.12, 0.95])),

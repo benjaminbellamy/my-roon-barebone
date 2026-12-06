@@ -56,6 +56,21 @@ test("text and dim text are readable on the background, whatever the cover", () 
     }
 });
 
+test("the lights are the hues most present in the cover, bright; three lights of one hue, or greys, when the cover has no more", () => {
+    const hueOf = (colour) => toHsl([1, 3, 5].map((at) => parseInt(colour.slice(at, at + 2), 16)));
+    const two = palette([...fill([200, 30, 30], 700), ...fill([30, 60, 200], 200), ...fill([255, 255, 255], 124)]).lights;
+    assert.equal(two.length, 3);
+    assert.ok(Math.abs(hueOf(two[0])[0]) < 0.02 || hueOf(two[0])[0] > 0.98, "red first");
+    assert.ok(Math.abs(hueOf(two[1])[0] - 0.64) < 0.03, "blue second");
+    for (const light of two) assert.ok(hueOf(light)[2] >= 0.6 && hueOf(light)[1] >= 0.55);
+    // The third is the first again, lighter.
+    assert.ok(hueOf(two[2])[2] > hueOf(two[0])[2]);
+
+    const grey = palette([...fill([20, 20, 20], 500), ...fill([230, 230, 230], 524)]).lights;
+    assert.equal(grey.length, 3);
+    for (const light of grey) assert.ok(hueOf(light)[1] < 0.01);
+});
+
 test("the same cover gives the same colours", () => {
     assert.deepEqual(palette(noise(7, 1024)), palette(noise(7, 1024)));
 });

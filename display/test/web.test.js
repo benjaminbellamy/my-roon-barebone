@@ -48,6 +48,7 @@ test("the page and its files are served", async () => {
         assert.equal((await fetch(base + "/display.css")).headers.get("content-type"), "text/css; charset=utf-8");
         assert.equal((await fetch(base + "/display.js")).status, 200);
         assert.equal((await fetch(base + "/palette.js")).status, 200);
+        assert.equal((await fetch(base + "/sphere.js")).status, 200);
     });
 });
 
