@@ -20,7 +20,7 @@ const { Queue }                 = require("./queue");
 const { Rotation }              = require("./rotation");
 const display_settings          = require("./settings");
 const { RoonLog, probe, fingerprint, findFile } = require("./track-file");
-const { Visualiser }            = require("./visualiser");
+const { Visualiser, channelNames } = require("./visualiser");
 const { soundMode, reshapes, setStraight } = require("./amplifier");
 const { createDisplayServer }   = require("./web");
 const { version }               = require("./package.json");
@@ -356,10 +356,12 @@ function publish_zone() {
     // The sound is drawn while it plays, when the file it comes from is known. The
     // meter keeps its tile during a pause: a tile that leaves moves the others.
     const drawn = state && state.state === "playing" && settings.visualisation !== "off" && followed.file;
-    visualiser.follow(drawn ? followed.file : null, drawn ? state.track.position : 0);
+    visualiser.follow(drawn ? followed.file : null, drawn ? state.track.position : 0, drawn ? followed.format.channels : 2);
     if (state && state.track) {
         state.format = describeFormat(followed.format, readOutput());
         state.visual = followed.file ? settings.visualisation : "off";
+        // The name of the loudspeaker of each meter.
+        if (followed.file) state.meter_channels = channelNames(followed.format.channels);
         state.sound_mode = amplifier_mode;
     }
     playing = state;

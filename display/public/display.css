@@ -338,4 +338,5 @@ svg.icon .solid {
 /* The meters stand on the screen itself, without the background of a tile. */
 #tile-visual .panel {
     background: none;
+    padding: calc(var(--cell) * 0.1);
 }

@@ -47,6 +47,8 @@ const wanted = {
 };
 // The meter to draw: "off", "spectrum" or "vu". One takes the place of the other without a move.
 let meter = "off";
+// The name of the loudspeaker of each channel that is measured.
+let meterNames = [];
 
 const TILES = ["cover", "title", "story", "picture", "queue", "visual", "roon"];
 const CELLS_PER_SQUARE = 4;
@@ -283,6 +285,7 @@ function show(state) {
     document.body.classList.toggle("hidden", !track);
     const roon   = Boolean(track && state.roon_display);
     meter = (track && state.visual) || "off";
+    meterNames = (state && state.meter_channels) || [];
     if (state) calmMs = state.calm_seconds * 1000;
     // The screen that leaves, and what was just asked on the settings page, do not wait.
     const appears = !wanted.track && Boolean(track);
@@ -380,7 +383,7 @@ const PEAK_HOLD_MS    = 600;
 // What the meters show now, each value from 0 to 1; the last frame of sound; when each lamp goes out.
 let meters    = [];
 let sound     = null;
-let peakUntil = [0, 0];
+let peakUntil = [];
 let animating = false;
 let drawnAt   = 0;
 
@@ -389,44 +392,54 @@ let drawnAt   = 0;
 // with the voltage, as on a real one, so the marks get wider to the right.
 const FLOOR_DB    = -60;
 const ZERO_VU_DB  = -12;
-const DIAL_SHAPE  = 2.5;
 const DIAL_MARKS  = [-20, -10, -7, -5, -3, -2, -1, 0, 1, 2, 3];
 const DIAL_NAMED  = [-20, -10, -7, -5, -3, 0, 3];
 const DIAL_INK    = "#1c1b18";
 const DIAL_RED    = "#c8281e";
 const DIAL_FACE   = "#ebe6cf";
-// The foot of the needle is under the dial, out of sight; all lengths are in heights of the dial.
-const DIAL_FOOT   = 1.87;
-const DIAL_RADIUS = 1.5;
-// Half of the angle the needle sweeps, from the left end of the scale to +3.
-const DIAL_HALF   = 0.58;
+// The scale takes two thirds of the width of a dial, and bends by a quarter of its height, whatever
+// the shape of the dial. All lengths are in heights of the dial.
+const SCALE_TOP   = 0.37;
+const SCALE_BEND  = 0.25;
+const SCALE_REACH = 0.33;
+
+// For a dial of that size: how far the scale is from the foot of the needle, which is under the
+// dial and out of sight, how far down that foot is, and half of the angle the needle sweeps.
+function dialOf(wide, tall) {
+    const reach  = SCALE_REACH * wide / tall;
+    const radius = (reach * reach + SCALE_BEND * SCALE_BEND) / (2 * SCALE_BEND);
+    return { radius: radius, foot: SCALE_TOP + radius, half: Math.asin(reach / radius) };
+}
 const TOP_VOLTS   = Math.pow(10, 3 / 20);
 
 // Where the needle is, from 0 at rest to 1 at +3, for a loudness as visualiser.js gives it.
 const needleOf = (power) => Math.min(1.04, Math.pow(10, (FLOOR_DB * (1 - power) - ZERO_VU_DB) / 20) / TOP_VOLTS);
 const needleOfMark = (decibels) => Math.pow(10, decibels / 20) / TOP_VOLTS;
 
-// The point at that distance from the foot of the needle of a dial of that size drawn at 0, 0, for a needle place from 0 to 1.
-function onDial(wide, tall, place, distance) {
-    const angle = -DIAL_HALF + place * 2 * DIAL_HALF;
-    return [wide / 2 + Math.sin(angle) * distance * tall, tall * DIAL_FOOT - Math.cos(angle) * distance * tall];
+// The point that far beyond the scale of a dial of that size drawn at 0, 0, for a needle place from 0 to 1.
+function onDial(wide, tall, place, beyond) {
+    const dial  = dialOf(wide, tall);
+    const angle = -dial.half + place * 2 * dial.half;
+    return [wide / 2 + Math.sin(angle) * (dial.radius + beyond) * tall, (dial.foot - Math.cos(angle) * (dial.radius + beyond)) * tall];
 }
 
 // The dials without their needles, by size: drawn once, they are copied at each picture.
 const faces = new Map();
 
-function faceOf(wide, tall) {
-    const key = wide + "x" + tall;
+// name: the loudspeaker the dial is for, written in its corner.
+function faceOf(wide, tall, name) {
+    const key = wide + "x" + tall + " " + name;
     if (faces.has(key)) return faces.get(key);
     const face = document.createElement("canvas");
     Object.assign(face, { width: Math.ceil(wide), height: Math.ceil(tall) });
     const context = face.getContext("2d");
-    const at = (place, distance) => onDial(wide, tall, place, distance);
-    const arc = (from, to, distance, thick, colour) => {
+    const dial = dialOf(wide, tall);
+    const at = (place, beyond) => onDial(wide, tall, place, beyond);
+    const arc = (from, to, beyond, thick, colour) => {
         context.strokeStyle = colour;
         context.lineWidth = thick * tall;
         context.beginPath();
-        context.arc(wide / 2, tall * DIAL_FOOT, distance * tall, -Math.PI / 2 - DIAL_HALF + from * 2 * DIAL_HALF, -Math.PI / 2 - DIAL_HALF + to * 2 * DIAL_HALF);
+        context.arc(wide / 2, tall * dial.foot, (dial.radius + beyond) * tall, -Math.PI / 2 - dial.half + from * 2 * dial.half, -Math.PI / 2 - dial.half + to * 2 * dial.half);
         context.stroke();
     };
 
@@ -436,9 +449,9 @@ function faceOf(wide, tall) {
     context.fill();
 
     const zero = needleOfMark(0);
-    arc(0, zero, DIAL_RADIUS, 0.012, DIAL_INK);
+    arc(0, zero, 0, 0.012, DIAL_INK);
     // The red zone, under the line of the scale.
-    arc(zero, 1, DIAL_RADIUS - 0.03, 0.06, DIAL_RED);
+    arc(zero, 1, -0.03, 0.06, DIAL_RED);
     context.textAlign = "center";
     context.textBaseline = "middle";
     context.font = Math.round(tall * 0.1) + "px Lato, sans-serif";
@@ -447,39 +460,72 @@ function faceOf(wide, tall) {
         context.strokeStyle = colour;
         context.lineWidth = tall * (named ? 0.018 : 0.01);
         context.beginPath();
-        context.moveTo(...at(place, DIAL_RADIUS));
-        context.lineTo(...at(place, DIAL_RADIUS + (named ? 0.1 : 0.07)));
+        context.moveTo(...at(place, 0));
+        context.lineTo(...at(place, (named ? 0.1 : 0.07)));
         context.stroke();
         if (named) {
             context.fillStyle = colour;
-            context.fillText(String(Math.abs(mark)), ...at(place, DIAL_RADIUS + 0.19));
+            context.fillText(String(Math.abs(mark)), ...at(place, 0.19));
         }
     }
     context.fillStyle = DIAL_INK;
-    context.fillText("−", ...at(-0.04, DIAL_RADIUS + 0.19));
+    context.fillText("−", ...at(-0.04, 0.19));
     context.fillStyle = DIAL_RED;
-    context.fillText("+", ...at(1.08, DIAL_RADIUS + 0.19));
+    context.fillText("+", ...at(1.08, 0.19));
     context.fillStyle = DIAL_INK;
     context.font = Math.round(tall * 0.15) + "px Lato, sans-serif";
     context.fillText("VU", wide / 2, tall * 0.68);
     context.font = Math.round(tall * 0.055) + "px Lato, sans-serif";
-    context.fillText("PEAK", wide * 0.9, tall * 0.85);
+    context.fillText("PEAK", wide - tall * 0.25, tall * 0.85);
+    context.font = Math.round(tall * 0.1) + "px Lato, sans-serif";
+    context.textAlign = "left";
+    context.fillText(name, tall * 0.125, tall * 0.85);
 
     // Dials of sizes that are no longer drawn are not kept.
-    if (faces.size >= 4) faces.clear();
+    if (faces.size >= 16) faces.clear();
     faces.set(key, face);
     return face;
 }
 
-// needle: from 0 to 1 (see needleOf); peak: whether the lamp is lit.
-function drawDial(context, left, top, wide, tall, needle, peak) {
+// The width of a dial divided by its height is kept between these: fatter or flatter, it no longer looks like a dial.
+const FATTEST  = 1.6;
+const FLATTEST = 3.2;
+// Tiles less wide than this, for their height, have the two dials of a stereo sound one above the other.
+const BESIDE_FROM = 1.8;
+
+/*
+ * The rows of dials for those loudspeakers, from top to bottom, as
+ * [ { channels: [index, ...] } ]: the front pair, the centre, the other
+ * loudspeakers two by two, and the subwoofer last.
+ *
+ * shape: the width of the tile divided by its height.
+ */
+function dialRows(names, count, shape) {
+    const of = (name) => names.indexOf(name);
+    const rows = [];
+    const others = [];
+    for (let channel = 0; channel < count; channel++) {
+        if (!["L", "R", "C", "LFE"].includes(names[channel])) others.push(channel);
+    }
+    if (of("L") !== -1 && of("R") !== -1) {
+        if (count === 2 && shape < BESIDE_FROM) rows.push({ channels: [of("L")] }, { channels: [of("R")] });
+        else rows.push({ channels: [of("L"), of("R")] });
+    }
+    if (of("C") !== -1) rows.push({ channels: [of("C")] });
+    for (let first = 0; first < others.length; first += 2) rows.push({ channels: others.slice(first, first + 2) });
+    if (of("LFE") !== -1) rows.push({ channels: [of("LFE")] });
+    return rows;
+}
+
+// needle: from 0 to 1 (see needleOf); peak: whether the lamp is lit; name: as for faceOf().
+function drawDial(context, left, top, wide, tall, needle, peak, name) {
     context.save();
     context.globalAlpha = 1;
     context.translate(left, top);
-    context.drawImage(faceOf(wide, tall), 0, 0);
+    context.drawImage(faceOf(wide, tall, name), 0, 0);
 
     context.beginPath();
-    context.arc(wide * 0.9, tall * 0.72, tall * 0.04, 0, 2 * Math.PI);
+    context.arc(wide - tall * 0.25, tall * 0.72, tall * 0.04, 0, 2 * Math.PI);
     context.fillStyle = peak ? "#ff3b2a" : "#7a1f18";
     context.shadowColor = "#ff3b2a";
     context.shadowBlur = peak ? tall * 0.12 : 0;
@@ -493,8 +539,8 @@ function drawDial(context, left, top, wide, tall, needle, peak) {
     context.strokeStyle = DIAL_INK;
     context.lineWidth = tall * 0.012;
     context.beginPath();
-    context.moveTo(wide / 2, tall * DIAL_FOOT);
-    context.lineTo(...onDial(wide, tall, needle, DIAL_RADIUS + 0.14));
+    context.moveTo(wide / 2, tall * dialOf(wide, tall).foot);
+    context.lineTo(...onDial(wide, tall, needle, 0.14));
     context.stroke();
     context.restore();
 }
@@ -554,23 +600,42 @@ function animate(now) {
 
     const count = meters.length;
     if (meter === "needles") {
-        // Two dials of the shape of a real one, side by side when the tile is wide.
-        const beside = width > height * 1.4;
-        const gap    = Math.min(width, height) * 0.06;
-        const wide   = Math.floor(Math.min(beside ? (width - gap) / 2 : width, (beside ? height : (height - gap) / 2) * DIAL_SHAPE));
-        const tall   = Math.floor(wide / DIAL_SHAPE);
-        const left   = Math.round((width - (beside ? 2 * wide + gap : wide)) / 2), top = Math.round((height - (beside ? tall : 2 * tall + gap)) / 2);
-        meters.forEach((value, index) =>
-            drawDial(context, left + (beside ? Math.round(index * (wide + gap)) : 0), top + (beside ? 0 : Math.round(index * (tall + gap))), wide, tall, value, now < peakUntil[index]));
+        // The dials take the whole tile: their shape comes from the room there is, within what still looks like a dial.
+        const gap  = Math.round(Math.min(width, height) * 0.05);
+        const rows = dialRows(meterNames, count, width / height);
+        const paired = rows.some((row) => row.channels.length === 2);
+        // The width of a dial of that row, in a block of dials that wide.
+        const dialWide = (row, block) => (block - gap * (row.channels.length - 1)) / row.channels.length;
+        // A dial alone in a row of a block of pairs is as wide as two, so twice as flat at most.
+        const flattest = (row) => FLATTEST * (paired && row.channels.length === 1 ? 2 : 1);
+
+        // The height of every dial: what the tile gives, less when that would make a dial too fat.
+        const tall = Math.floor(Math.min((height - gap * (rows.length - 1)) / rows.length, ...rows.map((row) => dialWide(row, width) / FATTEST)));
+        // The width of the block: the tile, less when that would make a dial too flat.
+        const block = Math.min(width, ...rows.map((row) => row.channels.length * flattest(row) * tall + gap * (row.channels.length - 1)));
+        const left  = Math.round((width - block) / 2);
+        const top   = Math.round((height - rows.length * tall - gap * (rows.length - 1)) / 2);
+        rows.forEach((row, line) => {
+            const wide = Math.floor(dialWide(row, block));
+            row.channels.forEach((channel, place) =>
+                drawDial(context, left + place * (wide + gap), top + line * (tall + gap), wide, tall, meters[channel], now < (peakUntil[channel] || 0), meterNames[channel] || ""));
+        });
     } else if (meter === "vu") {
-        // One thin bar a channel, from left to right, each on the faint line of its full length.
-        const thick = height / 10;
-        meters.forEach((value, index) => {
+        // One thin bar a channel, from left to right, each on the faint line of its full length, after the name of its loudspeaker.
+        const thick = Math.min(height / 10, height / (count * 2.5));
+        const names = thick * 5;
+        context.font = Math.round(thick * 1.5) + "px Lato, sans-serif";
+        context.textBaseline = "middle";
+        // In the order of the dials: the subwoofer last.
+        dialRows(meterNames, count, 2).flatMap((row) => row.channels).forEach((channel, index) => {
+            const value = meters[channel];
             const top = height / 2 + (index - count / 2) * thick * 2.5 + thick * 0.75;
-            for (const [length, alpha] of [[width, 0.15], [Math.max(thick, width * value), 0.85]]) {
+            context.globalAlpha = 0.85;
+            context.fillText(meterNames[channel] || "", 0, top + thick / 2);
+            for (const [length, alpha] of [[width - names, 0.15], [Math.max(thick, (width - names) * value), 0.85]]) {
                 context.globalAlpha = alpha;
                 context.beginPath();
-                context.roundRect(0, top, length, thick, thick / 2);
+                context.roundRect(names, top, length, thick, thick / 2);
                 context.fill();
             }
         });

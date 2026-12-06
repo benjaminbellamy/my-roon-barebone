@@ -4,18 +4,18 @@ const assert = require("node:assert/strict");
 const { EventEmitter } = require("node:events");
 const { test } = require("node:test");
 
-const { Visualiser, analyse, FRAME, RATE, BANDS } = require("../visualiser");
+const { Visualiser, analyse, channelNames, FRAME, RATE, BANDS } = require("../visualiser");
 
 const tone = (hertz, amplitude) => Float64Array.from({ length: FRAME }, (unused, index) => amplitude * Math.sin(2 * Math.PI * hertz * index / RATE));
 const silence = new Float64Array(FRAME);
 
 test("silence is flat, and a full tone fills its meter", () => {
-    const quiet = analyse(silence, silence);
+    const quiet = analyse([silence, silence]);
     assert.deepEqual(quiet.levels, [0, 0]);
     assert.equal(quiet.bands.length, BANDS);
     assert.ok(quiet.bands.every((band) => band === 0));
 
-    const loud = analyse(tone(1000, 1), silence);
+    const loud = analyse([tone(1000, 1), silence]);
     assert.equal(loud.levels[0], 1);
     assert.equal(loud.levels[1], 0);
     // The mean loudness of a full tone is 3 decibels under its peak, of the 60 that are drawn.
@@ -25,26 +25,26 @@ test("silence is flat, and a full tone fills its meter", () => {
 
 test("a sound cut at the loudest possible for several samples in a row is told, on its channel", () => {
     const cut = Float64Array.from(tone(200, 3), (sample) => Math.max(-1, Math.min(1, sample)));
-    assert.deepEqual(analyse(cut, tone(200, 0.5)).clipped, [true, false]);
+    assert.deepEqual(analyse([cut, tone(200, 0.5)]).clipped, [true, false]);
     // A full tone only touches the top.
-    assert.deepEqual(analyse(tone(1000, 1), silence).clipped, [false, false]);
+    assert.deepEqual(analyse([tone(1000, 1), silence]).clipped, [false, false]);
 });
 
 test("a tone shows in the band of its pitch: low on the left, high on the right", () => {
     const loudest = (hertz) => {
-        const bands = analyse(tone(hertz, 0.5), tone(hertz, 0.5)).bands;
+        const bands = analyse([tone(hertz, 0.5), tone(hertz, 0.5)]).bands;
         return bands.indexOf(Math.max(...bands));
     };
     assert.ok(loudest(100) < loudest(1000));
     assert.ok(loudest(1000) < loudest(5000));
     // Far from the tone there is close to nothing.
-    const bands = analyse(tone(1000, 0.5), tone(1000, 0.5)).bands;
+    const bands = analyse([tone(1000, 0.5), tone(1000, 0.5)]).bands;
     assert.ok(bands[0] < 0.2 && bands[BANDS - 1] < 0.2);
     assert.ok(Math.max(...bands) > 0.8);
 });
 
 test("a sound ten times quieter is lower by the same step each time", () => {
-    const level = (amplitude) => analyse(tone(1000, amplitude), silence).levels[0];
+    const level = (amplitude) => analyse([tone(1000, amplitude), silence]).levels[0];
     assert.ok(Math.abs((level(1) - level(0.1)) - (level(0.1) - level(0.01))) < 0.02);
 });
 
@@ -74,7 +74,7 @@ function sound(frames) {
     for (let frame = 0; frame < frames; frame++) bytes.writeInt16LE(1000 * (frame + 1), frame * FRAME * 4);
     return bytes;
 }
-const levelOf = (frame) => analyse(Float64Array.of(1000 * (frame + 1) / 32768), silence.subarray(0, 1)).levels[0];
+const levelOf = (frame) => analyse([Float64Array.of(1000 * (frame + 1) / 32768), silence.subarray(0, 1)]).levels[0];
 
 test("the file is decoded from Roon's position, ahead of the music, and each picture comes when its sound is played", (t) => {
     const { run, started, clock, now } = fakeRun();
@@ -188,4 +188,35 @@ test("without a file the pictures stop, and the page is told", () => {
     visualiser.draw();
     assert.ok(!visualiser.running);
     assert.equal(frames[frames.length - 1], null);
+});
+
+test("a file in several channels is measured channel by channel, each under the name of its loudspeaker", (t) => {
+    const { run, started, clock, now } = fakeRun();
+    const frames = [];
+    const visualiser = new Visualiser((frame) => frames.push(frame), run, now);
+    t.after(() => visualiser.stop());
+    visualiser.follow("/music/surround.flac", 0, 6);
+    assert.equal(started[0].args[started[0].args.indexOf("-ac") + 1], "6");
+    assert.deepEqual(channelNames(6), ["L", "R", "C", "LFE", "Ls", "Rs"]);
+
+    // Two frames of six channels, with sound on the fourth only.
+    const bytes = Buffer.alloc(2 * FRAME * 6 * 2);
+    for (let index = 0; index < 2 * FRAME; index++) bytes.writeInt16LE(16384, (index * 6 + 3) * 2);
+    started[0].stdout.emit("data", bytes);
+    clock.ms = FRAME_MS * 1.5;
+    visualiser.draw();
+    assert.equal(frames[0].levels.length, 6);
+    assert.ok(frames[0].levels[3] > 0.8);
+    assert.deepEqual(frames[0].levels.filter((level) => level === 0).length, 5);
+    assert.equal(frames[0].power.length, 6);
+    assert.equal(frames[0].clipped.length, 6);
+});
+
+test("so many channels that no meter can be drawn for each are mixed down to two", () => {
+    const { run, started, now } = fakeRun();
+    const visualiser = new Visualiser(() => {}, run, now);
+    visualiser.follow("/music/many.flac", 0, 16);
+    assert.equal(started[0].args[started[0].args.indexOf("-ac") + 1], "2");
+    assert.deepEqual(channelNames(16), ["L", "R"]);
+    visualiser.stop();
 });
