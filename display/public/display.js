@@ -47,8 +47,10 @@ const wanted = {
     aspect:       1,      // the width of that picture divided by its height
     queue:        null,   // { played, current, next } when there are tracks around the one played
     visual:       false,  // the sound of the track can be drawn
+    visualWide:   false,  // as a dial for each of more than two channels
+    visualSquare: false,  // as a globe
 };
-// The meter to draw: "off", "spectrum" or "vu". One takes the place of the other without a move.
+// The meter to draw: one of the VISUALISATIONS of settings.js. One takes the place of the other without a move.
 let meter = "off";
 // The name of the loudspeaker of each channel that is measured.
 let meterNames = [];
@@ -72,7 +74,7 @@ function tilesFor(content) {
     if (content.text)    tiles.push({ id: "story", kind: "text", length: content.text.text.length });
     if (content.picture) tiles.push({ id: "picture", kind: "picture", aspect: content.aspect });
     if (content.queue)   tiles.push({ id: "queue", kind: "list", rows: content.queue.played.length + 1 + content.queue.next.length });
-    if (content.visual) tiles.push({ id: "visual", kind: "visual" });
+    if (content.visual) tiles.push({ id: "visual", kind: "visual", wide: content.visualWide, square: content.visualSquare });
     return tiles;
 }
 
@@ -296,6 +298,8 @@ function show(state) {
     wanted.track  = Boolean(track);
     wanted.roon   = roon;
     wanted.visual = meter !== "off";
+    wanted.visualWide = meter === "needles" && meterNames.length > 2;
+    wanted.visualSquare = meter === "sphere";
     // The screen that appears waits for what is known of the track, as at each new track.
     if (appears)  settle();
     else if (now) requestIn(0);

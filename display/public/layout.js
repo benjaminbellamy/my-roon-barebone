@@ -42,7 +42,7 @@ const STAYS = 3;
  *   kind "picture": { aspect }, its width divided by its height
  *   kind "list":    { rows }, the number of lines of the list
  *   kind "frame":   another page, made for a wide screen
- *   kind "visual":  the meters of the sound
+ *   kind "visual":  the meters of the sound; { wide } when they are many dials, { square } when they are a globe
  */
 function shapes(tile) {
     switch (tile.kind) {
@@ -68,6 +68,10 @@ function shapes(tile) {
         // two squares is worth its room only for a very long list, and even then only when nothing else wants it.
         return tile.rows > VERY_LONG_LIST ? { "1x2": 7, "1x1": 6 } : { "1x1": 8 };
     case "visual":
+        // Many dials need two squares in a row: they get them before the other tiles get more than one.
+        if (tile.wide) return { "2x1": 14, "3x1": 6, "1x1": 2 };
+        // A globe is round: a square, large when nothing else wants the room.
+        if (tile.square) return { "1x1": 8, "2x2": 6 };
         // Meters are wide rather than tall.
         return { "2x1": 8, "1x1": 6, "3x1": 5, "4x1": 4 };
     case "frame":

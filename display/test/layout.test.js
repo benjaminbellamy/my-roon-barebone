@@ -143,6 +143,24 @@ test("the list of songs takes one square, whatever else is shown, unless it is v
     for (const tiles of everySet().filter((set) => set.includes(ENDLESS))) assert.equal(place(tiles).queue.columns, 1);
 });
 
+test("the dials of a sound in many channels get two squares in a row, whatever the other tiles", () => {
+    const DIALS = { id: "visual", kind: "visual", wide: true };
+    for (const tiles of everySet()) {
+        const placed = place([...tiles, DIALS]);
+        if (!placed.visual) continue;
+        assert.deepEqual([placed.visual.columns, placed.visual.rows], [2, 1], JSON.stringify(tiles.map((tile) => tile.id + ":" + tile.kind)));
+    }
+});
+
+test("a globe gets a square, whatever the other tiles", () => {
+    const GLOBE = { id: "visual", kind: "visual", square: true };
+    for (const tiles of everySet()) {
+        const placed = place([...tiles, GLOBE]);
+        if (placed.visual) assert.equal(placed.visual.columns, placed.visual.rows);
+    }
+    assert.ok(place([COVER, TITLE, GLOBE]).visual);
+});
+
 test("the meters of the sound get a place of whole squares like any tile, wide when there is room", () => {
     const VISUAL = { id: "visual", kind: "visual" };
     const alone = place([COVER, TITLE, VISUAL]);
