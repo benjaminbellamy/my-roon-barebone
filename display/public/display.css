@@ -327,6 +327,12 @@ svg.icon .solid {
     transition: width 0.3s ease;
 }
 
+#volume-label {
+    /* Room for a half step, as in "52.5": the row does not move as the volume is turned. */
+    min-width: 4ch;
+    font-variant-numeric: tabular-nums;
+}
+
 .muted #volume-level {
     background: transparent;
 }
