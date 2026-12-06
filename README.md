@@ -116,12 +116,14 @@ service, in [`display/`](display/), which is a Roon extension named *Roon Displa
 - **Stories and pictures about the music**, looked up when a track starts. The unexpected is
   preferred to the data sheet: how a song was recorded rather than its release date. Each
   text and picture is shown with its source, and pictures with their author and licence.
-- **The queue**: the songs of the album, or what comes next.
-- **A sound meter**: a spectrum, a VU meter with bars or a VU meter with needles. The VU
+- **The queue**: the songs of the album, or the playlist being played.
+- **A sound meter**: a spectrum as bars, a globe of light in the colours of the cover that
+  swells and turns with the beat, a VU meter with bars or a VU meter with needles. The VU
   meters have one bar or one dial for each channel, up to eight, under the name of its
   loudspeaker.
 - **Roon's own display page** in a tile, when asked for.
-- **A bottom row**: the position in the track, the format of the file (codec, bits, sample
+- **A bottom row**: the position in the track, where the music comes from (the library or
+  Qobuz), the format of the file (codec, bits, sample
   rate, channels), the sound mode of the amplifier, the volume and mute.
 - **Colours** taken from the cover.
 
