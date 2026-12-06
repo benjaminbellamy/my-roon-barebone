@@ -407,7 +407,9 @@ const FLOOR_DB    = -60;
 const ZERO_VU_DB  = -12;
 const DIAL_MARKS  = [-20, -10, -7, -5, -3, -2, -1, 0, 1, 2, 3];
 const DIAL_NAMED  = [-20, -10, -7, -5, -3, 0, 3];
-const DIAL_INK    = "#1c1b18";
+// The scale and the writing are a brown between orange and grey, so that the black needle stands out on them.
+const DIAL_INK    = "#6f4b2c";
+const DIAL_NEEDLE = "#0a0a0a";
 const DIAL_RED    = "#c8281e";
 const DIAL_FACE   = "#ebe6cf";
 // The scale takes two thirds of the width of a dial, and bends by a quarter of its height, whatever
@@ -417,15 +419,15 @@ const SCALE_BEND  = 0.25;
 const SCALE_REACH = 0.33;
 
 // For a dial of that size: the radius of the circle the scale is an arc of, how far down its
-// centre is, and half of the angle of the arc. The scale is flatter than the path of the needle's tip.
+// centre is, where the needle turns, and half of the angle of the arc.
 function dialOf(wide, tall) {
     const reach  = SCALE_REACH * wide / tall;
     const radius = (reach * reach + SCALE_BEND * SCALE_BEND) / (2 * SCALE_BEND);
     return { radius: radius, foot: SCALE_TOP + radius, half: Math.asin(reach / radius) };
 }
-// Where the needle turns, in heights of the dial from its top, and the radius of the cap on it.
-const PIVOT     = 1.05;
-const PIVOT_CAP = 0.13;
+// The needle turns on the centre of the scale, under the dial. Of the round cap on it, only the top is
+// seen: this much, in heights of the dial.
+const CAP_SEEN = 0.05;
 const TOP_VOLTS   = Math.pow(10, 3 / 20);
 
 // Where the needle is, from 0 at rest to 1 at +3, for a loudness as visualiser.js gives it.
@@ -571,19 +573,20 @@ function drawDial(context, left, top, wide, tall, needle, peak, name) {
     context.fill();
     context.shadowBlur = 0;
 
-    // The needle turns on a pivot just under the dial: only the top of its round cap is seen.
+    // The needle turns on the centre of the scale, under the dial: only the very top of its round cap is seen.
+    const foot = dialOf(wide, tall).foot;
     context.beginPath();
     context.rect(0, 0, wide, tall);
     context.clip();
-    context.strokeStyle = DIAL_INK;
+    context.strokeStyle = DIAL_NEEDLE;
     context.lineWidth = tall * 0.012;
     context.beginPath();
-    context.moveTo(wide / 2, tall * PIVOT);
+    context.moveTo(wide / 2, tall * foot);
     context.lineTo(...onDial(wide, tall, needle, 0.14));
     context.stroke();
     context.beginPath();
-    context.arc(wide / 2, tall * PIVOT, tall * PIVOT_CAP, 0, 2 * Math.PI);
-    context.fillStyle = DIAL_INK;
+    context.arc(wide / 2, tall * foot, tall * (foot - 1 + CAP_SEEN), 0, 2 * Math.PI);
+    context.fillStyle = DIAL_NEEDLE;
     context.fill();
     context.restore();
 }
