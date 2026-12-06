@@ -71,6 +71,20 @@ test("a track comes from the library when its file is found, from a streaming se
     assert.equal(originOf(null, null), null);
 });
 
+test("what Roon wrote at the end of a log file, just before starting a new one, is not lost", () => {
+    temporaryLog((file) => {
+        fs.writeFileSync(file, OTHER + "\n" + OTHER + "\n" + OTHER + "\n");
+        const log = new RoonLog(file);
+        log.refresh();
+        // A track starts, and Roon starts a new file at once: the lines that name the files end the old one.
+        fs.appendFileSync(file, PLAYING + "\n" + QUEUEING + "\n");
+        fs.renameSync(file, file.replace(/\.txt$/, ".01.txt"));
+        fs.writeFileSync(file, OTHER + "\n");
+        assert.deepEqual(log.refresh(), [COME_TOGETHER, SOMETHING]);
+        assert.equal(log.started, COME_TOGETHER);
+    });
+});
+
 test("a new log file is read from its start", () => {
     temporaryLog((file) => {
         fs.writeFileSync(file, OTHER + "\n" + OTHER + "\n" + PLAYING + "\n");

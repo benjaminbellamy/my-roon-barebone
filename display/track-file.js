@@ -52,7 +52,12 @@ class RoonLog {
     refresh() {
         const size = fs.statSync(this.file).size;
         if (this.position === null && fs.existsSync(this.before)) this.read(this.before, Math.max(0, fs.statSync(this.before).size - TAIL_BYTES), fs.statSync(this.before).size);
-        // Roon starts a new file when the log is full.
+        // Roon starts a new file when the log is full. What it wrote at the end of the old one since the last
+        // call is read first: a track that starts at that moment is named there.
+        if (this.position !== null && size < this.position && fs.existsSync(this.before)) {
+            const end = fs.statSync(this.before).size;
+            if (end > this.position) this.read(this.before, this.position, end, this.rest);
+        }
         if (this.position === null || size < this.position) {
             this.position = Math.max(0, size - TAIL_BYTES);
             this.rest     = "";
