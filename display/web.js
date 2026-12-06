@@ -23,6 +23,10 @@ const FILES = {
     "/icon.svg":    { file: "icon.svg",    type: "image/svg+xml" },
     "/admin":       { file: "admin.html",  type: "text/html; charset=utf-8" },
     "/admin.js":    { file: "admin.js",    type: "text/javascript; charset=utf-8" },
+    // What a phone needs to install the settings page as an application.
+    "/manifest.webmanifest": { file: "manifest.webmanifest", type: "application/manifest+json" },
+    "/icon-192.png": { file: "icon-192.png", type: "image/png" },
+    "/icon-512.png": { file: "icon-512.png", type: "image/png" },
 };
 
 const IMAGE_PATH = /^\/image\/([0-9a-f]{32})$/;

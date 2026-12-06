@@ -49,6 +49,18 @@ test("the page and its files are served", async () => {
         assert.equal((await fetch(base + "/display.js")).status, 200);
         assert.equal((await fetch(base + "/palette.js")).status, 200);
         assert.equal((await fetch(base + "/sphere.js")).status, 200);
+
+        // The settings page can be installed as an application: its manifest names icons that are served.
+        const manifest = await fetch(base + "/manifest.webmanifest");
+        assert.equal(manifest.headers.get("content-type"), "application/manifest+json");
+        const described = await manifest.json();
+        assert.equal(described.start_url, "/admin");
+        assert.equal(described.display, "standalone");
+        for (const icon of described.icons) {
+            const served = await fetch(base + icon.src);
+            assert.equal(served.status, 200);
+            assert.equal(served.headers.get("content-type"), icon.type);
+        }
     });
 });
 
