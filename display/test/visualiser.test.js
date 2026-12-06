@@ -152,6 +152,25 @@ test("Roon's seconds set the picture on the sound: a second told earlier than ex
     assert.equal(started.length, 1);
 });
 
+test("a position told before its sound, as after a seek, is put right by the seconds that follow", (t) => {
+    const { run, started, clock, now } = fakeRun();
+    const visualiser = new Visualiser(() => {}, run, now);
+    t.after(() => visualiser.stop());
+    // Roon tells the place it seeks to at once; the sound only starts about half a second later.
+    visualiser.follow("/music/a.flac", 10);
+    clock.ms = 1470;
+    visualiser.follow("/music/a.flac", 11);
+    clock.ms = 2480;
+    visualiser.follow("/music/a.flac", 12);
+    // Two late seconds may be chance.
+    assert.equal(visualiser.position(), 12.48);
+    clock.ms = 3470;
+    visualiser.follow("/music/a.flac", 13);
+    // Three in a row are not: the least late of them is the true one.
+    assert.equal(visualiser.position(), 13);
+    assert.equal(started.length, 1);
+});
+
 test("the decoding goes on while Roon's position follows it, and starts again after a seek or another track", (t) => {
     const { run, started, now } = fakeRun();
     const visualiser = new Visualiser(() => {}, run, now);

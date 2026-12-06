@@ -44,6 +44,9 @@ const HIGHEST_HZ = 10000;
 const FLOOR_DB = -60;
 // Roon's position and ours may differ by this much before the decoding is started again.
 const DRIFT_S = 1.5;
+// So many seconds told late in a row mean the picture is ahead of the sound, when they are late by more than this.
+const LATE_TICKS    = 3;
+const TICK_JITTER_S = 0.03;
 // How much sound is decoded before the music gets to it: two seconds.
 const AHEAD_S = 2;
 // A record is cut at the loudest possible when this many samples in a row are
@@ -177,8 +180,20 @@ class Visualiser {
             this.reported = position;
             const behind = position - this.position();
             if (Math.abs(behind) <= DRIFT_S) {
-                // Roon tells a second when it starts, or later, never before: the earliest telling is the true one.
-                if (behind > 0) this.startedAt += behind;
+                // Roon tells a second when it starts, or a little later: one told earlier than expected is the true one.
+                if (behind > 0) {
+                    this.startedAt += behind;
+                    this.late = [];
+                    return;
+                }
+                // The first position of a track or after a seek is told before its sound starts, by up to
+                // half a second: the seconds that follow all come late then, and the least late is the true one.
+                this.late.push(-behind);
+                if (this.late.length === LATE_TICKS) {
+                    const least = Math.min(...this.late);
+                    if (least > TICK_JITTER_S) this.startedAt -= least;
+                    this.late = [];
+                }
                 return;
             }
         }
@@ -187,6 +202,7 @@ class Visualiser {
         this.reported = position;
         this.startedAt = position;
         this.startedOn = this.now();
+        this.late = [];
         this.decodedFrom = position;
         this.channels = channelsDrawn(channels);
         this.frameBytes = FRAME * BYTES_PER_SAMPLE * this.channels;
