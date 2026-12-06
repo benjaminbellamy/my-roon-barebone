@@ -49,6 +49,7 @@ test("the page and its files are served", async () => {
         assert.equal((await fetch(base + "/display.js")).status, 200);
         assert.equal((await fetch(base + "/palette.js")).status, 200);
         assert.equal((await fetch(base + "/sphere.js")).status, 200);
+        assert.equal((await fetch(base + "/roon-display.svg")).headers.get("content-type"), "image/svg+xml");
 
         // The settings page can be installed as an application: its manifest names icons that are served.
         const manifest = await fetch(base + "/manifest.webmanifest");

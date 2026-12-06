@@ -526,6 +526,30 @@ function dialRows(names, count, shape) {
         [...(sides ? [at(left, line)] : []), ...(middle.length ? [at(middle, line)] : []), ...(sides ? [at(right, line)] : [])]);
 }
 
+// The name of the display, as it is written in roon-display.svg.
+const nameDrawing = new Image();
+nameDrawing.src = "/roon-display.svg";
+let nameDrawn = { key: "", canvas: null };
+
+// The name that wide in that colour, as a canvas: drawn once, it is copied at each picture. Null until the drawing is loaded.
+function nameIn(wide, colour) {
+    if (!nameDrawing.complete || !nameDrawing.naturalWidth) return null;
+    const key = wide + " " + colour;
+    if (nameDrawn.key !== key) {
+        const canvas = document.createElement("canvas");
+        canvas.width  = wide;
+        canvas.height = Math.round(wide * nameDrawing.naturalHeight / nameDrawing.naturalWidth);
+        const context = canvas.getContext("2d");
+        context.drawImage(nameDrawing, 0, 0, canvas.width, canvas.height);
+        // The drawing is black: only its shape is kept, filled with the colour.
+        context.globalCompositeOperation = "source-in";
+        context.fillStyle = colour;
+        context.fillRect(0, 0, canvas.width, canvas.height);
+        nameDrawn = { key: key, canvas: canvas };
+    }
+    return nameDrawn.canvas;
+}
+
 // needle: from 0 to 1 (see needleOf); peak: whether the lamp is lit; name: as for faceOf().
 function drawDial(context, left, top, wide, tall, needle, peak, name) {
     context.save();
@@ -623,8 +647,15 @@ function animate(now) {
         const wide = Math.floor(Math.min((width - gap * (columns - 1)) / columns, FLATTEST * tall));
         const left = Math.round((width - columns * wide - gap * (columns - 1)) / 2);
         const top  = Math.round((height - rows.length * tall - gap * (rows.length - 1)) / 2);
+        // The first place left empty gets the name of the display, and no other: it is on the screen once.
+        let named = false;
         rows.forEach((row, line) => row.forEach((channel, place) => {
-            if (channel === null) return;
+            if (channel === null) {
+                const name = named ? null : nameIn(Math.round(wide * 0.7), context.fillStyle);
+                named = true;
+                if (name) context.drawImage(name, left + place * (wide + gap) + Math.round((wide - name.width) / 2), top + line * (tall + gap) + Math.round((tall - name.height) / 2));
+                return;
+            }
             drawDial(context, left + place * (wide + gap), top + line * (tall + gap), wide, tall, meters[channel], now < (peakUntil[channel] || 0), meterNames[channel] || "");
         }));
     } else if (meter === "sphere") {

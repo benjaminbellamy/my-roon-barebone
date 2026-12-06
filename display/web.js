@@ -21,6 +21,7 @@ const FILES = {
     "/icons.js":    { file: "icons.js",    type: "text/javascript; charset=utf-8" },
     "/sphere.js":   { file: "sphere.js",   type: "text/javascript; charset=utf-8" },
     "/icon.svg":    { file: "icon.svg",    type: "image/svg+xml" },
+    "/roon-display.svg": { file: "roon-display.svg", type: "image/svg+xml" },
     "/admin":       { file: "admin.html",  type: "text/html; charset=utf-8" },
     "/admin.js":    { file: "admin.js",    type: "text/javascript; charset=utf-8" },
     // What a phone needs to install the settings page as an application.
