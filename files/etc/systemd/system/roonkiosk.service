@@ -1,8 +1,8 @@
 [Unit]
 Description=RoonKiosk
-After=systemd-user-sessions.service roonserver.service
-# Wants, not Requires: the kiosk must not be stopped each time Roon Server restarts.
-Wants=roonserver.service
+After=systemd-user-sessions.service roonserver.service roon-display.service
+# Wants, not Requires: the kiosk must not be stopped each time Roon Server or the display service restarts.
+Wants=roonserver.service roon-display.service
 
 [Service]
 Type=simple

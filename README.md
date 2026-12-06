@@ -152,6 +152,7 @@ Versions seen on the running server on 2026-12-05:
 | [`files/etc/systemd/system/roonkiosk.service`](files/etc/systemd/system/roonkiosk.service) | `/etc/systemd/system/roonkiosk.service` |
 | [`files/etc/X11/Xwrapper.config`](files/etc/X11/Xwrapper.config) | `/etc/X11/Xwrapper.config` |
 | [`files/home/roon/.config/qutebrowser/config.py`](files/home/roon/.config/qutebrowser/config.py) | `/home/roon/.config/qutebrowser/config.py` |
+| [`files/home/roon/.config/qutebrowser/roon-display.css`](files/home/roon/.config/qutebrowser/roon-display.css) | `/home/roon/.config/qutebrowser/roon-display.css` |
 | [`files/home/roon/.config/openbox/rc.xml`](files/home/roon/.config/openbox/rc.xml) | `/home/roon/.config/openbox/rc.xml` |
 | [`files/home/roon/.local/share/qutebrowser/state`](files/home/roon/.local/share/qutebrowser/state) | `/home/roon/.local/share/qutebrowser/state`, if absent |
 | [`files/etc/fstab.roonback`](files/etc/fstab.roonback) | One line appended to `/etc/fstab` |

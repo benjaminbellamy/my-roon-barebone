@@ -1,6 +1,7 @@
 #!/bin/bash
 
-DISPLAY_URL=http://127.0.0.1:9330/display/
+# The page of the roon-display service.
+DISPLAY_URL=http://127.0.0.1:9420/
 # Minutes without sound before the screen goes black.
 IDLE_MINUTES=10
 # An empty page with a black background. Written without spaces: qutebrowser
@@ -15,7 +16,7 @@ xset s off
 openbox &
 unclutter -idle 10 &
 
-# The display page answers once Roon Server is ready.
+# The browser would show an error if it opened the page before the service answers.
 until curl -sf -o /dev/null "$DISPLAY_URL"; do
     sleep 2
 done
@@ -36,6 +37,11 @@ blank_when_idle() {
         elif [ "$blanked" = no ] && [ $((SECONDS - idle_since)) -ge $((IDLE_MINUTES * 60)) ]; then
             qutebrowser ":open $BLACK_PAGE"
             blanked=yes
+        fi
+        # When the process that draws the page dies (it happened after it had
+        # grown to 8 GiB), qutebrowser shows an error page and stays on it.
+        if [ "$blanked" = no ] && xwininfo -root -tree | grep -q '"Error loading .* - qutebrowser"'; then
+            qutebrowser ":open $DISPLAY_URL"
         fi
     done
 }

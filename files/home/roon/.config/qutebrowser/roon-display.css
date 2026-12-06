@@ -1,0 +1,9 @@
+/* Roon's display page moves its progress bar with a CSS transition on its
+   width. In this browser that transition redraws the bar continuously: the
+   process that draws the page used half a processor core and grew by about
+   50 MB a minute until it was killed at 8 GiB. Without the transition the bar
+   moves once a second. */
+#waveformprogresscontainer,
+#progressbar {
+    transition: none !important;
+}

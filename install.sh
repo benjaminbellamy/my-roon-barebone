@@ -74,13 +74,15 @@ if ! id roon >/dev/null 2>&1; then
     # The kiosk account only runs the X session: nobody logs into it.
     adduser --disabled-password --gecos Roon roon
 fi
-apt-get install -y --no-install-recommends xorg xserver-xorg-legacy openbox qutebrowser unclutter dbus-daemon
+apt-get install -y --no-install-recommends xorg xserver-xorg-legacy openbox qutebrowser unclutter dbus-daemon fonts-lato
 install -m 755 "$REPO_DIR/files/opt/roonkiosk.sh" /opt/roonkiosk.sh
 install -m 644 "$REPO_DIR/files/etc/X11/Xwrapper.config" /etc/X11/Xwrapper.config
 install -m 644 "$REPO_DIR/files/etc/systemd/system/roonkiosk.service" /etc/systemd/system/roonkiosk.service
 install -d -o roon -g roon /home/roon/.config /home/roon/.config/qutebrowser /home/roon/.config/openbox
 install -m 644 -o roon -g roon "$REPO_DIR/files/home/roon/.config/qutebrowser/config.py" \
     /home/roon/.config/qutebrowser/config.py
+install -m 644 -o roon -g roon "$REPO_DIR/files/home/roon/.config/qutebrowser/roon-display.css" \
+    /home/roon/.config/qutebrowser/roon-display.css
 install -m 644 -o roon -g roon "$REPO_DIR/files/home/roon/.config/openbox/rc.xml" \
     /home/roon/.config/openbox/rc.xml
 # Without this file qutebrowser opens its quickstart page at each start. An
@@ -101,6 +103,14 @@ fi
 install -m 644 "$CEC_EXTENSION_DIR/roon-cec-controller-extension.service" \
     /etc/systemd/system/roon-cec-controller-extension.service
 
+echo "== Display"
+# The page with stories about what is playing (display/), which the kiosk
+# shows. It is served on port 9420.
+install -d /opt/roon-display
+cp -r "$REPO_DIR/display/." /opt/roon-display/
+(cd /opt/roon-display && npm ci --omit=dev)
+install -m 644 /opt/roon-display/roon-display.service /etc/systemd/system/roon-display.service
+
 echo "== Firewall"
 apt-get install -y ufw
 ufw default deny incoming
@@ -114,6 +124,6 @@ ufw --force enable
 
 echo "== Services"
 systemctl daemon-reload
-systemctl enable --now roonkiosk.service roon-cec-controller-extension.service
+systemctl enable --now roonkiosk.service roon-cec-controller-extension.service roon-display.service
 
 echo "Done. Finish the setup from a Roon remote: see \"Roon settings\" in README.md."
