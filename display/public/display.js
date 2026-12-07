@@ -336,6 +336,7 @@ function idle(on) {
 let shownNames  = "";
 let shownImage  = null;
 let shownVolume = "";
+let shownState  = "";
 let shownMode   = "";
 
 // A pause that lasts leaves the screen to the name of the display, as when nothing plays.
@@ -383,6 +384,11 @@ function show(state) {
     else if (now || wakes)  requestIn(0);
     else          request();
     if (!track) return;
+
+    if (state.state !== shownState) {
+        shownState = state.state;
+        element("state").replaceChildren(Icons.icon(state.state));
+    }
 
     const names = JSON.stringify([track.title, track.artists, track.album, track.length]);
     if (names !== shownNames) {

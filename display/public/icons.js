@@ -26,6 +26,12 @@ const DRAWINGS = {
     arrow:  '<path d="M4 12h15"/><path d="M14 7l5 5-5 5"/>',
     // A listener in the sound of loudspeakers all around: the sound mode of the amplifier.
     mode:   '<circle class="solid" cx="12" cy="12" r="2"/><path d="M8 8a5.700 5.700 0 0 0 0 8"/><path d="M16 8a5.700 5.700 0 0 1 0 8"/><path d="M5 5a10 10 0 0 0 0 14"/><path d="M19 5a10 10 0 0 1 0 14"/>',
+    // What the zone does, as Roon tells it.
+    playing: '<path class="solid" d="M7 5l12 7-12 7z"/>',
+    paused:  '<path class="solid" d="M6 5h4v14H6z"/><path class="solid" d="M14 5h4v14h-4z"/>',
+    stopped: '<path class="solid" d="M6 6h12v12H6z"/>',
+    // A turn that is not finished: the track is being fetched.
+    loading: '<path d="M12 4a8 8 0 1 0 8 8"/>',
     volume: '<path class="solid" d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16 9a4 4 0 0 1 0 6"/><path d="M18.500 6.500a8 8 0 0 1 0 11"/>',
     muted:  '<path class="solid" d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16 9l5 6"/><path d="M21 9l-5 6"/>',
 };

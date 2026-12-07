@@ -307,7 +307,7 @@ svg.icon .solid {
     gap: calc(var(--cell) * 0.12);
 }
 
-#volume-icon {
+#state, #volume-icon {
     display: flex;
 }
 

@@ -126,7 +126,7 @@ service, in [`display/`](display/), which is a Roon extension named *Roon Displa
   During a pause and between two tracks the meter stays in its tile, at rest.
 - **Roon's own display page**, when asked for: in a tile, in the place of all the tiles, or
   with only the queue next to it.
-- **A bottom row**: the position in the track, where the music comes from (the library or
+- **A bottom row**: what the zone does (playing, paused, loading), the position in the track, where the music comes from (the library or
   Qobuz), the format of the file (codec, bits, sample
   rate, channels), the sound mode of the amplifier, the volume and mute.
 - **Colours** taken from the cover.
