@@ -114,8 +114,8 @@ function make_layout(values) {
             {
                 type:     "dropdown",
                 title:    "Roon's own display",
-                subtitle: "Show Roon's display page in one of the tiles",
-                values:   [ { title: "Off", value: "off" }, { title: "On", value: "on" } ],
+                subtitle: "Show Roon's display page in one of the tiles, in the place of all of them, or with only the queue next to it",
+                values:   [ { title: "None", value: "off" }, { title: "One tile", value: "on" }, { title: "All tiles", value: "all" }, { title: "With the queue", value: "queue" } ],
                 setting:  "roon_display",
             },
         ],

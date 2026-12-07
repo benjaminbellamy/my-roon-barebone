@@ -41,6 +41,8 @@ element("cover").addEventListener("load", () => {
 const wanted = {
     track:        false,  // something is playing
     roon:         false,  // the settings ask for Roon's own page in a tile
+    roonAlone:    false,  // and in the place of all the other tiles
+    roonQueue:    false,  // or with only the queue next to it
     nothingFound: false,  // the lookup of the track ended with nothing to show
     text:         null,   // the text item to show
     picture:      null,   // the picture item to show, once its file is loaded
@@ -68,6 +70,11 @@ const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 // The tiles to place for that content, the most important first.
 function tilesFor(content) {
     if (!content.track) return [];
+    if (content.roonAlone) return [{ id: "roon", kind: "frame", whole: true }];
+    if (content.roonQueue) {
+        const frame = { id: "roon", kind: "frame", whole: true };
+        return content.queue ? [frame, { id: "queue", kind: "list", tall: true }] : [frame];
+    }
     const tiles = [{ id: "cover", kind: "cover" }, { id: "title", kind: "title" }];
     // With nothing to tell about the track, Roon's own page has something to show.
     if (content.roon || content.nothingFound) tiles.push({ id: "roon", kind: "frame" });
@@ -311,14 +318,18 @@ function show(state) {
     const track = state && state.track;
     document.body.classList.toggle("hidden", !track);
     const roon   = Boolean(track && state.roon_display);
+    const alone  = Boolean(track && state.roon_alone);
+    const queued = Boolean(track && state.roon_queue);
     meter = (track && state.visual) || "off";
     meterNames = (state && state.meter_channels) || [];
     if (state) calmMs = state.calm_seconds * 1000;
     // The screen that leaves, and what was just asked on the settings page, do not wait.
     const appears = !wanted.track && Boolean(track);
-    const now     = !appears && (wanted.track !== Boolean(track) || wanted.roon !== roon);
+    const now     = !appears && (wanted.track !== Boolean(track) || wanted.roon !== roon || wanted.roonAlone !== alone || wanted.roonQueue !== queued);
     wanted.track  = Boolean(track);
     wanted.roon   = roon;
+    wanted.roonAlone = alone;
+    wanted.roonQueue = queued;
     wanted.visual = meter !== "off";
     wanted.visualWide = meter === "needles" && meterNames.length > 2;
     wanted.visualSquare = meter === "sphere";

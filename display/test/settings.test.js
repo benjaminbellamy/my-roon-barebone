@@ -70,3 +70,7 @@ test("the meter is one of those that exist", () => {
     assert.throws(() => change(DEFAULTS, { amplifier: "amp.example/path?x" }), /amplifier must be/);
     assert.throws(() => change(DEFAULTS, { visualisation: "fireworks" }), /visualisation must be one of/);
 });
+
+test("Roon's own display can be asked for in the place of all the tiles", () => {
+    assert.equal(change(complete(null), { roon_display: "all" }).roon_display, "all");
+});

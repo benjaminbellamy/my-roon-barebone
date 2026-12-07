@@ -40,8 +40,8 @@ const STAYS = 3;
  *   kind "title":   the names of the track
  *   kind "text":    { length } in characters
  *   kind "picture": { aspect }, its width divided by its height
- *   kind "list":    { rows }, the number of lines of the list
- *   kind "frame":   another page, made for a wide screen
+ *   kind "list":    { rows }, the number of lines of the list; { tall } when it takes a whole column
+ *   kind "frame":   another page, made for a wide screen; { whole } when it takes all the room there is
  *   kind "visual":  the meters of the sound; { wide } when they are many dials, { square } when they are a globe
  */
 function shapes(tile) {
@@ -66,6 +66,7 @@ function shapes(tile) {
     case "list":
         // One square: of a list too long for it, the songs nearest to the one played are shown. A column of
         // two squares is worth its room only for a very long list, and even then only when nothing else wants it.
+        if (tile.tall) return { "1x2": 1 };
         return tile.rows > VERY_LONG_LIST ? { "1x2": 7, "1x1": 6 } : { "1x1": 8 };
     case "visual":
         // Many dials need two squares in a row: they get them before the other tiles get more than one.
@@ -75,6 +76,7 @@ function shapes(tile) {
         // Meters are wide rather than tall.
         return { "2x1": 8, "1x1": 6, "3x1": 5, "4x1": 4 };
     case "frame":
+        if (tile.whole) return { "4x2": 1, "3x2": 1 };
         return { "2x1": 8, "2x2": 7, "1x1": 3 };
     default:
         throw new Error("Unknown kind of tile: " + tile.kind);

@@ -124,7 +124,8 @@ service, in [`display/`](display/), which is a Roon extension named *Roon Displa
   loudspeaker. The lamp of a dial lights when its needle goes past +2.
   Where five or eight dials leave an empty place, the name of the display is written.
   During a pause and between two tracks the meter stays in its tile, at rest.
-- **Roon's own display page** in a tile, when asked for.
+- **Roon's own display page**, when asked for: in a tile, in the place of all the tiles, or
+  with only the queue next to it.
 - **A bottom row**: the position in the track, where the music comes from (the library or
   Qobuz), the format of the file (codec, bits, sample
   rate, channels), the sound mode of the amplifier, the volume and mute.
@@ -166,7 +167,7 @@ on the same machine as Roon Server, and uses that:
 - **In Roon**, *Settings > Extensions > Roon Display*: the zone to show.
 - **On the settings page**, `http://<NUC>:9420/admin`, from any device of the local network:
   the sources and the keys of their accounts (with a link to the page where each key is
-  created), the sound meter, Roon's own page in a tile, the reading speed, the time a picture
+  created), the sound meter, Roon's own page (none, one tile, all tiles, or with the queue), the reading speed, the time a picture
   stays, the minimal delay between two changes of the screen, and the address of a Yamaha
   MusicCast amplifier. The page has no password. A phone can install it as an application;
   it does not work offline.
@@ -336,7 +337,7 @@ From a Roon remote (phone, tablet or computer):
 5. *Settings > Extensions*: enable *Roon Display*, open its settings and choose the zone to
    show (the amplifier zone). The other settings are on its own page,
    `http://<NUC>:9420/admin`: see [The display](#the-display).
-6. Only when Roon's own page is shown in a tile: choose the display for the amplifier zone.
+6. Only when Roon's own page is shown: choose the display for the amplifier zone.
    The kiosk browser appears in Roon as a display once it has loaded that page.
 7. *Settings > Extensions*: enable *Roon CEC Controller*, open its settings and choose the
    zone to control (the amplifier zone) and the seek amount (5 seconds here).

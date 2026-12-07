@@ -52,7 +52,9 @@ function describeZone(zone) {
 function describeDisplay(zone, settings) {
     const state = describeZone(zone);
     if (state) {
-        state.roon_display = settings.roon_display === "on";
+        state.roon_display = settings.roon_display !== "off";
+        state.roon_alone   = settings.roon_display === "all";
+        state.roon_queue   = settings.roon_display === "queue";
         state.calm_seconds = settings.calm_seconds;
     }
     return state;

@@ -79,3 +79,16 @@ test("Roon's own display is shown only when the settings ask for it", () => {
     assert.equal(describeDisplay(zone(), { roon_display: "off" }).roon_display, false);
     assert.equal(describeDisplay(undefined, { roon_display: "on" }), null);
 });
+
+test("Roon's own display is shown alone only when the settings ask for all the tiles", () => {
+    assert.equal(describeDisplay(zone(), { roon_display: "all" }).roon_display, true);
+    assert.equal(describeDisplay(zone(), { roon_display: "all" }).roon_alone, true);
+    assert.equal(describeDisplay(zone(), { roon_display: "on" }).roon_alone, false);
+});
+
+test("Roon's own display is shown with only the queue when the settings ask for it", () => {
+    assert.equal(describeDisplay(zone(), { roon_display: "queue" }).roon_display, true);
+    assert.equal(describeDisplay(zone(), { roon_display: "queue" }).roon_queue, true);
+    assert.equal(describeDisplay(zone(), { roon_display: "queue" }).roon_alone, false);
+    assert.equal(describeDisplay(zone(), { roon_display: "all" }).roon_queue, false);
+});

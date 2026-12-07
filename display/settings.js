@@ -9,7 +9,7 @@
 
 const DEFAULTS = {
     zone:             null,
-    // Roon's own display page in one of the tiles: "on" or "off".
+    // Roon's own display page: "off", "on" in one of the tiles, "all" in the place of all of them, or "queue" with only the queue next to it.
     roon_display:     "off",
     // The sources asked about each track. MusicBrainz is not listed: it identifies the track for all the others.
     sources:          { wikidata: true, wikipedia: true, commons: true },
@@ -27,6 +27,7 @@ const DEFAULTS = {
     accounts:         { discogs: "", genius: "", setlistfm: "", acoustid: "" },
 };
 
+const ROON_DISPLAYS = ["off", "on", "all", "queue"];
 const VISUALISATIONS = ["off", "spectrum", "sphere", "vu", "needles"];
 
 // No key of these sources is longer; anything longer is a mistake.
@@ -60,7 +61,7 @@ function change(settings, changes) {
     const changed = complete(settings);
     for (const [name, value] of Object.entries(changes)) {
         if (name === "roon_display") {
-            if (value !== "on" && value !== "off") throw new Error("roon_display must be \"on\" or \"off\"");
+            if (!ROON_DISPLAYS.includes(value)) throw new Error("roon_display must be one of " + ROON_DISPLAYS.join(", "));
             changed.roon_display = value;
         } else if (name === "visualisation") {
             if (!VISUALISATIONS.includes(value)) throw new Error("visualisation must be one of " + VISUALISATIONS.join(", "));

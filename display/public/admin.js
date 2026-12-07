@@ -56,7 +56,7 @@ function show(state) {
 
     showAccounts(state);
 
-    element("roon_display").checked = state.settings.roon_display === "on";
+    element("roon_display").value = state.settings.roon_display;
     if (document.activeElement !== element("visualisation")) element("visualisation").value = state.settings.visualisation;
     if (document.activeElement !== element("amplifier")) element("amplifier").value = state.settings.amplifier;
     for (const name of NUMBERS) {
@@ -191,7 +191,7 @@ async function save(changes) {
     }
 }
 
-element("roon_display").addEventListener("change", (event) => save({ roon_display: event.target.checked ? "on" : "off" }));
+element("roon_display").addEventListener("change", (event) => save({ roon_display: event.target.value }));
 element("visualisation").addEventListener("change", (event) => save({ visualisation: event.target.value }));
 element("amplifier").addEventListener("change", (event) => save({ amplifier: event.target.value }));
 for (const name of NUMBERS) {

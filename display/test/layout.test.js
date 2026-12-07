@@ -171,3 +171,14 @@ test("the meters of the sound get a place of whole squares like any tile, wide w
         assert.equal(squares, COLUMNS * ROWS);
     }
 });
+
+test("Roon's page alone takes the whole grid", () => {
+    assert.deepEqual(place([{ id: "roon", kind: "frame", whole: true }]), { roon: { column: 0, row: 0, columns: COLUMNS, rows: ROWS } });
+});
+
+test("Roon's page with only the queue leaves it the last column", () => {
+    assert.deepEqual(place([{ id: "roon", kind: "frame", whole: true }, { id: "queue", kind: "list", tall: true }]), {
+        roon:  { column: 0, row: 0, columns: COLUMNS - 1, rows: ROWS },
+        queue: { column: COLUMNS - 1, row: 0, columns: 1, rows: ROWS },
+    });
+});
