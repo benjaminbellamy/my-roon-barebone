@@ -360,12 +360,11 @@ The second command lists the CEC devices seen through the Pulse-Eight adapter. S
 - **Kiosk start.** `roonkiosk.sh` starts the browser as soon as the display's page answers.
 - **Fullscreen.** It is forced by openbox (`rc.xml`), not asked from qutebrowser: the
   qutebrowser command `:fullscreen` is a toggle, not a state.
-- **Black screen when idle.** A still picture left for hours marks some screens. While
-  nothing is played, the page only shows the name of the display, which fades in and out and
-  leaves the screen black for half of the time. After
-  10 minutes without sound, `roonkiosk.sh` shows a black page; the display page comes back
-  as soon as sound plays. The screen is not switched off, because HDMI audio needs the video
-  signal. The delay is `IDLE_MINUTES` in the script.
+- **Screen saver.** A still picture left for hours marks some screens. While
+  nothing is played, the page only shows the name of the display, which stays about 30 seconds
+  at one place, fades out and comes back at another. A pause that lasts 30 minutes leaves the
+  screen to that name too; that delay is on the settings page. The screen is never black and
+  never switched off: HDMI audio needs the video signal.
 - **Roon restarts.** `roonkiosk.service` only *wants* `roonserver.service`, so the browser
   keeps running when Roon Server restarts.
 - **No error window.** qutebrowser is started with `--no-err-windows`, so that nothing can

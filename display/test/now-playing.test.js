@@ -92,3 +92,7 @@ test("Roon's own display is shown with only the queue when the settings ask for 
     assert.equal(describeDisplay(zone(), { roon_display: "queue" }).roon_alone, false);
     assert.equal(describeDisplay(zone(), { roon_display: "all" }).roon_queue, false);
 });
+
+test("the page is told after how long a pause leaves the screen to the screen saver", () => {
+    assert.equal(describeDisplay(zone(), { roon_display: "off", saver_minutes: 30 }).saver_minutes, 30);
+});

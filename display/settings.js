@@ -18,6 +18,8 @@ const DEFAULTS = {
     picture_seconds:  20,
     // The least time between two changes of the screen, tiles that move included.
     calm_seconds:     30,
+    // A pause that lasts this long leaves the screen to the name of the display, which changes place.
+    saver_minutes:    30,
     // The address of a MusicCast amplifier whose sound mode is shown; "" without one.
     amplifier:        "",
     // The meter drawn from the sound of the file being played: one of VISUALISATIONS.
@@ -40,6 +42,7 @@ const LIMITS = {
     chars_per_second: [5, 40],
     picture_seconds:  [5, 120],
     calm_seconds:     [10, 600],
+    saver_minutes:    [1, 600],
 };
 
 // The saved settings, completed with the default of each setting they lack.

@@ -307,16 +307,60 @@ function showFormat(format) {
         badge(part.icon === "speakers" ? Icons.speakers(part.channels) : Icons.icon(part.icon), part.label)));
 }
 
+// With nothing playing the name of the display is always on screen, and changes place: a picture that stays marks a screen.
+const IDLE_STAY_MS = 30000;
+const IDLE_FADE_MS = 2000;
+document.documentElement.style.setProperty("--idle-fade", IDLE_FADE_MS + "ms");
+let idleTimer = null;
+
+function idle(on) {
+    if (on === (idleTimer !== null)) return;
+    const name = element("idle");
+    clearTimeout(idleTimer);
+    idleTimer = null;
+    name.classList.remove("shown");
+    if (!on) return;
+    const appear = () => {
+        name.style.left = Math.random() * (innerWidth - name.offsetWidth) + "px";
+        name.style.top  = Math.random() * (innerHeight - name.offsetHeight) + "px";
+        name.classList.add("shown");
+        idleTimer = setTimeout(() => {
+            name.classList.remove("shown");
+            idleTimer = setTimeout(appear, IDLE_FADE_MS);
+        }, IDLE_FADE_MS + IDLE_STAY_MS);
+    };
+    appear();
+}
+
 // What was written to the page last, for what changes less often than once a second.
 let shownNames  = "";
 let shownImage  = null;
 let shownVolume = "";
 let shownMode   = "";
 
+// A pause that lasts leaves the screen to the name of the display, as when nothing plays.
+let resting   = false;
+let restTimer = null;
+let lastState = null;
+
 // Called once a second while a track plays: only the position is written each time.
 function show(state) {
-    const track = state && state.track;
+    lastState = state;
+    const paused = Boolean(state && state.track && state.state === "paused");
+    const wakes  = resting && !paused;
+    if (!paused) {
+        clearTimeout(restTimer);
+        restTimer = null;
+        resting = false;
+    } else if (restTimer === null) {
+        restTimer = setTimeout(() => {
+            resting = true;
+            show(lastState);
+        }, state.saver_minutes * 60000);
+    }
+    const track = state && !resting && state.track;
     document.body.classList.toggle("hidden", !track);
+    idle(!track);
     const roon   = Boolean(track && state.roon_display);
     const alone  = Boolean(track && state.roon_alone);
     const queued = Boolean(track && state.roon_queue);
@@ -333,9 +377,10 @@ function show(state) {
     wanted.visual = meter !== "off";
     wanted.visualWide = meter === "needles" && meterNames.length > 2;
     wanted.visualSquare = meter === "sphere";
-    // The screen that appears waits for what is known of the track, as at each new track.
-    if (appears)  settle();
-    else if (now) requestIn(0);
+    // The screen that appears waits for what is known of the track, as at each new track;
+    // after a long pause all of it is known already.
+    if (appears && !wakes)  settle();
+    else if (now || wakes)  requestIn(0);
     else          request();
     if (!track) return;
 

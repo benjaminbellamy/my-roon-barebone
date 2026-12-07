@@ -74,3 +74,10 @@ test("the meter is one of those that exist", () => {
 test("Roon's own display can be asked for in the place of all the tiles", () => {
     assert.equal(change(complete(null), { roon_display: "all" }).roon_display, "all");
 });
+
+test("the delay of the screen saver is a setting, with limits", () => {
+    const settings = complete(null);
+    assert.equal(settings.saver_minutes, 30);
+    assert.equal(change(settings, { saver_minutes: 5 }).saver_minutes, 5);
+    assert.throws(() => change(settings, { saver_minutes: 0 }), /between 1 and 600/);
+});
