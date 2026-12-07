@@ -55,7 +55,6 @@ const KEY_HEADERS = {
 // The sources that ask for an account: what each would bring, and the page where its key is created.
 const ACCOUNTS = [
     { id: "discogs",         name: "Discogs",         brings: "Who plays on the track, studios and sleeve notes", create: "https://www.discogs.com/settings/developers" },
-    { id: "secondhandsongs", name: "SecondHandSongs", brings: "Covers and originals of the song",        create: "https://secondhandsongs.com/page/API" },
     { id: "genius",          name: "Genius",          brings: "Explanations of the lyrics, samples",             create: "https://genius.com/api-clients" },
     { id: "setlistfm",       name: "Setlist.fm",      brings: "Latest concerts with the song",      create: "https://www.setlist.fm/settings/apps" },
     { id: "acoustid",        name: "AcoustID",        brings: "Identifies a file by its sound",          create: "https://acoustid.org/new-application" },

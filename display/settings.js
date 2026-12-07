@@ -24,7 +24,7 @@ const DEFAULTS = {
     visualisation:    "spectrum",
     // The key of each source that asks for an account; "" without one. They
     // are kept with the settings, on the machine, never in the repository.
-    accounts:         { discogs: "", secondhandsongs: "", genius: "", setlistfm: "", acoustid: "" },
+    accounts:         { discogs: "", genius: "", setlistfm: "", acoustid: "" },
 };
 
 const VISUALISATIONS = ["off", "spectrum", "sphere", "vu", "needles"];
