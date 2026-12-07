@@ -101,7 +101,7 @@ body {
 }
 
 #title {
-    font-size: calc(var(--cell) * 0.62);
+    font-size: calc(var(--cell) * 0.62 * var(--fit, 1));
     font-weight: 700;
     line-height: 1.1;
     overflow-wrap: anywhere;
@@ -120,8 +120,8 @@ body {
     color: var(--text-dim);
 }
 
-/* In a single square the names are smaller, and cut rather than spilled. */
-.narrow #title   { font-size: calc(var(--cell) * 0.42); }
+/* In a single square the names are smaller. */
+.narrow #title   { font-size: calc(var(--cell) * 0.42 * var(--fit, 1)); }
 .narrow #artists { font-size: calc(var(--cell) * 0.27); margin-top: calc(var(--cell) * 0.15); }
 .narrow #album   { font-size: calc(var(--cell) * 0.23); margin-top: calc(var(--cell) * 0.15); }
 
@@ -137,12 +137,10 @@ body {
 }
 
 /* What a tile one square high holds; a tile two squares high holds more. */
-#title   { -webkit-line-clamp: 2; }
 #artists { -webkit-line-clamp: 2; }
-/* The name of the album is never cut. */
-#album   { -webkit-line-clamp: none; }
+/* The title and the name of the album are never cut: display.js writes a long title smaller. */
+#title, #album { -webkit-line-clamp: none; }
 
-.tall #title   { -webkit-line-clamp: 4; }
 .tall #artists { -webkit-line-clamp: 3; }
 
 .panel {

@@ -131,6 +131,26 @@ let filled = {};
 
 const sameSize = (a, b) => a.columns === b.columns && a.rows === b.rows;
 
+// The title is written whole: smaller, down to half its size, as long as the names are higher than their tile.
+const SMALLEST_TITLE = 0.5;
+const TITLE_STEP     = 0.05;
+function fitTitle() {
+    const tile  = element("tile-title");
+    const names = tile.querySelector(".names");
+    // Measured from the top: what spills above a box is not counted in its height.
+    names.style.justifyContent = "flex-start";
+    let fit = 1;
+    tile.style.setProperty("--fit", fit);
+    while (names.scrollHeight > names.clientHeight && fit > SMALLEST_TITLE) {
+        fit -= TITLE_STEP;
+        tile.style.setProperty("--fit", fit);
+    }
+    names.style.justifyContent = "";
+}
+
+// The font of the page comes after its first text, and is wider than the one it replaces.
+document.fonts.addEventListener("loadingdone", fitTitle);
+
 function put(tile, place) {
     const cells = (count) => "calc(var(--cell) * " + count * CELLS_PER_SQUARE + ")";
     Object.assign(tile.style, { left: cells(place.column), top: cells(place.row), width: cells(place.columns), height: cells(place.rows) });
@@ -183,6 +203,8 @@ async function transition(content) {
             moving = true;
         }
         tile.classList.remove("absent");
+        // Measured once the tile is laid out: an absent one has no height.
+        if (id === "title") fitTitle();
     }
     for (const id of TILES) element("tile-" + id).classList.remove("fading");
     places = next;
@@ -315,6 +337,7 @@ function show(state) {
         element("title").textContent   = track.title;
         element("artists").textContent = track.artists;
         element("album").textContent   = track.album;
+        fitTitle();
         element("length").textContent  = track.length ? clock(track.length) : "";
     }
 

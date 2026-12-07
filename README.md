@@ -112,7 +112,8 @@ service, in [`display/`](display/), which is a Roon extension named *Roon Displa
 
 **What is on the screen**
 
-- **The cover, the title, the artists and the album**, as Roon gives them.
+- **The cover, the title, the artists and the album**, as Roon gives them. A long title is
+  written smaller rather than cut.
 - **Stories and pictures about the music**, looked up when a track starts. The unexpected is
   preferred to the data sheet: how a song was recorded rather than its release date. Each
   text and picture is shown with its source, and pictures with their author and licence.
