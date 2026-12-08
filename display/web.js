@@ -1,6 +1,6 @@
 /*
  * The web server of the display: the page, its files, the covers, a stream of
- * events that tells the page what is playing, and the admin page.
+ * events that tells the page what is playing, and the settings page.
  */
 
 "use strict";
@@ -22,8 +22,8 @@ const FILES = {
     "/sphere.js":   { file: "sphere.js",   type: "text/javascript; charset=utf-8" },
     "/icon.svg":    { file: "icon.svg",    type: "image/svg+xml" },
     "/roon-display.svg": { file: "roon-display.svg", type: "image/svg+xml" },
-    "/admin":       { file: "admin.html",  type: "text/html; charset=utf-8" },
-    "/admin.js":    { file: "admin.js",    type: "text/javascript; charset=utf-8" },
+    "/settings":    { file: "settings.html", type: "text/html; charset=utf-8" },
+    "/settings.js": { file: "settings.js",   type: "text/javascript; charset=utf-8" },
     // What a phone needs to install the settings page as an application.
     "/manifest.webmanifest": { file: "manifest.webmanifest", type: "application/manifest+json" },
     "/icon-192.png": { file: "icon-192.png", type: "image/png" },
@@ -39,7 +39,7 @@ function sendJson(response, status, data) {
 }
 
 /*
- * Reads the changes sent by the admin page and applies them.
+ * Reads the changes sent by the settings page and applies them.
  *
  * Only JSON is accepted: a page of another website cannot make a browser send
  * JSON here without this server allowing it, which it never does.
@@ -76,7 +76,7 @@ function changeSettings(request, response, admin) {
 
 /*
  * getImage(image_key, callback(error, content_type, body)) fetches a picture from Roon.
- * admin: { state() gives what the admin page shows, change(changes) applies
+ * admin: { state() gives what the settings page shows, change(changes) applies
  *          new settings or throws an Error that says what is refused }
  *
  * Returns { server, publish }: publish(state) sends the state to every open
@@ -95,11 +95,14 @@ function createDisplayServer(getImage, admin) {
     const server = http.createServer((request, response) => {
         const url = new URL(request.url, "http://localhost").pathname;
 
-        if (request.method === "POST" && url === "/admin/settings") {
+        if (request.method === "POST" && url === "/settings/change") {
             changeSettings(request, response, admin);
         } else if (request.method !== "GET") {
             response.writeHead(405).end();
-        } else if (url === "/admin/state") {
+        } else if (url === "/admin") {
+            // The address the settings page had first: bookmarks and installed shortcuts still name it.
+            response.writeHead(301, { Location: "/settings" }).end();
+        } else if (url === "/settings/state") {
             sendJson(response, 200, admin.state());
         } else if (url === "/events") {
             response.writeHead(200, {

@@ -2,7 +2,7 @@
  * The settings of the display, their default values and their limits.
  *
  * The zone is chosen in Roon, in the settings of the extension; everything
- * else can also be changed on the admin page.
+ * else can also be changed on the settings page.
  */
 
 "use strict";
@@ -56,7 +56,7 @@ function complete(saved) {
 }
 
 /*
- * Applies changes asked on the admin page to the settings. Returns the new
+ * Applies changes asked on the settings page to the settings. Returns the new
  * settings, or throws an Error that says which value is refused. A setting
  * that does not exist is refused too: nothing is stored that nothing reads.
  */

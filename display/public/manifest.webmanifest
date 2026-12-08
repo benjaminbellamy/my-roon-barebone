@@ -2,7 +2,7 @@
     "name": "Roon Display",
     "short_name": "Roon Display",
     "description": "Settings of the display shown on the TV of the Roon barebone",
-    "start_url": "/admin",
+    "start_url": "/settings",
     "scope": "/",
     "display": "standalone",
     "background_color": "#fafafb",

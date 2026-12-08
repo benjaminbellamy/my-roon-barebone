@@ -32,7 +32,7 @@ const LOOKUP_DELAY_MS = 1500;
 // How many tracks to come are asked from Roon: more than a tile can list.
 const QUEUE_ITEMS = 30;
 
-// The sources, as the admin page lists them, and the least time between two requests to each.
+// The sources, as the settings page lists them, and the least time between two requests to each.
 const SOURCES = [
     // MusicBrainz refuses more than one request per second.
     { id: "musicbrainz", name: "MusicBrainz",       host: "musicbrainz.org",       interval: 1100 },
@@ -153,7 +153,7 @@ function report_status() {
 const admin = {
     state: function() {
         return {
-            // With the keys of the accounts: the admin page shows them on request.
+            // With the keys of the accounts: the settings page shows them on request.
             settings: settings,
             accounts: ACCOUNTS,
             limits:   display_settings.LIMITS,

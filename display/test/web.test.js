@@ -55,7 +55,7 @@ test("the page and its files are served", async () => {
         const manifest = await fetch(base + "/manifest.webmanifest");
         assert.equal(manifest.headers.get("content-type"), "application/manifest+json");
         const described = await manifest.json();
-        assert.equal(described.start_url, "/admin");
+        assert.equal(described.start_url, "/settings");
         assert.equal(described.display, "standalone");
         for (const icon of described.icons) {
             const served = await fetch(base + icon.src);
@@ -152,14 +152,14 @@ async function withAdmin(run) {
     }
 }
 
-const post = (base, body, type) => fetch(base + "/admin/settings", { method: "POST", headers: { "Content-Type": type || "application/json" }, body: body });
+const post = (base, body, type) => fetch(base + "/settings/change", { method: "POST", headers: { "Content-Type": type || "application/json" }, body: body });
 
-test("the admin page is served, with the state it shows", async () => {
+test("the settings page is served, with the state it shows", async () => {
     await withAdmin(async (base) => {
-        assert.match(await (await fetch(base + "/admin")).text(), /<script src="\/admin\.js">/);
-        assert.equal((await fetch(base + "/admin.js")).status, 200);
+        assert.match(await (await fetch(base + "/settings")).text(), /<script src="\/settings\.js">/);
+        assert.equal((await fetch(base + "/settings.js")).status, 200);
         assert.equal((await fetch(base + "/icon.svg")).headers.get("content-type"), "image/svg+xml");
-        assert.deepEqual(await (await fetch(base + "/admin/state")).json(), { settings: { value: 1 } });
+        assert.deepEqual(await (await fetch(base + "/settings/state")).json(), { settings: { value: 1 } });
     });
 });
 
@@ -191,5 +191,13 @@ test("settings are only accepted as JSON, and in a small amount", async () => {
         assert.equal((await post(base, "value=7", "application/x-www-form-urlencoded")).status, 415);
         assert.equal((await post(base, JSON.stringify({ value: 7, padding: "x".repeat(20000) }))).status, 413);
         assert.equal(admin.value, 1);
+    });
+});
+
+test("the first address of the settings page leads to the new one", async () => {
+    await withAdmin(async (base) => {
+        const response = await fetch(base + "/admin", { redirect: "manual" });
+        assert.equal(response.status, 301);
+        assert.equal(response.headers.get("location"), "/settings");
     });
 });

@@ -172,13 +172,13 @@ function showAccounts(state) {
 }
 
 async function load() {
-    const response = await fetch("/admin/state");
+    const response = await fetch("/settings/state");
     show(await response.json());
 }
 
 // A change is applied at once; a refused one is explained and the real values are shown again.
 async function save(changes) {
-    const response = await fetch("/admin/settings", {
+    const response = await fetch("/settings/change", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(changes),

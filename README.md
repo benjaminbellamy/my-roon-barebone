@@ -165,7 +165,7 @@ on the same machine as Roon Server, and uses that:
 **Settings**
 
 - **In Roon**, *Settings > Extensions > Roon Display*: the zone to show.
-- **On the settings page**, `http://<NUC>:9420/admin`, from any device of the local network:
+- **On the settings page**, `http://<NUC>:9420/settings`, from any device of the local network:
   the sources and the keys of their accounts (with a link to the page where each key is
   created), the sound meter, Roon's own page (none, one tile, all tiles, or with the queue), the reading speed, the time a picture
   stays, the minimal delay between two changes of the screen, and the address of a Yamaha
@@ -336,7 +336,7 @@ From a Roon remote (phone, tablet or computer):
 4. *Settings > Audio*: enable the HDMI output of the NUC and set it up as a 5.1 device.
 5. *Settings > Extensions*: enable *Roon Display*, open its settings and choose the zone to
    show (the amplifier zone). The other settings are on its own page,
-   `http://<NUC>:9420/admin`: see [The display](#the-display).
+   `http://<NUC>:9420/settings`: see [The display](#the-display).
 6. Only when Roon's own page is shown: choose the display for the amplifier zone.
    The kiosk browser appears in Roon as a display once it has loaded that page.
 7. *Settings > Extensions*: enable *Roon CEC Controller*, open its settings and choose the
