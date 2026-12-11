@@ -213,6 +213,27 @@ function follow_track(track) {
     followed.timer = setTimeout(() => look_up(track, signal, followed), LOOKUP_DELAY_MS);
 }
 
+/*
+ * Asks again for the file of the track being followed, when the first search
+ * found none. Roon names a file in its log when it starts to play it: a track
+ * that was paused when this service started is not named there until then.
+ */
+function locate_again(outcome) {
+    setTimeout(async () => {
+        if (followed !== outcome || outcome.file) return;
+        try {
+            const file = await findFile(outcome.track, roon_log.refresh(), probe);
+            if (!file || followed !== outcome) return;
+            outcome.origin = originOf(file, roon_log.started);
+            outcome.file   = file.path;
+            outcome.format = file.sound;
+            publish_zone();
+        } catch (error) {
+            console.error("No file found for \"" + outcome.track.title + "\": " + error.message);
+        }
+    }, LOOKUP_DELAY_MS);
+}
+
 async function look_up(track, signal, outcome) {
     // Without the file the track is still looked up, by its names.
     let tags = {};
@@ -374,6 +395,8 @@ function publish_zone() {
         }
         state.sound_mode = amplifier_mode;
     }
+    const starts = state && state.state === "playing" && !(playing && playing.state === "playing");
+    if (starts && followed.located && !followed.file) locate_again(followed);
     playing = state;
     display.publish(state);
     if (queue.play(state ? state.track : null)) publish_queue();
