@@ -170,7 +170,8 @@ on the same machine as Roon Server, and uses that:
 - **On the settings page**, `http://<NUC>:9420/settings`, from any device of the local network:
   the sources and the keys of their accounts (with a link to the page where each key is
   created), the sound meter, Roon's own page (none, one tile, all tiles, or with the queue), the reading speed, the time a picture
-  stays, the minimal delay between two changes of the screen, and the address of a Yamaha
+  stays, the minimal delay between two changes of the screen, the delays of the screen saver,
+  and the address of a Yamaha
   MusicCast amplifier. The page has no password. A phone can install it as an application;
   it does not work offline.
 - **With a MusicCast amplifier**, its sound mode is shown in the bottom row, and it is set to
@@ -362,10 +363,10 @@ The second command lists the CEC devices seen through the Pulse-Eight adapter. S
 - **Kiosk start.** `roonkiosk.sh` starts the browser as soon as the display's page answers.
 - **Fullscreen.** It is forced by openbox (`rc.xml`), not asked from qutebrowser: the
   qutebrowser command `:fullscreen` is a toggle, not a state.
-- **Screen saver.** A still picture left for hours marks some screens. While
-  nothing is played, the page only shows the name of the display, which stays about 30 seconds
-  at one place, fades out and comes back at another. A pause that lasts 30 minutes leaves the
-  screen to that name too; that delay is on the settings page. The screen is never black and
+- **Screen saver.** A still picture left for hours marks some screens. What was
+  played stays on screen 10 minutes after the music stops, and 30 minutes during a pause; then
+  the page only shows the name of the display, which stays about 30 seconds at one place,
+  fades out and comes back at another. Both delays are on the settings page. The screen is never black and
   never switched off: HDMI audio needs the video signal.
 - **Roon restarts.** `roonkiosk.service` only *wants* `roonserver.service`, so the browser
   keeps running when Roon Server restarts.

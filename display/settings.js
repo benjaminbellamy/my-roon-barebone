@@ -20,6 +20,8 @@ const DEFAULTS = {
     calm_seconds:     30,
     // A pause that lasts this long leaves the screen to the name of the display, which changes place.
     saver_minutes:    30,
+    // And what was played stays this long on screen after the music stops, before that name.
+    stop_minutes:     10,
     // The address of a MusicCast amplifier whose sound mode is shown; "" without one.
     amplifier:        "",
     // The meter drawn from the sound of the file being played: one of VISUALISATIONS.
@@ -43,6 +45,7 @@ const LIMITS = {
     picture_seconds:  [5, 120],
     calm_seconds:     [10, 600],
     saver_minutes:    [1, 600],
+    stop_minutes:     [1, 600],
 };
 
 // The saved settings, completed with the default of each setting they lack.

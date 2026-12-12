@@ -81,3 +81,10 @@ test("the delay of the screen saver is a setting, with limits", () => {
     assert.equal(change(settings, { saver_minutes: 5 }).saver_minutes, 5);
     assert.throws(() => change(settings, { saver_minutes: 0 }), /between 1 and 600/);
 });
+
+test("how long what was played stays after the music stops is a setting, with limits", () => {
+    const settings = complete(null);
+    assert.equal(settings.stop_minutes, 10);
+    assert.equal(change(settings, { stop_minutes: 3 }).stop_minutes, 3);
+    assert.throws(() => change(settings, { stop_minutes: 0 }), /between 1 and 600/);
+});

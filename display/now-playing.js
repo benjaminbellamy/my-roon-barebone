@@ -57,6 +57,7 @@ function describeDisplay(zone, settings) {
         state.roon_queue   = settings.roon_display === "queue";
         state.calm_seconds = settings.calm_seconds;
         state.saver_minutes = settings.saver_minutes;
+        state.stop_minutes  = settings.stop_minutes;
     }
     return state;
 }

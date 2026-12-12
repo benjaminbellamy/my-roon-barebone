@@ -340,25 +340,35 @@ let shownState  = "";
 let shownMode   = "";
 let shownRear   = "";
 
-// A pause that lasts leaves the screen to the name of the display, as when nothing plays.
-let resting   = false;
-let restTimer = null;
-let lastState = null;
+// Music that stays paused or stopped leaves the screen to the name of the display, after a while.
+let resting    = false;
+let restTimer  = null;
+// What the timer counts: "paused" or "stopped".
+let restFor    = null;
+let lastGiven  = null;
+// The last state with a track: it stays on screen for a while after the music stops.
+let lastPlayed = null;
 
 // Called once a second while a track plays: only the position is written each time.
-function show(state) {
-    lastState = state;
-    const paused = Boolean(state && state.track && state.state === "paused");
-    const wakes  = resting && !paused;
-    if (!paused) {
+function show(given) {
+    lastGiven = given;
+    const stopped = !(given && given.track);
+    if (!stopped) lastPlayed = given;
+    const state = stopped && lastPlayed ? Object.assign({}, lastPlayed, { state: "stopped" }) : given;
+    const still = state && state.track && (state.state === "paused" || state.state === "stopped") ? state.state : null;
+    const wakes = resting && !still;
+    if (still !== restFor) {
         clearTimeout(restTimer);
         restTimer = null;
-        resting = false;
-    } else if (restTimer === null) {
-        restTimer = setTimeout(() => {
-            resting = true;
-            show(lastState);
-        }, state.saver_minutes * 60000);
+        restFor   = still;
+        // A pause that ends in a stop stays at rest.
+        if (!still) resting = false;
+        else if (!resting) {
+            restTimer = setTimeout(() => {
+                resting = true;
+                show(lastGiven);
+            }, (still === "paused" ? state.saver_minutes : state.stop_minutes) * 60000);
+        }
     }
     const track = state && !resting && state.track;
     document.body.classList.toggle("hidden", !track);
