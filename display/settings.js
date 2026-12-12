@@ -18,6 +18,8 @@ const DEFAULTS = {
     picture_seconds:  20,
     // The least time between two changes of the screen, tiles that move included.
     calm_seconds:     30,
+    // How much the screen is dimmed, in percent: 0 is not at all, 100 is black. The bottom row is never dimmed.
+    dim:              0,
     // A pause that lasts this long leaves the screen to the name of the display, which changes place.
     saver_minutes:    30,
     // And what was played stays this long on screen after the music stops, before that name.
@@ -44,6 +46,7 @@ const LIMITS = {
     chars_per_second: [5, 40],
     picture_seconds:  [5, 120],
     calm_seconds:     [10, 600],
+    dim:              [0, 100],
     saver_minutes:    [1, 600],
     stop_minutes:     [1, 600],
 };

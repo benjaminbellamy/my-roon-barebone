@@ -379,6 +379,7 @@ function show(given) {
     meter = (track && state.visual) || "off";
     meterNames = (state && state.meter_channels) || [];
     if (state) calmMs = state.calm_seconds * 1000;
+    if (given) document.documentElement.style.setProperty("--lit", 1 - given.dim / 100);
     // The screen that leaves, and what was just asked on the settings page, do not wait.
     const appears = !wanted.track && Boolean(track);
     const now     = !appears && (wanted.track !== Boolean(track) || wanted.roon !== roon || wanted.roonAlone !== alone || wanted.roonQueue !== queued);

@@ -169,7 +169,7 @@ on the same machine as Roon Server, and uses that:
 - **In Roon**, *Settings > Extensions > Roon Display*: the zone to show.
 - **On the settings page**, `http://<NUC>:9420/settings`, from any device of the local network:
   the sources and the keys of their accounts (with a link to the page where each key is
-  created), the sound meter, Roon's own page (none, one tile, all tiles, or with the queue), the reading speed, the time a picture
+  created), how much the screen is dimmed (all of it but the bottom row), the sound meter, Roon's own page (none, one tile, all tiles, or with the queue), the reading speed, the time a picture
   stays, the minimal delay between two changes of the screen, the delays of the screen saver,
   and the address of a Yamaha
   MusicCast amplifier. The page has no password. A phone can install it as an application;

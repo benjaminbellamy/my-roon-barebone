@@ -42,7 +42,10 @@ body {
     align-items: center;
 }
 
+/* --lit: how much light the settings leave to all but the bottom row, from 0 to 1. */
 #tiles {
+    opacity: var(--lit, 1);
+    transition: opacity var(--fade) ease-in-out;
     position: relative;
     flex: none;
     width: calc(var(--cell) * 16);
@@ -374,7 +377,7 @@ body.hidden #idle {
 
 /* display.js shows it at one place, then at another: a picture that stays marks a screen. */
 body.hidden #idle.shown {
-    opacity: 0.7;
+    opacity: calc(0.7 * var(--lit, 1));
 }
 
 .hidden {

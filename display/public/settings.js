@@ -3,7 +3,7 @@
 const element = (id) => document.getElementById(id);
 
 // The settings that are numbers, each with limits.
-const NUMBERS = ["calm_seconds", "chars_per_second", "picture_seconds", "saver_minutes", "stop_minutes"];
+const NUMBERS = ["calm_seconds", "chars_per_second", "picture_seconds", "saver_minutes", "stop_minutes", "dim"];
 
 // A line of text in an element of its own.
 function span(text, className) {
@@ -70,6 +70,7 @@ function show(state) {
     element("picture_limits").textContent = state.limits.picture_seconds.join(" to ");
     element("saver_limits").textContent   = state.limits.saver_minutes.join(" to ");
     element("stop_limits").textContent    = state.limits.stop_minutes.join(" to ");
+    element("dim_limits").textContent     = state.limits.dim.join(" to ");
     element("zone").textContent = state.settings.zone ? "Now: " + state.settings.zone.name + "." : "None is chosen yet.";
 }
 

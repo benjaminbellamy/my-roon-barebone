@@ -100,3 +100,7 @@ test("the page is told after how long a pause leaves the screen to the screen sa
 test("the page is told how long what was played stays after the music stops", () => {
     assert.equal(describeDisplay(zone(), { roon_display: "off", stop_minutes: 10 }).stop_minutes, 10);
 });
+
+test("the page is told how much the screen is dimmed", () => {
+    assert.equal(describeDisplay(zone(), { roon_display: "off", dim: 40 }).dim, 40);
+});

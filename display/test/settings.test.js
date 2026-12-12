@@ -88,3 +88,10 @@ test("how long what was played stays after the music stops is a setting, with li
     assert.equal(change(settings, { stop_minutes: 3 }).stop_minutes, 3);
     assert.throws(() => change(settings, { stop_minutes: 0 }), /between 1 and 600/);
 });
+
+test("the screen is not dimmed unless asked, from nothing to black", () => {
+    const settings = complete(null);
+    assert.equal(settings.dim, 0);
+    assert.equal(change(settings, { dim: 100 }).dim, 100);
+    assert.throws(() => change(settings, { dim: 101 }), /between 0 and 100/);
+});
