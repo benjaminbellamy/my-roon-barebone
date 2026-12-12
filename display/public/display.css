@@ -274,7 +274,16 @@ body {
 #format, #sound-mode, #rear, #volume {
     display: flex;
     align-items: center;
-    margin-left: calc(var(--cell) * 0.3);
+}
+
+/* Two groups, each apart from what is before it: what the music is, then what the amplifier does with it. */
+#format, #sound-mode {
+    margin-left: calc(var(--cell) * 0.6);
+}
+
+/* What is not known takes no room, and no gap. */
+#format:empty, #sound-mode:empty, #rear:empty {
+    display: none;
 }
 
 #format {
