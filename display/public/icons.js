@@ -44,6 +44,8 @@ const SPEAKERS = {
     8: [ [5, 6], [19, 6], [12, 4], [3, 13], [21, 13], [6, 20], [18, 20], [7, 9] ],
 };
 const SUBWOOFER_FROM = 6;
+// The listener is a head and shoulders in a thin outline, so that it is not taken for one more loudspeaker.
+const LISTENER = '<g stroke-width="1"><circle cx="12" cy="12.500" r="1.200"/><path d="M9.200 16.500a2.800 2.800 0 0 1 5.600 0"/></g>';
 
 function svg(content) {
     const icon = document.createElementNS(SVG, "svg");
@@ -62,7 +64,7 @@ function icon(name) {
 function speakers(channels) {
     const places = SPEAKERS[channels];
     if (!places) return null;
-    let content = '<circle cx="12" cy="13" r="1.200"/>';
+    let content = LISTENER;
     places.forEach(([x, y], index) => {
         const subwoofer = channels >= SUBWOOFER_FROM && index === places.length - 1;
         content += subwoofer
@@ -83,7 +85,7 @@ function rear(left, right, silent) {
         : '<path class="lost" d="M' + (x - 2) + ' 17l4 4"/><path class="lost" d="M' + (x + 2) + ' 17l-4 4"/>';
     const [x, y] = SPEAKERS[6][5];
     const subwoofer = '<rect class="solid" x="' + (x - 1.5) + '" y="' + (y - 1.5) + '" width="3" height="3"/>';
-    return svg('<circle cx="12" cy="13" r="1.200"/>' + front + subwoofer + one(4, left) + one(20, right));
+    return svg(LISTENER + front + subwoofer + one(4, left) + one(20, right));
 }
 
 window.Icons = { icon, speakers, rear };
