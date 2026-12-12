@@ -271,7 +271,7 @@ body {
     background: #e6e6e6;
 }
 
-#format, #sound-mode, #volume {
+#format, #sound-mode, #rear, #volume {
     display: flex;
     align-items: center;
     margin-left: calc(var(--cell) * 0.3);
@@ -301,6 +301,16 @@ svg.icon {
 svg.icon .solid {
     fill: currentColor;
     stroke: none;
+}
+
+/* A rear loudspeaker that is not linked plays nothing: it is told in the colour of a warning. */
+svg.icon .lost {
+    stroke: #e5534b;
+}
+
+/* A loudspeaker that the music leaves silent. */
+svg.icon .idle {
+    opacity: 0.3;
 }
 
 #volume {

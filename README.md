@@ -128,7 +128,9 @@ service, in [`display/`](display/), which is a Roon extension named *Roon Displa
   with only the queue next to it.
 - **A bottom row**: what the zone does (playing, paused, loading), the position in the track, where the music comes from (the library or
   Qobuz), the format of the file (codec, bits, sample
-  rate, channels), the sound mode of the amplifier, the volume and mute.
+  rate, channels), then the sound mode of the amplifier, its loudspeakers, the volume and mute.
+  A wireless rear loudspeaker that is not linked to the amplifier is a red cross; a loudspeaker
+  that the music leaves silent (the centre and the rear ones for stereo played as recorded) is dim.
 - **Colours** taken from the cover.
 
 The screen is a grid of eight squares over the bottom row; each of these is a tile of one or

@@ -40,8 +40,8 @@ const DRAWINGS = {
 const SPEAKERS = {
     1: [ [12, 5] ],
     2: [ [5, 6], [19, 6] ],
-    6: [ [5, 6], [19, 6], [12, 4], [4, 19], [20, 19], [17, 11] ],
-    8: [ [5, 6], [19, 6], [12, 4], [3, 13], [21, 13], [6, 20], [18, 20], [17, 9] ],
+    6: [ [5, 6], [19, 6], [12, 4], [4, 19], [20, 19], [7, 11] ],
+    8: [ [5, 6], [19, 6], [12, 4], [3, 13], [21, 13], [6, 20], [18, 20], [7, 9] ],
 };
 const SUBWOOFER_FROM = 6;
 
@@ -72,6 +72,20 @@ function speakers(channels) {
     return svg(content);
 }
 
-window.Icons = { icon, speakers };
+// The loudspeakers around the listener. The three in front and the subwoofer are wired; each of the two
+// wireless ones behind is a dot when it is linked, a cross when it is not, whatever is played.
+// silent: { centre, rear }, the loudspeakers that the music leaves silent: they are drawn dim.
+function rear(left, right, silent) {
+    const front = SPEAKERS[6].slice(0, 3).map(([x, y], index) =>
+        '<circle class="solid' + (index === 2 && silent.centre ? " idle" : "") + '" cx="' + x + '" cy="' + y + '" r="2"/>').join("");
+    const one = (x, linked) => linked
+        ? '<circle class="solid' + (silent.rear ? " idle" : "") + '" cx="' + x + '" cy="19" r="2"/>'
+        : '<path class="lost" d="M' + (x - 2) + ' 17l4 4"/><path class="lost" d="M' + (x + 2) + ' 17l-4 4"/>';
+    const [x, y] = SPEAKERS[6][5];
+    const subwoofer = '<rect class="solid" x="' + (x - 1.5) + '" y="' + (y - 1.5) + '" width="3" height="3"/>';
+    return svg('<circle cx="12" cy="13" r="1.200"/>' + front + subwoofer + one(4, left) + one(20, right));
+}
+
+window.Icons = { icon, speakers, rear };
 
 })();

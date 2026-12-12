@@ -338,6 +338,7 @@ let shownImage  = null;
 let shownVolume = "";
 let shownState  = "";
 let shownMode   = "";
+let shownRear   = "";
 
 // A pause that lasts leaves the screen to the name of the display, as when nothing plays.
 let resting   = false;
@@ -416,6 +417,13 @@ function show(state) {
     if ((state.sound_mode || "") !== shownMode) {
         shownMode = state.sound_mode || "";
         element("sound-mode").replaceChildren(...(shownMode ? [badge(Icons.icon("mode"), shownMode)] : []));
+    }
+
+    const rear   = state.rear_speakers || null;
+    const silent = state.silent_speakers || { centre: false, rear: false };
+    if (JSON.stringify([rear, silent]) !== shownRear) {
+        shownRear = JSON.stringify([rear, silent]);
+        element("rear").replaceChildren(...(rear ? [Icons.rear(rear.left, rear.right, silent)] : []));
     }
 
     const volume = state.volume;

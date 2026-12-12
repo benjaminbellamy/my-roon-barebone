@@ -1,7 +1,8 @@
 /*
  * The sound mode of the amplifier: how it spreads what it receives over its
- * loudspeakers. Roon does not know it; an amplifier of the MusicCast family
- * tells it over the local network, to who asks.
+ * loudspeakers, and whether its wireless rear loudspeakers are linked. Roon
+ * knows neither; an amplifier of the MusicCast family tells them over the
+ * local network, to who asks.
  */
 
 "use strict";
@@ -38,4 +39,43 @@ async function setStraight(host, fetchImpl = fetch) {
     if (answer.response_code !== 0) throw new Error("The amplifier answered code " + answer.response_code);
 }
 
-module.exports = { soundMode, describeMode, reshapes, setStraight };
+// A wireless rear loudspeaker that plays, as the amplifier tells it.
+const REAR_ROLES   = { left: "slave_surround_l", right: "slave_surround_r" };
+const REAR_PLAYING = "working";
+
+/*
+ * distribution: what the amplifier answers about the loudspeakers linked to it.
+ * Returns { left, right }, whether each wireless rear loudspeaker is linked and
+ * plays, or null for an amplifier that knows no wireless rear loudspeakers.
+ */
+function describeRear(distribution) {
+    if (distribution.response_code !== 0) throw new Error("The amplifier answered code " + distribution.response_code);
+    const surround = distribution.mc_surround;
+    if (!surround) return null;
+    const plays = (role) => (surround.slave_info || []).some((linked) => linked.role === role && linked.status === REAR_PLAYING);
+    return { left: plays(REAR_ROLES.left), right: plays(REAR_ROLES.right) };
+}
+
+// host: the address of the amplifier; the loudspeakers themselves are not asked. Resolves as describeRear() returns.
+async function rearSpeakers(host, fetchImpl = fetch) {
+    const response = await fetchImpl("http://" + host + "/YamahaExtendedControl/v1/dist/getDistributionInfo", { signal: AbortSignal.timeout(TIMEOUT_MS) });
+    if (!response.ok) throw new Error("HTTP " + response.status + " from the amplifier");
+    return describeRear(await response.json());
+}
+
+const REAR_CHANNELS = ["Ls", "Rs", "Lb", "Rb", "Cs"];
+
+/*
+ * mode:  as describeMode() names it, or null when it is not known
+ * names: the loudspeaker of each channel of the music (see visualiser.js), or null when they are not known
+ *
+ * Returns { centre, rear }: whether those loudspeakers stay silent. In Straight
+ * and Direct each channel goes to its own loudspeaker, and nothing to the
+ * others; any other mode spreads the sound over all of them.
+ */
+function silentSpeakers(mode, names) {
+    if (!names || (mode !== "Straight" && mode !== "Direct")) return { centre: false, rear: false };
+    return { centre: !names.includes("C"), rear: !names.some((name) => REAR_CHANNELS.includes(name)) };
+}
+
+module.exports = { soundMode, describeMode, reshapes, setStraight, rearSpeakers, describeRear, silentSpeakers };

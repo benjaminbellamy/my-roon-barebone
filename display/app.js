@@ -21,7 +21,7 @@ const { Rotation }              = require("./rotation");
 const display_settings          = require("./settings");
 const { RoonLog, probe, fingerprint, findFile, originOf } = require("./track-file");
 const { Visualiser, channelNames } = require("./visualiser");
-const { soundMode, reshapes, setStraight } = require("./amplifier");
+const { soundMode, reshapes, setStraight, rearSpeakers, silentSpeakers } = require("./amplifier");
 const { createDisplayServer }   = require("./web");
 const { version }               = require("./package.json");
 
@@ -326,6 +326,8 @@ const visualiser = new Visualiser((frame) => display.publish(frame, "levels"));
 // The sound mode of the amplifier, asked while a track is shown; null when it is not known.
 const AMPLIFIER_REFRESH_MS = 2000;
 let amplifier_mode  = null;
+// Whether each wireless rear loudspeaker of the amplifier plays (see amplifier.js); null when not known.
+let amplifier_rear  = null;
 let amplifier_error = null;
 let amplifier_asked = false;
 // The track in several channels for which the mode was last looked at: it is
@@ -335,11 +337,12 @@ let straightened = null;
 async function ask_amplifier() {
     if (amplifier_asked) return;
     const host = playing && playing.track ? settings.amplifier : "";
-    let mode = null, failure = null;
+    let mode = null, rear = null, failure = null;
     if (host) {
         amplifier_asked = true;
         try {
             mode = await soundMode(host);
+            rear = await rearSpeakers(host);
             // Music in several channels is played as recorded, each channel on its loudspeaker.
             const several = playing && playing.state === "playing" && followed.format && followed.format.channels > 2;
             if (several && mode !== null && straightened !== followed.key) {
@@ -358,8 +361,9 @@ async function ask_amplifier() {
     // Said once, not every two seconds, while the amplifier does not answer.
     if (failure && failure !== amplifier_error) console.error("The amplifier does not tell its sound mode: " + failure);
     amplifier_error = failure;
-    if (mode === amplifier_mode) return;
+    if (mode === amplifier_mode && JSON.stringify(rear) === JSON.stringify(amplifier_rear)) return;
     amplifier_mode = mode;
+    amplifier_rear = rear;
     publish_zone();
 }
 setInterval(ask_amplifier, AMPLIFIER_REFRESH_MS);
@@ -380,7 +384,8 @@ function publish_zone() {
     const drawn = state && state.state === "playing" && settings.visualisation !== "off" && followed.file;
     visualiser.follow(drawn ? followed.file : null, drawn ? state.track.position : 0, drawn ? followed.format.channels : 2);
     if (state && state.track) {
-        state.format = [ ...describeOrigin(followed.origin), ...describeFormat(followed.format, readOutput()) ];
+        const output = readOutput();
+        state.format = [ ...describeOrigin(followed.origin), ...describeFormat(followed.format, output) ];
         if (followed.located) {
             state.visual = followed.file ? settings.visualisation : "off";
             // The name of the loudspeaker of each meter.
@@ -394,6 +399,10 @@ function publish_zone() {
             state.visual = "off";
         }
         state.sound_mode = amplifier_mode;
+        state.rear_speakers = amplifier_rear;
+        // The channels of the file; of a streamed track, those sent to the amplifier.
+        const channels = followed.format ? followed.format.channels : output && output.channels;
+        state.silent_speakers = silentSpeakers(amplifier_mode, channels ? channelNames(channels) : null);
     }
     const starts = state && state.state === "playing" && !(playing && playing.state === "playing");
     if (starts && followed.located && !followed.file) locate_again(followed);
