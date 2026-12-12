@@ -6,7 +6,8 @@
 
 :root {
     /* On a screen that is not 16:9 the grid takes the largest size that fits, and is centred. */
-    --cell: min(100vw / 16, 100vh / 9);
+    --grid-cell: min(100vw / 16, 100vh / 9);
+    --cell: var(--grid-cell);
     --gap: calc(var(--cell) * 0.08);
     --radius: calc(var(--cell) * 0.25);
     /* The times of a fade and of a move: display.js sets them, and waits as long. */
@@ -243,13 +244,15 @@ body {
     background: var(--tile);
 }
 
+/* --bar-fit: display.js writes the row smaller when what it has to tell is wider than the screen. */
 #bar {
+    --cell: calc(var(--grid-cell) * var(--bar-fit, 1));
     flex: none;
-    width: calc(var(--cell) * 16);
+    width: calc(var(--grid-cell) * 16);
     display: flex;
     align-items: center;
     gap: calc(var(--cell) * 0.3);
-    height: var(--cell);
+    height: var(--grid-cell);
     padding: 0 calc(var(--cell) * 0.5);
     font-size: calc(var(--cell) * 0.24);
     font-variant-numeric: tabular-nums;
@@ -258,6 +261,7 @@ body {
 
 #progress {
     flex: 1;
+    min-width: calc(var(--cell) * 1.5);
     height: calc(var(--cell) * 0.06);
     border-radius: calc(var(--cell) * 0.03);
     background: var(--tile);

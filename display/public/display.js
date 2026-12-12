@@ -157,6 +157,10 @@ function fitTitle() {
 
 // The font of the page comes after its first text, and is wider than the one it replaces.
 document.fonts.addEventListener("loadingdone", fitTitle);
+document.fonts.addEventListener("loadingdone", () => {
+    fittedBar = "";
+    fitBar();
+});
 
 function put(tile, place) {
     const cells = (count) => "calc(var(--cell) * " + count * CELLS_PER_SQUARE + ")";
@@ -299,6 +303,27 @@ function badge(drawing, label) {
 let shownFormat = "";
 
 // format: [ { icon, label, channels } ] as audio-format.js gives it.
+// The bottom row is never cut: it is written smaller, down to this, as long as it is wider than the screen.
+const SMALLEST_BAR = 0.6;
+const BAR_STEP     = 0.02;
+let fittedBar = "";
+
+function fitBar() {
+    const bar = element("bar");
+    // What sets the width of the row: its texts and how many drawings it has; of the position, which changes
+    // every second, only how many figures it has.
+    const key = [ element("position").textContent.length, bar.querySelectorAll("svg").length,
+        ...["length", "format", "sound-mode", "volume"].map((id) => element(id).textContent) ].join("|");
+    if (key === fittedBar) return;
+    fittedBar = key;
+    let fit = 1;
+    bar.style.setProperty("--bar-fit", fit);
+    while (bar.scrollWidth > bar.clientWidth && fit > SMALLEST_BAR) {
+        fit -= BAR_STEP;
+        bar.style.setProperty("--bar-fit", fit);
+    }
+}
+
 function showFormat(format) {
     const key = JSON.stringify(format);
     if (key === shownFormat) return;
@@ -448,6 +473,7 @@ function show(given) {
             element("volume-level").style.width = (100 * (volume.value - volume.min) / (volume.max - volume.min)) + "%";
         }
     }
+    fitBar();
 }
 
 // What the server decided to show about the track: a text, a picture, both or none.
