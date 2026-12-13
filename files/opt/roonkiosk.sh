@@ -19,13 +19,28 @@ done
 # When the process that draws the page dies (it happened after it had grown
 # to 8 GiB), qutebrowser shows an error page and stays on it.
 reopen_after_error() {
+    if xwininfo -root -tree | grep -q '"Error loading .* - qutebrowser"'; then
+        qutebrowser ":open $DISPLAY_URL"
+    fi
+}
+
+# Started while the television is off, X settles on an interlaced mode, and
+# the television then cuts the edges of the picture. "--auto" takes the mode
+# that the television prefers, as soon as it tells it.
+leave_interlaced_mode() {
+    xrandr | awk '/ connected/ { output = $1 } /^ +[0-9]+x[0-9]+i .*\*/ { print output }' |
+        while read -r output; do
+            xrandr --output "$output" --auto
+        done
+}
+
+keep_watch() {
     while sleep 5; do
-        if xwininfo -root -tree | grep -q '"Error loading .* - qutebrowser"'; then
-            qutebrowser ":open $DISPLAY_URL"
-        fi
+        reopen_after_error
+        leave_interlaced_mode
     done
 }
-reopen_after_error &
+keep_watch &
 
 # Fullscreen is forced by openbox (~/.config/openbox/rc.xml): the qutebrowser
 # command ":fullscreen" is a toggle, not a state.

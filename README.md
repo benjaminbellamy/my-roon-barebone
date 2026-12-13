@@ -361,6 +361,9 @@ The second command lists the CEC devices seen through the Pulse-Eight adapter. S
 ## Notes
 
 - **Kiosk start.** `roonkiosk.sh` starts the browser as soon as the display's page answers.
+- **Screen mode.** Started while the television is off, X settles on an interlaced mode,
+  and the television then cuts the edges of the picture. `roonkiosk.sh` leaves such a mode
+  for the one that the television prefers.
 - **Fullscreen.** It is forced by openbox (`rc.xml`), not asked from qutebrowser: the
   qutebrowser command `:fullscreen` is a toggle, not a state.
 - **Screen saver.** A still picture left for hours marks some screens. What was
